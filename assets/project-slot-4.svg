@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-family="'Plus Jakarta Sans', system-ui, sans-serif">
+  <rect width="640" height="420" fill="#14B866"/>
+  <circle cx="130" cy="105" r="140" fill="#FFB800" stroke="#141210" stroke-width="4"/>
+  <circle cx="520" cy="330" r="150" fill="#2454FF" stroke="#141210" stroke-width="4"/>
+  <g transform="translate(120, 75)">
+    <rect x="0" y="0" width="400" height="270" rx="16" fill="#FAF6EE" stroke="#141210" stroke-width="4"/>
+    <rect x="24" y="24" width="352" height="150" rx="10" fill="#141210"/>
+    <path d="M 44 110 Q 115 35, 195 110 T 350 95" fill="none" stroke="#FF85A2" stroke-width="6"/>
+    <path d="M 44 130 Q 125 65, 205 125 T 350 120" fill="none" stroke="#FFB800" stroke-width="5"/>
+    <circle cx="195" cy="110" r="14" fill="#14B866" stroke="#FAF6EE" stroke-width="3"/>
+    <text x="200" y="212" font-size="19" font-weight="900" text-anchor="middle" fill="#141210">FUTURE COURSE PROJECT</text>
+    <text x="200" y="240" font-size="14" font-weight="700" text-anchor="middle" fill="#2454FF">Ready Slot · Edit in js/config.js</text>
+  </g>
+</svg>

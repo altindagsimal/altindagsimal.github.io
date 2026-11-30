@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-family="'Plus Jakarta Sans', system-ui, sans-serif">
+  <rect width="640" height="420" fill="#171429"/>
+  <!-- Checkerboard collage strip on left -->
+  <g fill="#FFB800">
+    <rect x="0" y="0" width="28" height="28"/><rect x="28" y="28" width="28" height="28"/>
+    <rect x="0" y="56" width="28" height="28"/><rect x="28" y="84" width="28" height="28"/>
+    <rect x="0" y="112" width="28" height="28"/><rect x="28" y="140" width="28" height="28"/>
+    <rect x="0" y="168" width="28" height="28"/><rect x="28" y="196" width="28" height="28"/>
+    <rect x="0" y="224" width="28" height="28"/><rect x="28" y="252" width="28" height="28"/>
+    <rect x="0" y="280" width="28" height="28"/><rect x="28" y="308" width="28" height="28"/>
+    <rect x="0" y="336" width="28" height="28"/><rect x="28" y="364" width="28" height="28"/>
+    <rect x="0" y="392" width="28" height="28"/>
+  </g>
+  <!-- Acoustic wave rings -->
+  <circle cx="350" cy="210" r="165" fill="none" stroke="#2454FF" stroke-width="3" stroke-dasharray="10 8" opacity="0.7"/>
+  <circle cx="350" cy="210" r="125" fill="none" stroke="#FF4D2E" stroke-width="3" opacity="0.8"/>
+  <!-- Paper cutout card holding 8x4 colorful sequencer grid -->
+  <rect x="115" y="75" width="435" height="270" rx="14" fill="#FAF6EE" stroke="#141210" stroke-width="4"/>
+  <rect x="115" y="75" width="435" height="38" rx="14" fill="#FF4D2E" stroke="#141210" stroke-width="4"/>
+  <text x="135" y="100" font-size="15" font-weight="800" fill="#FAF6EE">★ SPATIAL_RESONATOR.EXE · CONTEXT × FEEDBACK</text>
+  <!-- 8x4 colourful collage pads -->
+  <g transform="translate(140, 130)" stroke="#141210" stroke-width="2.5">
+    <rect x="0" y="0" width="42" height="38" rx="6" fill="#FF4D2E"/>
+    <rect x="50" y="0" width="42" height="38" rx="6" fill="#FAF6EE"/>
+    <rect x="100" y="0" width="42" height="38" rx="6" fill="#FFB800"/>
+    <rect x="150" y="0" width="42" height="38" rx="6" fill="#FAF6EE"/>
+    <rect x="200" y="0" width="42" height="38" rx="6" fill="#14B866"/>
+    <rect x="250" y="0" width="42" height="38" rx="6" fill="#FAF6EE"/>
+    <rect x="300" y="0" width="42" height="38" rx="6" fill="#2454FF"/>
+    <rect x="350" y="0" width="42" height="38" rx="6" fill="#FF85A2"/>
+
+    <rect x="0" y="48" width="42" height="38" rx="6" fill="#FAF6EE"/>
+    <rect x="50" y="48" width="42" height="38" rx="6" fill="#FF85A2"/>
+    <rect x="100" y="48" width="42" height="38" rx="6" fill="#FAF6EE"/>
+    <rect x="150" y="48" width="42" height="38" rx="6" fill="#2454FF"/>
+    <rect x="200" y="48" width="42" height="38" rx="6" fill="#FAF6EE"/>
+    <rect x="250" y="48" width="42" height="38" rx="6" fill="#FFB800"/>
+    <rect x="300" y="48" width="42" height="38" rx="6" fill="#FAF6EE"/>
+    <rect x="350" y="48" width="42" height="38" rx="6" fill="#14B866"/>
+
+    <rect x="0" y="96" width="42" height="38" rx="6" fill="#14B866"/>
+    <rect x="50" y="96" width="42" height="38" rx="6" fill="#FAF6EE"/>
+    <rect x="100" y="96" width="42" height="38" rx="6" fill="#FF4D2E"/>
+    <rect x="150" y="96" width="42" height="38" rx="6" fill="#FAF6EE"/>
+    <rect x="200" y="96" width="42" height="38" rx="6" fill="#FFB800"/>
+    <rect x="250" y="96" width="42" height="38" rx="6" fill="#2454FF"/>
+    <rect x="300" y="96" width="42" height="38" rx="6" fill="#FAF6EE"/>
+    <rect x="350" y="96" width="42" height="38" rx="6" fill="#FAF6EE"/>
+
+    <rect x="0" y="144" width="42" height="38" rx="6" fill="#FAF6EE"/>
+    <rect x="50" y="144" width="42" height="38" rx="6" fill="#2454FF"/>
+    <rect x="100" y="144" width="42" height="38" rx="6" fill="#FAF6EE"/>
+    <rect x="150" y="144" width="42" height="38" rx="6" fill="#FF85A2"/>
+    <rect x="200" y="144" width="42" height="38" rx="6" fill="#FAF6EE"/>
+    <rect x="250" y="144" width="42" height="38" rx="6" fill="#FAF6EE"/>
+    <rect x="300" y="144" width="42" height="38" rx="6" fill="#FF4D2E"/>
+    <rect x="350" y="144" width="42" height="38" rx="6" fill="#FFB800"/>
+  </g>
+  <!-- Starburst sticker badge -->
+  <g transform="translate(535, 80)">
+    <circle cx="0" cy="0" r="46" fill="#FFB800" stroke="#141210" stroke-width="3.5"/>
+    <text x="0" y="-4" font-size="12" font-weight="900" text-anchor="middle" fill="#141210">LIVE APP</text>
+    <text x="0" y="13" font-size="11" font-weight="800" text-anchor="middle" fill="#141210">8×8 SYNTH</text>
+  </g>
+</svg>

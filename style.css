@@ -1,39 +1,27 @@
 /* =========================================================================
-   ESMA ŞİMAL ALTINDAĞ · FIGMA COLLAGE & SCRAPBOOK PORTFOLIO · STYLE.CSS
+   ESMA ŞİMAL ALTINDAĞ · LIVING RISOGRAPH COLLAGE STUDIO · STYLE.CSS
    -------------------------------------------------------------------------
-   Faithfully preserves Şimal's Figma scrapbook aesthetic:
-     - Hero: Espresso Brown (#2d1d1c), Op-Art Wavy Ribbon, Circular Blush
-       Portrait, "Hi! I'm Şimal", & Pink Textured Paper Envelope (SA)
-     - About Me: Deep Burgundy (#630d21), Intersecting Lime-Green Stripes,
-       Ornate Lime Frame, & Polka-Dot Washi-Taped Story Card
-     - Projects: Pastel Pink (#f59bb4), Intersecting Crimson Stripes,
-       Staggered Wavy Torn-Edge Cards, & Ornate Vintage Red Frame Lightbox
-     - Gallery: Warm Mustard Yellow (#e0a938), Two Vertical 35mm Film Strips,
-       Tilted Kodak 400 Canister, & Hanging Zenit SLR Film Camera
-     - Contact Me: Deep Navy (#0a1e46), Curved B&W Optical Corner Stripes,
-       Blue Pushpin, Dangling Red Phone, & Red Portable TV Held by Hand
+   NMED 3203 – Assignment 2 ("Getting to know you. What does the site promise?")
+   Vibrant, editorial risograph-collage aesthetic with crisp vector cutouts,
+   bold ink borders, offset pop shadows, washi-taped stickers, and smooth
+   responsive layout for laptop and phone.
    ========================================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,600;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,700;1,9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
 
 :root {
-  --espresso: #2d1d1c;
-  --blush: #f7d6dc;
-  --blush-accent: #e58d9e;
-  --burgundy: #630d21;
-  --burgundy-card: #751329;
-  --lime: #94c92a;
-  --pastel-pink: #f59bb4;
-  --crimson: #8f0b1c;
-  --mustard: #e0a938;
-  --navy: #0a1e46;
-  --tv-red: #d12323;
-  --paper: #fbf5ee;
-  --ink: #221314;
+  --bg: #FAF6EE;
+  --card: #FFFFFF;
+  --ink: #141210;
+  --accent1: #FF4D2E;
+  --accent2: #FFB800;
+  --accent3: #2454FF;
+  --accent4: #14B866;
+  --accent5: #FF85A2;
 
-  --display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
-  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --display: "Fraunces", Georgia, serif;
   --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 *, *::before, *::after {
@@ -50,10 +38,14 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--serif);
-  background: var(--espresso);
-  color: var(--paper);
+  font-family: var(--sans);
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(20, 18, 16, 0.11) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  line-height: 1.55;
   overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 .sr-only {
@@ -65,1361 +57,894 @@ body {
   white-space: nowrap;
 }
 
-/* ---------- 1. DELICATE PAPER-TAPE HEADER & NAVIGATION ---------- */
-.scrapbook-header {
+/* ---------- 1. HEADER & NAVIGATION + LIVE STUDIO WHISPER BAR ---------- */
+.site-header {
   position: sticky;
   top: 0;
-  z-index: 90;
-  background: rgba(45, 29, 28, 0.92);
-  backdrop-filter: blur(8px);
-  border-bottom: 1.5px solid rgba(247, 214, 220, 0.22);
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 3px solid var(--ink);
 }
 
-.header-row {
+.header-inner {
   max-width: 1220px;
   margin: 0 auto;
-  padding: 8px 22px;
+  padding: 10px 22px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 12px 18px;
 }
 
-.sa-logo-link {
+.brand-link {
   display: inline-flex;
   align-items: center;
   gap: 12px;
   text-decoration: none;
-  color: var(--blush);
+  color: var(--ink);
 }
 
-.sa-monogram-glyph {
-  font: 700 34px/0.9 var(--display);
-  letter-spacing: -0.09em;
-  color: inherit;
-  display: inline-block;
-  transition: transform 0.25s ease;
-}
-
-.sa-logo-link:hover .sa-monogram-glyph {
-  transform: scale(1.08) rotate(-4deg);
-}
-
-.sa-logo-name {
-  font: italic 600 18px/1.1 var(--display);
-  color: var(--blush);
-}
-
-.scrapbook-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 14px;
-}
-
-.scrapbook-nav a {
-  color: var(--blush);
-  text-decoration: none;
-  font: italic 600 17px/1 var(--display);
-  padding: 6px 12px;
-  border-radius: 999px;
-  transition: all 0.2s ease;
-}
-
-.scrapbook-nav a:hover,
-.scrapbook-nav a:focus-visible {
-  background: var(--blush);
-  color: var(--espresso);
-}
-
-.envelope-pill-trigger {
-  padding: 6px 16px;
-  border-radius: 999px;
-  border: 1.5px solid var(--blush);
-  background: var(--blush);
-  color: var(--espresso);
-  font: italic 700 15.5px/1.1 var(--display);
-  cursor: pointer;
+.sa-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent2);
+  color: #141210;
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  display: grid;
+  place-items: center;
+  font: italic 900 20px/1 var(--display);
+  transform: rotate(-4deg);
   transition: transform 0.2s ease;
 }
 
-.envelope-pill-trigger:hover {
-  transform: translateY(-2px);
+.brand-link:hover .sa-badge {
+  transform: rotate(4deg) scale(1.06);
 }
 
-/* Soft Handwritten Scrapbook Whisper Strip (Reciprocity + Temporality) */
-.whisper-ribbon {
-  background: rgba(251, 245, 238, 0.95);
-  color: #3a1d20;
-  border-bottom: 1.5px dashed rgba(143, 11, 28, 0.35);
-  padding: 5px 22px;
+.brand-copy strong {
+  display: block;
+  font: 800 17px/1.15 var(--display);
 }
 
-.whisper-inner {
-  max-width: 1220px;
-  margin: 0 auto;
+.brand-copy small {
+  display: block;
+  font: 700 11.5px/1.2 var(--sans);
+  color: var(--accent1);
+}
+
+.main-nav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px 18px;
-  font: italic 600 15.5px/1.3 var(--serif);
+  gap: 8px;
 }
 
-.whisper-note {
+.nav-pill {
+  text-decoration: none;
+  color: var(--ink);
+  font: 700 14px/1 var(--sans);
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  transition: all 0.16s ease;
+}
+
+.nav-pill:hover,
+.nav-pill:focus-visible {
+  background: var(--accent2);
+  color: #141210;
+  border-color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.header-tools {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.whisper-heart {
-  color: var(--crimson);
-  font-style: normal;
-}
-
-.film-warmth-indicator {
+.collage-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-style: normal;
-  font: 600 13.5px/1 var(--serif);
-  color: #5a3210;
-}
-
-.warmth-bar {
-  width: 78px;
-  height: 7px;
-  border-radius: 99px;
-  background: rgba(224, 169, 56, 0.25);
-  border: 1px solid #966614;
-  overflow: hidden;
-}
-
-.warmth-fill {
-  height: 100%;
-  width: 22%;
-  background: linear-gradient(90deg, #8c5a18, #e0a938, #8f0b1c);
-  transition: width 0.35s ease;
-}
-
-.paper-tag-btn {
-  padding: 3px 10px;
+  gap: 6px;
+  padding: 9px 16px;
   border-radius: 999px;
-  border: 1px solid #8f0b1c;
-  background: #fde8ec;
-  color: #8f0b1c;
-  font: italic 700 13px/1.1 var(--display);
+  border: 2.5px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  font: 800 13.5px/1 var(--sans);
+  box-shadow: 3px 3px 0 var(--ink);
   cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.15s ease;
 }
 
-.paper-tag-btn:hover {
-  background: #8f0b1c;
+.collage-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.collage-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.collage-btn.primary {
+  background: var(--accent1);
   color: #fff;
 }
 
-/* ---------- 2. HERO SECTION (EXACT FIGMA 46-212 + ENVELOPE 46-217) ---------- */
-.hero-canvas-section {
-  position: relative;
-  min-height: 90dvh;
-  background: var(--espresso);
+.collage-btn.yellow {
+  background: var(--accent2);
+  color: #141210;
+}
+
+.collage-btn.mint {
+  background: var(--accent4);
+  color: #141210;
+}
+
+.collage-btn.blue {
+  background: var(--accent3);
+  color: #fff;
+}
+
+/* Live Promise & Forest Bloom Bar */
+.promise-bar {
+  background: var(--ink);
+  color: #FAF6EE;
+  padding: 6px 22px;
+  font-size: 12.5px;
+}
+
+.promise-bar-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.whisper-box {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 44px 20px 64px;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 480px;
+}
+
+.reciprocity-tag {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent2);
+  color: #141210;
+  font: 800 11px/1 var(--mono);
+}
+
+.whisper-text {
+  font-weight: 600;
+  color: #FFF8E8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bloom-meter-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  font: 700 12px/1 var(--mono);
+}
+
+.bloom-track {
+  width: 100px;
+  height: 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1.5px solid var(--accent4);
   overflow: hidden;
 }
 
-/* p5.js Black & White Op-Art Wavy Ribbon in Center */
-#ribbon-canvas-host {
+.bloom-fill {
+  height: 100%;
+  width: 20%;
+  background: linear-gradient(90deg, var(--accent2), var(--accent4));
+  transition: width 0.35s ease;
+}
+
+.mini-bloom-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent4);
+  background: rgba(20, 184, 102, 0.18);
+  color: #98F5C4;
+  font: 700 11px/1 var(--mono);
+  cursor: pointer;
+}
+
+.mini-bloom-btn:hover {
+  background: var(--accent4);
+  color: #141210;
+}
+
+/* ---------- 2. HERO SECTION (LIVING RISOGRAPH COLLAGE WALL) ---------- */
+.hero-section {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 38px 22px 64px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+  align-items: stretch;
+  gap: 28px;
+}
+
+.collage-panel {
+  position: relative;
+  background: var(--card);
+  border: 3.5px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 8px 8px 0 var(--ink);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.washi-strip {
+  position: absolute;
+  top: -14px;
+  left: 34px;
+  width: 130px;
+  height: 28px;
+  background: var(--accent5);
+  border: 2px solid var(--ink);
+  transform: rotate(-3deg);
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+  background-image: radial-gradient(var(--ink) 18%, transparent 20%);
+  background-size: 10px 10px;
+}
+
+.kicker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--accent2);
+  color: #141210;
+  border: 2px solid var(--ink);
+  font: 800 12px/1 var(--mono);
+  margin-bottom: 14px;
+}
+
+.hero-title {
+  margin: 0 0 12px;
+  font: 900 clamp(34px, 4.4vw, 54px)/1.05 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.hero-title .highlight-word {
+  display: inline-block;
+  padding: 0 10px;
+  background: var(--accent1);
+  color: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  transform: rotate(-1.5deg);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.promise-callout {
+  margin: 10px 0 18px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(255, 184, 0, 0.16);
+  border: 2.5px dashed var(--ink);
+}
+
+.promise-callout strong {
+  display: block;
+  font: 800 12.5px/1.2 var(--mono);
+  color: var(--accent1);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.promise-callout p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.palette-switcher {
+  margin: 6px 0 18px;
+}
+
+.palette-label {
+  display: block;
+  font: 800 12px/1.2 var(--mono);
+  margin-bottom: 8px;
+}
+
+.palette-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.palette-chip {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font: 800 12.5px/1 var(--sans);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.palette-chip.active,
+.palette-chip:hover {
+  background: var(--accent3);
+  color: #fff;
+}
+
+.hero-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Right Column: Interactive p5.js Collage Board + Draggable Stickers */
+.canvas-board-panel {
+  position: relative;
+  background: #FFF9EB;
+  border: 3.5px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 8px 8px 0 var(--ink);
+  overflow: hidden;
+  min-height: 490px;
+  display: flex;
+  flex-direction: column;
+}
+
+.board-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--accent3);
+  color: #fff;
+  border-bottom: 3px solid var(--ink);
+  font: 800 12.5px/1 var(--mono);
+}
+
+.board-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 390px;
+  cursor: crosshair;
+  overflow: hidden;
+}
+
+#collage-canvas-host {
   position: absolute;
   inset: 0;
   z-index: 1;
-  pointer-events: none;
 }
 
-#ribbon-canvas-host canvas {
+#collage-canvas-host canvas {
   width: 100% !important;
   height: 100% !important;
   display: block;
 }
 
-.hero-centerpiece {
-  position: relative;
+/* Draggable Paper Collage Stickers overlaid on the Board */
+.stickers-layer {
+  position: absolute;
+  inset: 0;
   z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  max-width: 760px;
-  width: 100%;
+  pointer-events: none;
 }
 
-.hero-portrait-cluster {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  margin-bottom: 22px;
-}
-
-.hi-word {
-  font: 500 clamp(44px, 6vw, 72px)/1 var(--serif);
-  color: var(--blush);
-  align-self: flex-start;
-  margin: 8px 0 0;
-  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-}
-
-.portrait-medallion {
-  width: clamp(190px, 24vw, 245px);
-  height: clamp(190px, 24vw, 245px);
-  border-radius: 50%;
-  padding: 9px;
-  background: var(--blush);
-  box-shadow:
-    inset 0 0 0 5px var(--espresso),
-    0 18px 42px rgba(0, 0, 0, 0.55);
-  cursor: pointer;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.portrait-medallion:hover {
-  transform: scale(1.04) rotate(2deg);
-}
-
-.portrait-medallion img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  display: block;
-}
-
-.im-simal-word {
-  font: 500 clamp(42px, 5.6vw, 68px)/1.05 var(--serif);
-  color: var(--blush);
-  align-self: flex-end;
-  margin: 0 0 10px;
-  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-}
-
-.im-simal-word em {
-  font-family: var(--sans);
-  font-style: italic;
-  font-weight: 700;
-  color: var(--blush-accent);
-}
-
-.figma-portfolio-pill {
-  padding: 13px 34px;
-  border-radius: 999px;
-  border: none;
-  background: var(--blush);
-  color: #3b2325;
-  font: 500 clamp(22px, 2.8vw, 31px)/1.15 var(--serif);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-  cursor: pointer;
-  transition: transform 0.22s ease, background 0.22s ease;
-}
-
-.figma-portfolio-pill:hover {
-  transform: translateY(-3px) scale(1.02);
-  background: #ffe5ea;
-}
-
-.hero-promise-whisper {
-  margin: 18px auto 0;
-  max-width: 520px;
-  font: italic 500 17px/1.45 var(--serif);
-  color: rgba(247, 214, 220, 0.88);
-  background: rgba(45, 29, 28, 0.72);
-  padding: 8px 18px;
-  border-radius: 999px;
-  border: 1px solid rgba(247, 214, 220, 0.25);
-}
-
-/* Movable Torn-Paper Collage Polaroid Notes around Hero (Agency) */
-.floating-collage-notes {
-  margin-top: 24px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-}
-
-.scrap-stamp {
-  position: relative;
+.collage-sticker {
+  pointer-events: auto;
+  position: absolute;
   user-select: none;
   touch-action: none;
-  padding: 9px 16px;
-  background: #fbf2e8;
-  color: #361a1d;
-  font: italic 600 15px/1.2 var(--display);
-  border-radius: 3px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-  cursor: grab;
-  transform: rotate(var(--tilt, -3deg));
-  transition: box-shadow 0.2s ease, background 0.2s ease;
-}
-
-.scrap-stamp::before {
-  content: "";
-  position: absolute;
-  top: -7px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-4deg);
-  width: 44px;
-  height: 13px;
-  background-color: #f4eee4;
-  background-image: radial-gradient(#1b1212 20%, transparent 22%);
-  background-size: 7px 7px;
-  opacity: 0.9;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-}
-
-.scrap-stamp.pinned {
-  background: #fde0e6;
-  color: #7c0d20;
-}
-
-/* Figma Pink Textured Paper Envelope Modal / Overlay (Exact Frame 46-217) */
-.envelope-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 250;
-  background: rgba(28, 16, 16, 0.82);
-  backdrop-filter: blur(5px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.figma-envelope-card {
-  position: relative;
-  width: min(460px, 92vw);
-  text-align: center;
-  animation: envelopePop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes envelopePop {
-  from { opacity: 0; transform: translateY(24px) scale(0.92); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.envelope-img-stage {
-  position: relative;
-  width: 100%;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.72);
-}
-
-.envelope-img-stage img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-/* Interactive Hotspots overlaid directly onto the Figma Pink Envelope insert card */
-.envelope-hotspot-link {
-  position: absolute;
-  padding: 10px 14px;
-  border-radius: 8px;
-  color: transparent;
-  font: 700 18px/1 var(--display);
-  text-decoration: none;
-  transition: background 0.18s ease, box-shadow 0.18s ease;
-}
-
-.envelope-hotspot-link:hover,
-.envelope-hotspot-link:focus-visible {
-  background: rgba(143, 11, 28, 0.14);
-  box-shadow: 0 0 0 2px rgba(143, 11, 28, 0.45);
-}
-
-.hs-about { left: 11%; top: 47%; width: 37%; height: 11%; }
-.hs-projects { left: 50%; top: 47%; width: 37%; height: 11%; }
-.hs-gallery { left: 11%; top: 63%; width: 37%; height: 11%; }
-.hs-contact { left: 50%; top: 63%; width: 38%; height: 11%; }
-.hs-sa-close {
-  position: absolute;
-  left: 38%;
-  bottom: 5%;
-  width: 24%;
-  height: 14%;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  border-radius: 50%;
-}
-
-.hs-sa-close:hover {
-  background: rgba(45, 29, 28, 0.12);
-}
-
-.envelope-close-caption {
-  margin-top: 12px;
-  color: var(--blush);
-  font: italic 600 16px/1.3 var(--serif);
-}
-
-/* ---------- 3. ABOUT ME SECTION (EXACT FIGMA 51-246) ---------- */
-.about-figma-section {
-  position: relative;
-  background: var(--burgundy);
-  color: #fff;
-  padding: 76px 28px 110px;
-  overflow: hidden;
-}
-
-/* Three vertical lime-green stripes on left */
-.lime-stripes-vertical {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 32px;
-  width: 118px;
-  background: linear-gradient(
-    90deg,
-    var(--lime) 0 22px,
-    transparent 22px 48px,
-    var(--lime) 48px 70px,
-    transparent 70px 96px,
-    var(--lime) 96px 118px
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Two horizontal lime-green stripes along bottom */
-.lime-stripes-horizontal {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 32px;
-  height: 56px;
-  background: linear-gradient(
-    180deg,
-    var(--lime) 0 18px,
-    transparent 18px 36px,
-    var(--lime) 36px 56px
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-
-.figma-stage-inner {
-  position: relative;
-  z-index: 2;
-  max-width: 1140px;
-  margin: 0 auto;
-}
-
-.corner-sa-monogram {
-  position: absolute;
-  top: -12px;
-  right: 8px;
-  font: 700 62px/0.85 var(--display);
-  letter-spacing: -0.09em;
-  text-decoration: none;
-  transition: transform 0.22s ease;
-  z-index: 5;
-}
-
-.corner-sa-monogram:hover {
-  transform: scale(1.07);
-}
-
-.about-columns {
-  display: grid;
-  grid-template-columns: 315px minmax(0, 1fr);
-  align-items: center;
-  gap: 54px;
-  padding-left: 84px;
-}
-
-.about-left-col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.figma-italic-heading {
-  margin: 0 0 6px;
-  font: italic 800 clamp(42px, 5.2vw, 66px)/1 var(--display);
-  color: #fff;
-  letter-spacing: 0.01em;
-}
-
-.about-framed-portrait {
-  width: 100%;
-  max-width: 295px;
-  filter: drop-shadow(0 18px 32px rgba(0, 0, 0, 0.45));
-  transition: transform 0.3s ease;
-}
-
-.about-framed-portrait:hover {
-  transform: rotate(-1.5deg) scale(1.02);
-}
-
-.about-framed-portrait img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-/* Lighter burgundy card with polka-dot washi tape on top-right */
-.about-story-paper {
-  position: relative;
-  background: var(--burgundy-card);
-  padding: 38px 44px;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
-}
-
-.polka-washi-tape {
-  position: absolute;
-  top: -22px;
-  right: -28px;
-  width: 145px;
-  height: 44px;
-  background-color: #f4efe6;
-  background-image:
-    radial-gradient(#1b1414 24%, transparent 25%),
-    radial-gradient(#1b1414 24%, transparent 25%);
-  background-size: 16px 16px;
-  background-position: 0 0, 8px 8px;
-  transform: rotate(24deg);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-  clip-path: polygon(4% 0%, 96% 4%, 100% 35%, 95% 68%, 99% 100%, 3% 96%, 0% 62%, 5% 30%);
-}
-
-.about-story-paper p {
-  margin: 0 0 18px;
-  font: 400 clamp(15.5px, 1.45vw, 18.5px)/1.55 var(--sans);
-  color: rgba(255, 255, 255, 0.94);
-}
-
-.about-story-paper p:last-of-type {
-  margin-bottom: 24px;
-}
-
-/* Paper Bookmark Tabs under Bio (Agency + Reciprocity) */
-.paper-bookmarks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding-top: 14px;
-  border-top: 1px dashed rgba(148, 201, 42, 0.45);
-}
-
-.bookmark-tab {
-  padding: 8px 16px;
-  border-radius: 4px 14px 4px 4px;
-  border: 1.5px solid var(--lime);
-  background: rgba(0, 0, 0, 0.18);
-  color: #fff;
-  font: italic 700 15px/1.2 var(--display);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.bookmark-tab:hover,
-.bookmark-tab.active {
-  background: var(--lime);
-  color: #1f2e04;
-  transform: translateY(-2px);
-}
-
-/* ---------- 4. PROJECTS SECTION (EXACT FIGMA 58-486 + DETAIL FRAMES) ---------- */
-.projects-figma-section {
-  position: relative;
-  background: var(--pastel-pink);
-  color: var(--crimson);
-  padding: 46px 28px 94px;
-  overflow: hidden;
-}
-
-/* Two deep crimson horizontal stripes across top */
-.crimson-stripes-top {
-  position: absolute;
-  top: 44px;
-  left: 0;
-  right: 0;
-  height: 78px;
-  background: linear-gradient(
-    180deg,
-    var(--crimson) 0 32px,
-    transparent 32px 46px,
-    var(--crimson) 46px 78px
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Two deep crimson vertical stripes on right */
-.crimson-stripes-right {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 36px;
-  width: 92px;
-  background: linear-gradient(
-    90deg,
-    var(--crimson) 0 32px,
-    transparent 32px 60px,
-    var(--crimson) 60px 92px
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-
-.projects-head-block {
-  position: relative;
-  z-index: 3;
-  padding-left: 64px;
-  margin-bottom: 24px;
-}
-
-.projects-head-block .figma-italic-heading {
-  line-height: 78px;
-  margin: 0 0 8px;
-}
-
-.projects-lead-copy {
-  margin: 0;
-  max-width: 280px;
-  font: 500 18px/1.3 var(--serif);
-  color: #fff;
-  text-shadow: 0 1px 4px rgba(143, 11, 28, 0.45);
-}
-
-/* Paper Collage Filter Ribbons */
-.collage-filter-row {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  padding-left: 64px;
-  margin-bottom: 32px;
-}
-
-.filter-btn {
-  padding: 7px 18px;
-  border-radius: 3px;
-  border: 2px solid var(--crimson);
-  background: #fde8ee;
-  color: var(--crimson);
-  font: italic 700 16px/1.1 var(--display);
-  box-shadow: 3px 3px 0 var(--crimson);
-  cursor: pointer;
-  transition: all 0.18s ease;
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-  background: var(--crimson);
-  color: #fff;
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 #4d040e;
-}
-
-/* Staggered Collage Poster Cards with Wavy Torn Crimson Paper Borders */
-.collage-posters-stage {
-  position: relative;
-  z-index: 3;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 28px 24px;
-  padding: 10px 110px 20px 24px;
-  align-items: start;
-}
-
-.project-card {
-  position: relative;
-  background: #fff;
-  padding: 8px;
-  border: 6px solid var(--crimson);
-  border-radius: 6px;
-  filter: url(#torn-paper-edge) drop-shadow(0 14px 24px rgba(92, 6, 18, 0.28));
-  cursor: pointer;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.project-card:nth-child(1) { margin-top: 22px; transform: rotate(-1.5deg); }
-.project-card:nth-child(2) { margin-top: 68px; transform: rotate(1.2deg); }
-.project-card:nth-child(3) { margin-top: 0px; transform: rotate(-0.8deg); }
-.project-card:nth-child(4) { margin-top: 54px; transform: rotate(1.6deg); }
-.project-card:nth-child(5) { margin-top: 12px; transform: rotate(-1.2deg); }
-.project-card:nth-child(6) { margin-top: 38px; transform: rotate(1deg); }
-
-.project-card:hover {
-  transform: translateY(-8px) scale(1.03) rotate(0deg) !important;
-  z-index: 10;
-}
-
-.poster-img-holder {
-  width: 100%;
-  aspect-ratio: 3 / 4.2;
-  overflow: hidden;
-  background: #f9d5df;
-}
-
-.poster-img-holder img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.scrapbook-card-tag {
-  margin-top: 8px;
-  padding: 6px 8px 4px;
-  background: #fdf2f5;
-  border-top: 1.5px dashed var(--crimson);
-  text-align: center;
-}
-
-.scrapbook-card-tag h3 {
-  margin: 0 0 3px;
-  font: italic 800 16.5px/1.2 var(--display);
-  color: var(--crimson);
-}
-
-.scrapbook-card-tag p {
-  margin: 0;
-  font: 500 13.5px/1.25 var(--serif);
-  color: #4f0a16;
-}
-
-.scrapbook-card-links {
-  margin-top: 6px;
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-}
-
-.scrap-link-pill {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--crimson);
-  color: #fff;
-  font: italic 700 12.5px/1.1 var(--display);
-  text-decoration: none;
-  border: 0;
-  cursor: pointer;
-}
-
-.scrap-link-pill.secondary {
-  background: transparent;
-  color: var(--crimson);
-  border: 1px solid var(--crimson);
-}
-
-/* ---------- 5. GALLERY SECTION (EXACT FIGMA 51-240 + 35MM FILM STRIPS) ---------- */
-.gallery-figma-section {
-  position: relative;
-  background: var(--mustard);
-  color: #18130c;
-  padding: 58px 28px 84px;
-  overflow: hidden;
-}
-
-.gallery-figma-grid {
-  position: relative;
-  z-index: 2;
-  max-width: 1140px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
-  align-items: start;
-  gap: 36px;
-}
-
-/* Left/Center: Two Vertical Black 35mm Perforated Film Strips + Kodak 400 Canister */
-.film-strips-collage {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  gap: 44px;
-  padding-top: 16px;
-}
-
-.kodak-canister-sticker {
-  position: absolute;
-  top: -26px;
-  left: -12px;
-  width: 155px;
-  z-index: 8;
-  cursor: pointer;
-  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45));
-  transition: transform 0.25s ease;
-}
-
-.kodak-canister-sticker:hover {
-  transform: rotate(-8deg) scale(1.06);
-}
-
-.kodak-canister-sticker img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.vertical-35mm-strip {
-  position: relative;
-  width: 285px;
-  background: #1a1512;
-  padding: 18px 28px;
-  border-radius: 3px;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
-  /* 35mm white sprocket perforations along left and right edges */
-  background-image:
-    repeating-linear-gradient(
-      180deg,
-      transparent 0 12px,
-      #fdf8ef 12px 26px,
-      transparent 26px 40px
-    ),
-    repeating-linear-gradient(
-      180deg,
-      transparent 0 12px,
-      #fdf8ef 12px 26px,
-      transparent 26px 40px
-    );
-  background-size: 15px 100%, 15px 100%;
-  background-position: 6px 0, calc(100% - 6px) 0;
-  background-repeat: repeat-y;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.film-frame-card {
-  margin: 0;
-  position: relative;
-  background: #000;
-  border: 2px solid #2b231d;
-  overflow: hidden;
-  cursor: pointer;
-  aspect-ratio: 4 / 3;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
-
-.film-frame-card:hover {
-  transform: scale(1.03);
-  box-shadow: 0 0 0 2px var(--mustard);
-}
-
-.film-frame-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: filter 0.4s ease;
-}
-
-.film-edge-code {
-  position: absolute;
-  bottom: 4px;
-  right: 6px;
-  padding: 1px 6px;
-  background: rgba(24, 19, 12, 0.72);
-  color: var(--mustard);
-  font: 700 11px/1.2 var(--serif);
-  border-radius: 3px;
-}
-
-/* Right Column of Gallery: Heading + Copy + Hanging Vintage SLR Camera */
-.gallery-right-col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  text-align: right;
-  padding-top: 72px;
-}
-
-.gallery-right-col .figma-italic-heading {
-  color: #fff;
-  margin-bottom: 10px;
-}
-
-.gallery-sub-copy {
-  margin: 0 0 18px;
-  max-width: 260px;
-  font: 500 20px/1.35 var(--serif);
-  color: #fff;
-}
-
-.darkroom-paper-note {
-  background: rgba(251, 245, 238, 0.92);
-  color: #2b1d0c;
-  padding: 14px 16px;
-  border-radius: 6px;
-  border-left: 4px solid #1a1512;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
-  text-align: left;
-  max-width: 285px;
-  margin-bottom: 18px;
-  font: italic 600 15px/1.4 var(--serif);
-}
-
-.hanging-camera-figure {
-  margin: 0;
-  width: 165px;
-  cursor: pointer;
-  transform-origin: top center;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.35));
-}
-
-.hanging-camera-figure:hover {
-  transform: rotate(-6deg);
-}
-
-.hanging-camera-figure img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-/* ---------- 6. CONTACT ME SECTION (EXACT FIGMA 51-251) ---------- */
-.contact-figma-section {
-  position: relative;
-  background: var(--navy);
-  color: #fff;
-  padding: 76px 28px 92px;
-  overflow: hidden;
-}
-
-/* Curved Black & White Optical Stripes in Bottom-Left and Top-Right Corners */
-.op-corner-bl,
-.op-corner-tr {
-  position: absolute;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  background: repeating-radial-gradient(
-    circle at center,
-    #f2efe9 0 9px,
-    #141414 9px 18px
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-
-.op-corner-bl {
-  bottom: -70px;
-  left: -60px;
-}
-
-.op-corner-tr {
-  top: -60px;
-  right: -60px;
-}
-
-.contact-figma-grid {
-  position: relative;
-  z-index: 2;
-  max-width: 1140px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
-  align-items: center;
-  gap: 36px;
-}
-
-.contact-left-col .figma-italic-heading {
-  margin: 34px 0 10px;
-}
-
-.contact-lead {
-  margin: 0 0 26px;
-  max-width: 340px;
-  font: 500 20px/1.35 var(--serif);
-  color: rgba(255, 255, 255, 0.92);
-}
-
-.contact-items {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.contact-items a {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  color: #fff;
-  text-decoration: none;
-  font: 600 16px/1.3 var(--sans);
   padding: 8px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.contact-items a:hover {
-  background: var(--tv-red);
-  transform: translateX(5px);
-}
-
-/* Right Column: Real Figma Red Portable CRT TV Held by Hand + Live Inputs */
-.tv-collage-wrapper {
-  position: relative;
-  width: 100%;
-  max-width: 580px;
-  margin: 0 auto;
-}
-
-.tv-backdrop-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 16px;
-  filter: drop-shadow(0 22px 44px rgba(0, 0, 0, 0.55));
-}
-
-/* Interactive form overlaid inside the Red TV screen */
-.tv-interactive-overlay {
-  position: absolute;
-  left: 16.5%;
-  top: 34.5%;
-  width: 56.5%;
-  height: 55.5%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.tv-screen-input,
-.tv-screen-textarea {
-  width: 100%;
-  border: 0;
   border-radius: 10px;
-  background: rgba(226, 227, 232, 0.96);
-  color: #3a1212;
-  padding: 6px 12px;
-  font: 600 13.5px/1.25 var(--sans);
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15);
+  border: 2.5px solid #141210;
+  background: #fff;
+  color: #141210;
+  font: 800 13px/1.2 var(--sans);
+  box-shadow: 4px 4px 0 #141210;
+  cursor: grab;
+  transform: rotate(var(--rot, -3deg));
+  transition: background 0.15s ease;
 }
 
-.tv-screen-input::placeholder,
-.tv-screen-textarea::placeholder {
-  color: #b73b3b;
-  font-weight: 600;
+.collage-sticker:active {
+  cursor: grabbing;
 }
 
-.tv-screen-input {
-  height: 17%;
-}
+.collage-sticker.s1 { top: 18px; left: 18px; background: #FFB800; --rot: -4deg; }
+.collage-sticker.s2 { top: 20px; right: 20px; background: #FF85A2; --rot: 3.5deg; }
+.collage-sticker.s3 { top: 145px; left: 26px; background: #14B866; --rot: 2.5deg; }
+.collage-sticker.s4 { top: 155px; right: 24px; background: #FAF6EE; --rot: -3.5deg; }
+.collage-sticker.s5 { bottom: 22px; left: 22px; background: #FF4D2E; color: #fff; --rot: 3deg; }
+.collage-sticker.s6 { bottom: 22px; right: 22px; background: #2454FF; color: #fff; --rot: -2.5deg; }
 
-.tv-screen-textarea {
-  height: 55%;
-  resize: none;
-  padding-top: 8px;
-}
-
-.tv-controls-under {
-  margin-top: 14px;
+.board-footbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  padding: 9px 14px;
+  background: #FAF6EE;
+  color: #141210;
+  border-top: 3px solid var(--ink);
+  font: 700 12px/1.2 var(--mono);
 }
 
-.tv-ch-pills {
+/* ---------- 3. ABOUT ME SECTION (COLLAGE STORY & CHAPTER CARDS) ---------- */
+.section-block {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 58px 22px;
+}
+
+.section-head {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
 }
 
-.tv-ch-btn {
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1.5px solid #ff8c8c;
-  background: rgba(209, 35, 35, 0.25);
-  color: #ffd7d7;
-  font: italic 700 14px/1 var(--display);
-  cursor: pointer;
-}
-
-.tv-ch-btn.active,
-.tv-ch-btn:hover {
-  background: var(--tv-red);
-  color: #fff;
-  border-color: #fff;
-}
-
-.tv-send-pill {
-  padding: 8px 20px;
-  border-radius: 999px;
-  border: 2px solid #fff;
-  background: var(--tv-red);
-  color: #fff;
-  font: italic 700 16px/1 var(--display);
-  cursor: pointer;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-}
-
-.tv-send-pill:hover {
-  background: #ff3b3b;
-}
-
-/* ---------- 7. PROCESS ARCHIVE SECTION (COLLAGE SCRAPBOOK DRAWER) ---------- */
-.process-scrapbook-section {
-  background: #352120;
-  color: var(--paper);
-  padding: 64px 28px 76px;
-  border-top: 3px dashed rgba(247, 214, 220, 0.3);
-}
-
-.process-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 22px;
-  margin-top: 26px;
-}
-
-.process-polaroid {
+.section-title {
   margin: 0;
-  background: #fbf5ee;
-  color: #2d1d1c;
-  padding: 12px 12px 16px;
-  border-radius: 4px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+  font: 900 clamp(30px, 4vw, 46px)/1.08 var(--display);
 }
 
-.process-polaroid.wide {
-  grid-column: 1 / -1;
+.section-title span {
+  display: inline-block;
+  padding: 0 12px;
+  background: var(--accent2);
+  color: #141210;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: rotate(-1deg);
 }
 
-.process-polaroid img {
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.polaroid-collage-card {
+  background: var(--card);
+  border: 3.5px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 8px 8px 0 var(--ink);
+  padding: 20px;
+  transform: rotate(-1.5deg);
+}
+
+.polaroid-caption {
+  margin-top: 14px;
+  text-align: center;
+  font: 800 15px/1.3 var(--display);
+}
+
+.bio-scrapbook-card {
+  position: relative;
+  background: var(--card);
+  border: 3.5px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 8px 8px 0 var(--ink);
+  padding: 32px 34px;
+}
+
+.bio-scrapbook-card p {
+  margin: 0 0 16px;
+  font-size: 16.5px;
+}
+
+.chapters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 2.5px dashed var(--ink);
+}
+
+.chapter-card {
+  text-align: left;
+  padding: 14px;
+  border-radius: 14px;
+  border: 2.5px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.chapter-card strong {
+  display: block;
+  font: 800 13.5px/1.2 var(--display);
+  margin-bottom: 5px;
+}
+
+.chapter-card span {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.chapter-card:hover,
+.chapter-card.active {
+  background: var(--accent4);
+  color: #141210;
+  transform: translateY(-3px);
+}
+
+/*Temporality Forest Journal Drawer inside About*/
+.forest-bloom-banner {
+  margin-top: 22px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  border: 3px solid var(--ink);
+  background: #E8F8EE;
+  color: #102417;
+  box-shadow: 5px 5px 0 var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.forest-bloom-banner.unlocked {
+  background: var(--accent4);
+}
+
+/* ---------- 4. PORTFOLIO / PROJECTS SECTION ---------- */
+.projects-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 26px;
+  padding: 14px 18px;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font: 800 13px/1 var(--sans);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--accent1);
+  color: #fff;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 3.5px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 7px 7px 0 var(--ink);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+.project-art-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10.5;
+  border-bottom: 3px solid var(--ink);
+  overflow: hidden;
+  background: #171429;
+}
+
+.project-art-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 2px solid #141210;
+  background: var(--accent2);
+  color: #141210;
+  font: 800 11px/1 var(--mono);
+  box-shadow: 2px 2px 0 #141210;
+}
+
+.project-info {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.project-info h3 {
+  margin: 0 0 6px;
+  font: 800 20px/1.2 var(--display);
+}
+
+.project-info p {
+  margin: 0;
+  font-size: 14.5px;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- 5. PROCESS SECTION ---------- */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 24px;
+}
+
+.process-figure {
+  margin: 0;
+  background: var(--card);
+  border: 3.5px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 7px 7px 0 var(--ink);
+  overflow: hidden;
+}
+
+.process-figure img {
   width: 100%;
   height: auto;
   display: block;
-  border: 1px solid #d8c8b8;
+  border-bottom: 3px solid var(--ink);
 }
 
-.process-polaroid figcaption {
-  margin-top: 10px;
-  font: 500 15.5px/1.4 var(--serif);
+.process-figure figcaption {
+  padding: 16px 20px;
+  font-size: 14.5px;
 }
 
-.process-polaroid figcaption strong {
+.process-figure figcaption strong {
   display: block;
-  font: italic 800 17px/1.25 var(--display);
-  color: var(--crimson);
-  margin-bottom: 3px;
+  font: 800 16px/1.25 var(--display);
+  color: var(--accent1);
+  margin-bottom: 4px;
 }
 
-/* ---------- 8. FOOTER ---------- */
-.scrapbook-footer {
-  background: #1d1212;
-  color: var(--blush);
-  padding: 28px 24px 36px;
-  border-top: 1.5px solid rgba(247, 214, 220, 0.2);
+/* ---------- 6. CONTACT SECTION (RECIPROCITY POSTCARD STUDIO) ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+  gap: 28px;
+  align-items: stretch;
 }
 
-.footer-flex {
-  max-width: 1140px;
+.contact-info-card,
+.postcard-studio-card {
+  background: var(--card);
+  border: 3.5px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 8px 8px 0 var(--ink);
+  padding: 30px;
+}
+
+.social-list {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.social-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 2.5px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font: 800 14.5px/1.2 var(--sans);
+  text-decoration: none;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.social-list a:hover {
+  background: var(--accent2);
+  color: #141210;
+  transform: translateX(4px);
+}
+
+.postcard-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 2.5px dashed var(--ink);
+}
+
+.stamp-seal {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 2.5px dotted var(--ink);
+  background: var(--accent5);
+  color: #141210;
+  font: 800 12px/1 var(--mono);
+  transform: rotate(2deg);
+}
+
+.topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-row {
+  margin-bottom: 12px;
+}
+
+.form-row label {
+  display: block;
+  font: 800 13px/1.2 var(--mono);
+  margin-bottom: 5px;
+}
+
+.form-row input,
+.form-row textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 2.5px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font: 600 14.5px/1.4 var(--sans);
+}
+
+.form-row textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+/* ---------- 7. FOOTER ---------- */
+.site-footer {
+  border-top: 3.5px solid var(--ink);
+  background: var(--card);
+  padding: 28px 22px 36px;
+}
+
+.footer-inner {
+  max-width: 1220px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  font: 500 16px/1.4 var(--serif);
+  font-size: 14px;
 }
 
-.footer-nav-links {
+.footer-links {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
-.footer-nav-links a {
-  color: var(--blush);
+.footer-links a {
+  color: var(--ink);
+  font-weight: 800;
   text-decoration: none;
-  font: italic 700 16px/1 var(--display);
 }
 
-.footer-nav-links a:hover {
+.footer-links a:hover {
+  color: var(--accent1);
   text-decoration: underline;
 }
 
-/* ---------- 9. FIGMA ORNATE RED FRAME & GALLERY LIGHTBOX MODALS ---------- */
-.modal-backdrop {
+/* ---------- 8. LIVE CODE DRAWER (FOR PRESENTATION LIVE CHANGE) ---------- */
+.floating-code-btn {
   position: fixed;
-  inset: 0;
-  z-index: 320;
-  background: rgba(24, 10, 14, 0.85);
-  backdrop-filter: blur(6px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.figma-project-detail-view {
-  position: relative;
-  max-width: 940px;
-  width: 100%;
-  background: var(--pastel-pink);
-  color: var(--crimson);
-  border-radius: 14px;
-  padding: 28px 36px 36px;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
-  overflow: hidden;
-}
-
-.sunburst-fan-corner {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 185px;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.detail-top-nav {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 10px;
-}
-
-.figma-back-link {
-  border: 0;
-  background: transparent;
-  color: var(--crimson);
-  font: 500 clamp(22px, 2.6vw, 32px)/1 var(--display);
-  cursor: pointer;
-  padding: 4px 10px;
-}
-
-.figma-back-link:hover {
-  text-decoration: underline;
-}
-
-.detail-body-grid {
-  position: relative;
-  z-index: 3;
-  display: grid;
-  grid-template-columns: minmax(260px, 390px) minmax(0, 1fr);
-  align-items: center;
-  gap: 38px;
-}
-
-.detail-framed-artwork img {
-  width: 100%;
-  max-height: 450px;
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.35));
-}
-
-.detail-description-col h3 {
-  margin: 0 0 12px;
-  font: italic 800 30px/1.15 var(--display);
-  color: var(--crimson);
-}
-
-.detail-description-col p {
-  margin: 0 0 20px;
-  font: italic 700 20px/1.45 var(--sans);
-  color: var(--crimson);
-}
-
-/* Gallery Mustard Lightbox */
-.figma-gallery-lightbox {
-  position: relative;
-  max-width: 960px;
-  width: 100%;
-  background: var(--mustard);
-  border-radius: 14px;
-  padding: 18px 24px 24px;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
-  text-align: center;
-}
-
-.figma-gallery-lightbox img {
-  width: 100%;
-  max-height: 76dvh;
-  object-fit: contain;
-  border-radius: 8px;
-  display: block;
-  margin: 0 auto;
-}
-
-/* ---------- 10. DISCREET LIVE CODE DRAWER (FOR PRESENTATION LIVE CHANGE) ---------- */
-.floating-code-tab {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
+  right: 18px;
+  bottom: 18px;
   z-index: 150;
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1.5px solid var(--blush);
-  background: rgba(45, 29, 28, 0.9);
-  color: var(--blush);
-  font: italic 700 14px/1 var(--display);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-  cursor: pointer;
-}
-
-.floating-code-tab:hover {
-  background: var(--blush);
-  color: var(--espresso);
 }
 
 .code-win {
   position: fixed;
   z-index: 999;
-  right: 16px;
-  top: 52px;
-  bottom: 56px;
-  width: min(560px, calc(100vw - 24px));
+  right: 18px;
+  top: 56px;
+  bottom: 66px;
+  width: min(560px, calc(100vw - 28px));
   display: flex;
   flex-direction: column;
-  background: #fbf5ee;
-  color: #221314;
-  border: 3px solid var(--crimson);
-  border-radius: 12px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  background: #FAF6EE;
+  color: #141210;
+  border: 3.5px solid #141210;
+  border-radius: 18px;
+  box-shadow: 10px 10px 0 #141210;
   overflow: hidden;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--mono);
 }
 
 .code-titlebar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 14px;
-  background: var(--crimson);
+  padding: 10px 14px;
+  background: var(--accent1);
   color: #fff;
-  font: 700 12.5px/1 ui-monospace, monospace;
-}
-
-.code-close-btn {
-  padding: 2px 9px;
-  border-radius: 4px;
-  border: 1px solid #fff;
-  background: transparent;
-  color: #fff;
-  font-weight: 800;
-  cursor: pointer;
+  border-bottom: 3px solid #141210;
+  font: 700 12.5px/1 var(--mono);
 }
 
 .code-presets {
@@ -1428,39 +953,31 @@ body {
   align-items: center;
   gap: 6px;
   padding: 8px 12px;
-  background: #f5e6ea;
-  border-bottom: 1.5px solid var(--crimson);
-}
-
-.preset-label {
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--crimson);
+  background: #EFE9DC;
+  border-bottom: 2.5px solid #141210;
 }
 
 .preset-btn {
-  padding: 4px 10px;
+  padding: 5px 10px;
   border-radius: 999px;
-  border: 1.5px solid var(--crimson);
+  border: 2px solid #141210;
   background: #fff;
-  color: var(--crimson);
-  font-size: 11px;
-  font-weight: 700;
+  color: #141210;
+  font: 700 11px/1 var(--mono);
   cursor: pointer;
 }
 
 .preset-btn:hover,
 .preset-btn.active {
-  background: var(--crimson);
-  color: #fff;
+  background: var(--accent2);
 }
 
 .code-body {
   flex: 1 1 auto;
   min-height: 0;
   overflow: auto;
-  background: #1c1213;
-  color: #f9edf0;
+  background: #171520;
+  color: #FAF6EE;
   display: block;
 }
 
@@ -1470,7 +987,7 @@ body {
   padding: 8px 0;
   font-size: 12px;
   line-height: 1.55;
-  border-bottom: 1.5px solid #3d2428;
+  border-bottom: 2px solid #2D293E;
 }
 
 .code-pre .ln {
@@ -1486,32 +1003,32 @@ body {
   margin-right: 8px;
   padding-right: 6px;
   text-align: right;
-  border-right: 1px solid #4d2f34;
-  color: #9e7b80;
+  border-right: 1px solid #3D3852;
+  color: #8E88A8;
   font-style: normal;
 }
 
-.code-pre .c { color: #b58d94; }
-.code-pre .k { color: #f59bb4; font-weight: 700; }
+.code-pre .c { color: #8E88A8; }
+.code-pre .k { color: #FF85A2; font-weight: 700; }
 
 .code-pre input[type="number"] {
   width: 5.5em;
   padding: 1px 5px;
-  border: 1px solid #f59bb4;
-  background: rgba(245, 155, 180, 0.15);
-  color: #ffe28a;
-  font: 700 12px/1.2 ui-monospace, monospace;
+  border: 1.5px solid #FFB800;
+  background: rgba(255, 184, 0, 0.15);
+  color: #FFB800;
+  font: 700 12px/1.2 var(--mono);
   border-radius: 4px;
 }
 
 .code-pre .ln.changed {
-  background: rgba(245, 155, 180, 0.22);
+  background: rgba(255, 184, 0, 0.22);
 }
 
 .code-rules-header {
   padding: 6px 12px;
-  background: #2b191b;
-  color: #f59bb4;
+  background: #231F32;
+  color: #14B866;
   font-size: 11px;
   font-weight: 700;
 }
@@ -1522,9 +1039,9 @@ body {
   margin: 0;
   padding: 10px 12px;
   border: 0;
-  background: #140c0d;
-  color: #f7d6dc;
-  font: 12px/1.45 ui-monospace, monospace;
+  background: #110F18;
+  color: #98F5C4;
+  font: 12px/1.45 var(--mono);
   white-space: pre;
 }
 
@@ -1535,43 +1052,27 @@ body {
   justify-content: space-between;
   gap: 8px;
   padding: 8px 12px;
-  background: #f5e6ea;
-  border-top: 1.5px solid var(--crimson);
+  background: #EFE9DC;
+  border-top: 2.5px solid #141210;
 }
 
 .code-status {
   font-size: 11px;
   font-weight: 700;
-  color: var(--crimson);
+  color: #141210;
   flex: 1 1 180px;
 }
 
-/* ---------- 11. RESPONSIVE ---------- */
+/* ---------- 9. RESPONSIVE & REDUCED MOTION ---------- */
 @media (max-width: 920px) {
-  .about-columns,
-  .gallery-figma-grid,
-  .contact-figma-grid,
-  .detail-body-grid {
+  .hero-grid,
+  .about-grid,
+  .contact-grid,
+  .process-grid {
     grid-template-columns: 1fr;
   }
-  .about-columns {
-    padding-left: 0;
-  }
-  .projects-head-block,
-  .collage-filter-row {
-    padding-left: 0;
-  }
-  .collage-posters-stage {
-    padding-right: 0;
-  }
-  .film-strips-collage {
-    flex-direction: column;
-    align-items: center;
-  }
-  .gallery-right-col {
-    align-items: flex-start;
-    text-align: left;
-    padding-top: 16px;
+  .chapters-grid {
+    grid-template-columns: 1fr;
   }
 }
 

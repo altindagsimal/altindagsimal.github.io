@@ -3,59 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Esma Şimal Altındağ · Interactive Collage &amp; Analogue Portfolio</title>
+  <title>Esma Şimal Altındağ · Living Risograph Collage Studio</title>
   <meta name="description" content="Personal portfolio website of Esma Şimal Altındağ for NMED 3203 Interactive Media Applications. Combines Agency × Temporality × Reciprocity with p5.js and GSAP.">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body id="top">
 
-  <!-- SVG Filter for Wavy Torn Crimson Paper Borders (matches Figma Projects cards) -->
-  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
-    <defs>
-      <filter id="torn-paper-edge" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </defs>
-  </svg>
-
   <!-- =====================================================================
-       SECTION 1 · SCRAPBOOK HEADER & HANDWRITTEN WHISPER RIBBON
+       SECTION 1 · HEADER & NAVIGATION + LIVE PROMISE & BLOOM BAR
        ===================================================================== -->
-  <header class="scrapbook-header" aria-label="Site navigation">
-    <div class="header-row">
-      <a href="#top" class="sa-logo-link" aria-label="Şimal Altındağ Home">
-        <span class="sa-monogram-glyph" aria-hidden="true">SA</span>
-        <span class="sa-logo-name">Şimal Altındağ</span>
+  <header class="site-header" aria-label="Site header and navigation">
+    <div class="header-inner">
+      <a href="#top" class="brand-link" aria-label="Esma Şimal Altındağ home">
+        <span class="sa-badge" aria-hidden="true">SA</span>
+        <span class="brand-copy">
+          <strong>Esma Şimal Altındağ</strong>
+          <small>New Media &amp; Communication · Yaşar University</small>
+        </span>
       </a>
 
-      <nav class="scrapbook-nav" aria-label="Main sections">
-        <a href="#about">About Me</a>
-        <a href="#projects">Projects</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#process">Process</a>
-        <a href="#contact">Contact Me</a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="nav-pill" href="#hero">Hero Wall</a>
+        <a class="nav-pill" href="#about">About Me</a>
+        <a class="nav-pill" href="#projects">Projects</a>
+        <a class="nav-pill" href="#process">Process</a>
+        <a class="nav-pill" href="#contact">Contact</a>
       </nav>
 
-      <button id="top-env-btn" class="envelope-pill-trigger" type="button" aria-expanded="false">
-        ✉ Open Envelope Menu
-      </button>
+      <div class="header-tools">
+        <button id="top-stamp-btn" class="collage-btn yellow" type="button" title="Stamp a new paper cutout onto the collage wall (Key: Space)">
+          ✦ Stamp Cutout
+        </button>
+      </div>
     </div>
 
-    <!-- Soft Paper Whisper Strip (Keeps Interaction Promise Across the Site) -->
-    <div class="whisper-ribbon" role="region" aria-label="Scrapbook studio dialogue">
-      <div class="whisper-inner">
-        <div class="whisper-note">
-          <span class="whisper-heart" aria-hidden="true">✦</span>
-          <span id="dialogue-text">Welcome to my scrapbook! Move across the ribbon, open my pink envelope, or rearrange the taped paper notes.</span>
+    <!-- Live Interaction Promise Bar (Keeps Reciprocity & Temporality Visible Across Entire Site) -->
+    <div class="promise-bar" role="region" aria-label="Live interaction promise status">
+      <div class="promise-bar-inner">
+        <div class="whisper-box">
+          <span class="reciprocity-tag" id="reciprocity-tag">PROMISE · AGENCY × TEMPORALITY × RECIPROCITY</span>
+          <span class="whisper-text" id="dialogue-text">Welcome! Stamp cutouts on my collage canvas, drag paper stickers, or switch mood palettes—this studio remembers what you touch.</span>
         </div>
 
-        <div class="film-warmth-indicator" title="As you spend time here or click the Kodak 400 roll, my 35mm photographs develop from sepia film into full colour">
-          <span>35mm Kodak 400 Film: <strong id="darkroom-pct">22%</strong> developed</span>
-          <div class="warmth-bar" aria-hidden="true">
-            <div class="warmth-fill" id="darkroom-bar-fill"></div>
+        <div class="bloom-meter-box" title="Temporality rule: my Forest &amp; Travel Journal blooms from 0% to 100% as you spend time on the site">
+          <span>🌲 Forest Bloom: <strong id="bloom-pct">20%</strong></span>
+          <div class="bloom-track" aria-hidden="true">
+            <div class="bloom-fill" id="bloom-bar-fill"></div>
           </div>
-          <button id="agitate-top-btn" class="paper-tag-btn" type="button">Develop Film ✦</button>
+          <button id="bloom-top-btn" class="mini-bloom-btn" type="button" title="Grow the Forest Journal faster (Key: T)">
+            🌱 Bloom +5s
+          </button>
         </div>
       </div>
     </div>
@@ -63,406 +60,403 @@
 
   <main>
     <!-- ===================================================================
-         SECTION 2 · HERO (EXACT FIGMA 46-212: ESPRESSO BROWN + OP-ART RIBBON)
+         SECTION 2 · HERO (LIVING RISOGRAPH COLLAGE WALL · p5.js + GSAP)
          =================================================================== -->
-    <section id="hero" class="hero-canvas-section" aria-labelledby="hero-heading">
-      <!-- p5.js Flowing Black & White Op-Art Wavy Ribbon -->
-      <div id="ribbon-canvas-host" aria-hidden="true"></div>
+    <section id="hero" class="hero-section" aria-labelledby="hero-heading">
+      <div class="hero-grid">
+        <!-- Left Column: Identity, Interaction Promise & Mood Palette Switcher -->
+        <div class="collage-panel">
+          <div class="washi-strip" aria-hidden="true"></div>
 
-      <div class="hero-centerpiece">
-        <div class="hero-portrait-cluster">
-          <p class="hi-word">Hi!</p>
+          <div>
+            <span class="kicker-pill">✦ NMED 3203 · INTERACTIVE PERSONAL STUDIO</span>
+            <h1 id="hero-heading" class="hero-title">
+              Hi! I’m <span class="highlight-word">Şimal</span> Altındağ.
+            </h1>
 
-          <div class="portrait-medallion" id="portrait-ring" title="Click to open my pink envelope menu">
-            <img src="assets/hero-portrait.png" alt="Circular line-art portrait of Şimal Altındağ">
-          </div>
-
-          <h1 id="hero-heading" class="im-simal-word">I’m <em>Şimal</em></h1>
-        </div>
-
-        <button id="hero-env-btn" class="figma-portfolio-pill" type="button" aria-expanded="false">
-          Check out my portfolio!
-        </button>
-
-        <p class="hero-promise-whisper" id="promise-copy">
-          Open my pink envelope, drag the washi-taped paper notes below, and watch my 35mm film &amp; red TV respond to what you explore.
-        </p>
-
-        <!-- Movable Washi-Taped Paper Notes (Premise 01: Agency) -->
-        <div class="floating-collage-notes" aria-label="Draggable scrapbook notes">
-          <span class="scrap-stamp pinned" style="--tilt:-3deg;" tabindex="0" role="button" data-stamp="From Düzce to İzmir">From Düzce to İzmir</span>
-          <span class="scrap-stamp pinned" style="--tilt:2.5deg;" tabindex="0" role="button" data-stamp="Yaşar University · Full Scholarship">Yaşar University · YKS #4,185</span>
-          <span class="scrap-stamp" style="--tilt:-2deg;" tabindex="0" role="button" data-stamp="35mm Kodak 400 Analogue">35mm Kodak 400 Hobby</span>
-          <span class="scrap-stamp" style="--tilt:3deg;" tabindex="0" role="button" data-stamp="One Backpack &amp; Forest House">One Backpack &amp; Forest Dream</span>
-        </div>
-      </div>
-
-      <!-- FIGMA PINK TEXTURED PAPER ENVELOPE OVERLAY (EXACT FRAME 46-217) -->
-      <div id="envelope-modal" class="envelope-overlay" hidden role="dialog" aria-modal="true" aria-label="Pink paper envelope navigation menu">
-        <div class="figma-envelope-card">
-          <div class="envelope-img-stage">
-            <img src="assets/pink-envelope.png" alt="Pink textured paper envelope with About Me, Projects, Gallery, Contact Me and SA monogram">
-            <a class="envelope-hotspot-link hs-about" href="#about" data-env-nav="about" aria-label="Go to About Me">•About Me</a>
-            <a class="envelope-hotspot-link hs-projects" href="#projects" data-env-nav="projects" aria-label="Go to Projects">•Projects</a>
-            <a class="envelope-hotspot-link hs-gallery" href="#gallery" data-env-nav="gallery" aria-label="Go to Gallery">•Gallery</a>
-            <a class="envelope-hotspot-link hs-contact" href="#contact" data-env-nav="contact" aria-label="Go to Contact Me">•Contact Me</a>
-            <button type="button" class="hs-sa-close" id="env-sa-close-btn" aria-label="Close envelope menu" title="Close envelope"></button>
-          </div>
-          <p class="envelope-close-caption">Click any section on the pink insert card — or click the <strong>SA</strong> seal to fold the envelope.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 3 · ABOUT ME (EXACT FIGMA 51-246: BURGUNDY + LIME GREEN)
-         =================================================================== -->
-    <section id="about" class="about-figma-section" aria-labelledby="about-heading">
-      <div class="lime-stripes-vertical" aria-hidden="true"></div>
-      <div class="lime-stripes-horizontal" aria-hidden="true"></div>
-
-      <div class="figma-stage-inner">
-        <a href="#top" class="corner-sa-monogram" style="color: var(--lime);" title="Back to top">SA</a>
-
-        <div class="about-columns">
-          <div class="about-left-col">
-            <h2 id="about-heading" class="figma-italic-heading">ABOUT ME</h2>
-            <div class="about-framed-portrait">
-              <img src="assets/about-framed-photo.png" alt="Şimal Altındağ blowing pink bubblegum inside an ornate lime-green vintage picture frame">
-            </div>
-          </div>
-
-          <div class="about-story-paper">
-            <div class="polka-washi-tape" aria-hidden="true"></div>
-
-            <p>
-              I’m Şimal Altındağ. I’m originally from Düzce. In the 2023 university entrance exam (YKS), I ranked 4,185th and got accepted into Yaşar University’s New Media and Communication Department with a full scholarship. After studying English prep for one year, I started my department.
-            </p>
-            <p>
-              I’m very happy in my department; I’m taking courses that introduce me to many different career paths, and seeing all areas of media will help me make the best decision for my future.
-            </p>
-            <p>
-              My biggest dream is to travel the world with just one backpack. Meeting new people and new cultures truly excites me. Later on, I want to start my own business in the field of communication and live my life working from home in a beautiful house surrounded by nature, in the middle of a forest.
-            </p>
-
-            <!-- Tactile Paper Bookmark Tabs (Agency + Reciprocity) -->
-            <div class="paper-bookmarks" role="group" aria-label="Explore my story chapters">
-              <button type="button" class="bookmark-tab active" data-lens="origin" data-lens-msg="From Düzce to ranking 4,185th in YKS for a full scholarship at Yaşar University’s New Media and Communication department.">
-                ✦ Düzce &amp; Full Scholarship
-              </button>
-              <button type="button" class="bookmark-tab" data-lens="making" data-lens-msg="My approach to making blends tactile paper collage, social advocacy posters, analogue 35mm film, and interactive media.">
-                ✦ My Way of Making
-              </button>
-              <button type="button" class="bookmark-tab" data-lens="forest" data-lens-msg="My dream: travelling the world with one backpack and running my own communication studio from a house in the middle of a forest.">
-                ✦ One Backpack &amp; Forest House
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 4 · PROJECTS (EXACT FIGMA 58-486: PASTEL PINK + CRIMSON)
-         =================================================================== -->
-    <section id="projects" class="projects-figma-section" aria-labelledby="projects-heading">
-      <div class="crimson-stripes-top" aria-hidden="true"></div>
-      <div class="crimson-stripes-right" aria-hidden="true"></div>
-
-      <div class="figma-stage-inner">
-        <a href="#top" class="corner-sa-monogram" style="color: var(--pastel-pink); top: 38px; right: 20px;" title="Back to top">SA</a>
-
-        <div class="projects-head-block">
-          <h2 id="projects-heading" class="figma-italic-heading">PROJECTS</h2>
-          <p class="projects-lead-copy">
-            These are the posters I made for a school community/club and my favorite assignments.
-          </p>
-        </div>
-
-        <!-- Soft Paper-Ribbon Filter Tabs (Premise 01: Agency) -->
-        <div class="collage-filter-row" role="group" aria-label="Filter projects">
-          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Works (6)</button>
-          <button type="button" class="filter-btn" data-filter="poster" aria-pressed="false">Community &amp; Club Posters (4)</button>
-          <button type="button" class="filter-btn" data-filter="photo" aria-pressed="false">Photography Study (1)</button>
-          <button type="button" class="filter-btn" data-filter="interactive" aria-pressed="false">NMED 3203 Interactive Media (1)</button>
-          <button type="button" id="sort-reverse-btn" class="filter-btn">⇄ Rearrange Collage</button>
-        </div>
-
-        <!-- Staggered Wavy Torn-Crimson Collage Cards (Exact Figma 58-486 layout + Spatial Resonator) -->
-        <div class="collage-posters-stage" id="projects-grid">
-          <!-- CARD 1: 8 MART FILM SCREENING POSTER -->
-          <article class="project-card" data-category="poster" data-order="1" data-open-project="8mart" tabindex="0" role="button" aria-label="8 Mart Women's Inspiring Stories poster">
-            <div class="poster-img-holder">
-              <img src="assets/poster-8mart.png" alt="8 Mart Kadınların İlham Veren Hikayeleri film screening poster">
-            </div>
-            <div class="scrapbook-card-tag">
-              <h3>8 Mart “Kadınların İlham Veren Hikayeleri”</h3>
-              <p>Film screening poster for the Gender Equality Club.</p>
-            </div>
-          </article>
-
-          <!-- CARD 2: KENT KONSEYİ KADIN MECLİSİ POSTER -->
-          <article class="project-card" data-category="poster" data-order="2" data-open-project="kentkonseyi" tabindex="0" role="button" aria-label="Kent Konseyi Kadın Meclisi meetup poster">
-            <div class="poster-img-holder">
-              <img src="assets/poster-kentkonseyi.png" alt="Kent Konseyi Kadın Meclisi İle Buluşuyoruz meetup poster">
-            </div>
-            <div class="scrapbook-card-tag">
-              <h3>Kent Konseyi Kadın Meclisi</h3>
-              <p>Meetup poster created for the Gender Equality Club.</p>
-            </div>
-          </article>
-
-          <!-- CARD 3: TOPLU YOGA ETKİNLİĞİ POSTER -->
-          <article class="project-card" data-category="poster" data-order="3" data-open-project="yoga" tabindex="0" role="button" aria-label="Toplu Yoga Etkinliği Group Yoga Event poster">
-            <div class="poster-img-holder">
-              <img src="assets/poster-yoga.png" alt="Toplu Yoga Etkinliği Group Yoga Event poster">
-            </div>
-            <div class="scrapbook-card-tag">
-              <h3>Toplu Yoga Etkinliği</h3>
-              <p>Group yoga poster for Social CSS Appreciations Community.</p>
-            </div>
-          </article>
-
-          <!-- CARD 4: EMOTION-THEMED EYE PHOTOGRAPHY -->
-          <article class="project-card" data-category="photo" data-order="4" data-open-project="eyes" tabindex="0" role="button" aria-label="Emotion-themed 3-panel eye photography">
-            <div class="poster-img-holder">
-              <img src="assets/photo-eyes.png" alt="Three-panel black and white emotion-themed eye photograph">
-            </div>
-            <div class="scrapbook-card-tag">
-              <h3>Emotion Eye Triptych</h3>
-              <p>An emotion-themed photograph for my photography class.</p>
-            </div>
-          </article>
-
-          <!-- CARD 5: CİNSİYETSİZ KOLTUKLAR WORKSHOP POSTER -->
-          <article class="project-card" data-category="poster" data-order="5" data-open-project="koltuklar" tabindex="0" role="button" aria-label="Cinsiyetsiz Koltuklar Discussion Workshop poster">
-            <div class="poster-img-holder">
-              <img src="assets/poster-koltuklar.png" alt="Cinsiyetsiz Koltuklar Tartışma Atölyesi discussion workshop poster">
-            </div>
-            <div class="scrapbook-card-tag">
-              <h3>Cinsiyetsiz Koltuklar</h3>
-              <p>Discussion workshop poster for the Gender Equality Club.</p>
-            </div>
-          </article>
-
-          <!-- CARD 6: NMED 3203 ASSIGNMENT 1 — SPATIAL RESONATOR (IN MATCHING TORN-PAPER COLLAGE FRAME) -->
-          <article class="project-card" data-category="interactive" data-order="6">
-            <div class="poster-img-holder" data-open-project="spatial-resonator">
-              <img src="assets/spatial-resonator.png" alt="Spatial Resonator NMED 3203 interactive sound and light sequencer">
-            </div>
-            <div class="scrapbook-card-tag">
-              <h3>Spatial Resonator · NMED 3203</h3>
-              <p>Assignment 1 (Context × Feedback): window size &amp; room light sequencer.</p>
-              <div class="scrapbook-card-links">
-                <a class="scrap-link-pill" href="./premise-remix/index.html" target="_blank" rel="noopener">Open Project ↗</a>
-                <button type="button" class="scrap-link-pill secondary" data-open-project="spatial-resonator">Frame View</button>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 5 · GALLERY (EXACT FIGMA 51-240: MUSTARD YELLOW + 35MM FILM)
-         =================================================================== -->
-    <section id="gallery" class="gallery-figma-section" aria-labelledby="gallery-heading">
-      <div class="figma-stage-inner">
-        <a href="#top" class="corner-sa-monogram" style="color: #1a1512; top: -18px; right: 8px;" title="Back to top">SA</a>
-
-        <div class="gallery-figma-grid">
-          <!-- Left/Center: Two Vertical Black 35mm Perforated Film Strips + Tilted Kodak 400 Roll -->
-          <div class="film-strips-collage">
-            <!-- Real Kodak 400 Canister at Top-Left (click to develop film!) -->
-            <div class="kodak-canister-sticker" id="kodak-roll-btn" role="button" tabindex="0" title="Click the Kodak 400 roll to develop the 35mm film faster!">
-              <img src="assets/kodak-canister.png" alt="Kodak 400 35mm color print film canister">
-            </div>
-
-            <!-- Left Vertical 35mm Strip (Frames 1, 2, 3) -->
-            <div class="vertical-35mm-strip" aria-label="First 35mm film strip">
-              <figure class="film-frame-card" data-gallery-idx="1" data-caption="Wooden cabin in warm afternoon light leak (Kodak 400 35mm)">
-                <img class="film-photo-img" src="assets/film-1.png" alt="Analogue 35mm photograph of an elder man before a wooden cabin with warm light leak">
-                <span class="film-edge-code">▶ 4</span>
-              </figure>
-
-              <figure class="film-frame-card" data-gallery-idx="2" data-caption="Sleeping ginger and white cat on a quiet afternoon (Kodak 400 35mm)">
-                <img class="film-photo-img" src="assets/film-2.png" alt="Analogue 35mm photograph of a sleeping orange and white cat">
-                <span class="film-edge-code">▶ 3A</span>
-              </figure>
-
-              <figure class="film-frame-card" data-gallery-idx="3" data-caption="Friends and family gathered around an outdoor garden table (Kodak 400 35mm)">
-                <img class="film-photo-img" src="assets/film-3.png" alt="Analogue 35mm photograph of people gathered around a garden table">
-                <span class="film-edge-code">▶ 3</span>
-              </figure>
-            </div>
-
-            <!-- Right Vertical 35mm Strip (Frames 4, 5, 6) -->
-            <div class="vertical-35mm-strip" aria-label="Second 35mm film strip">
-              <figure class="film-frame-card" data-gallery-idx="4" data-caption="Cat looking out from summer green leaves (Kodak 400 35mm)">
-                <img class="film-photo-img" src="assets/film-4.png" alt="Analogue 35mm photograph of a cat among green leaves">
-                <span class="film-edge-code">▶ 4</span>
-              </figure>
-
-              <figure class="film-frame-card" data-gallery-idx="5" data-caption="Garden lawn and afternoon trees (Kodak 400 35mm)">
-                <img class="film-photo-img" src="assets/film-5.png" alt="Analogue 35mm photograph of a garden with trees and hydrangeas">
-                <span class="film-edge-code">▶ 3A</span>
-              </figure>
-
-              <figure class="film-frame-card" data-gallery-idx="6" data-caption="Self-portrait holding my vintage Zenit SLR film camera (Kodak 400 35mm)">
-                <img class="film-photo-img" src="assets/film-6.png" alt="Self-portrait of Şimal holding her vintage Zenit analogue SLR camera">
-                <span class="film-edge-code">▶ 3</span>
-              </figure>
-            </div>
-          </div>
-
-          <!-- Right Column: GALLERY Title, Subtitle, Darkroom Note & Hanging Vintage SLR Camera -->
-          <div class="gallery-right-col">
-            <h2 id="gallery-heading" class="figma-italic-heading">GALLERY</h2>
-            <p class="gallery-sub-copy">
-              Analogue photography is my hobby. These are some of the photos that I take.
-            </p>
-
-            <div class="darkroom-paper-note">
-              <div id="darkroom-stage-label"><strong>Kodak 400 Darkroom (22%):</strong> My 35mm frames develop into full colour as you spend time here.</div>
-              <p id="darkroom-secret" style="margin: 8px 0 10px; font-size: 14px;">
-                Click any photograph on the film strips to inspect its full 35mm print—or click the <strong>Kodak 400 roll</strong> to develop the colours faster.
+            <div class="promise-callout">
+              <strong>★ What This Site Promises You (Agency × Temporality × Reciprocity)</strong>
+              <p id="promise-copy">
+                Getting to know me is like co-creating a living collage wall: <strong>you can stamp colorful paper cutouts, drag my stickers, and switch the studio’s mood palette</strong> (<em>Agency</em>); <strong>the longer you stay, the more my Forest &amp; Backpack Journal blooms</strong> (<em>Temporality</em>); and <strong>my studio notices what you explore most and stamps a custom Contact Postcard just for you</strong> (<em>Reciprocity</em>).
               </p>
-              <button type="button" id="agitate-btn" class="paper-tag-btn">✦ Develop 35mm Film Bath</button>
             </div>
 
-            <figure class="hanging-camera-figure" id="hanging-camera-btn" title="Click my hanging Zenit SLR camera to develop a frame">
-              <img src="assets/hanging-camera.png" alt="Hanging vintage Zenit SLR film camera on a strap">
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 6 · CONTACT ME (EXACT FIGMA 51-251: NAVY + RETRO RED TV)
-         =================================================================== -->
-    <section id="contact" class="contact-figma-section" aria-labelledby="contact-heading">
-      <div class="op-corner-bl" aria-hidden="true"></div>
-      <div class="op-corner-tr" aria-hidden="true"></div>
-
-      <div class="figma-stage-inner">
-        <a href="#top" class="corner-sa-monogram" style="color: var(--tv-red); left: 8px; right: auto; top: -22px;" title="Back to top">SA</a>
-
-        <div class="contact-figma-grid">
-          <div class="contact-left-col">
-            <h2 id="contact-heading" class="figma-italic-heading">CONTACT ME</h2>
-            <p class="contact-lead">
-              You can contact me anytime about anything from here.
-            </p>
-
-            <ul class="contact-items" aria-label="Contact addresses">
-              <li>
-                <a href="mailto:altindagsimal@gmail.com">
-                  <span aria-hidden="true">✉</span>
-                  <span>altindagsimal@gmail.com</span>
-                </a>
-              </li>
-              <li>
-                <a href="https://www.instagram.com/simaltndag_/" target="_blank" rel="noopener noreferrer">
-                  <span aria-hidden="true">◎</span>
-                  <span>@simaltndag_</span>
-                </a>
-              </li>
-              <li>
-                <a href="https://github.com/altindagsimal" target="_blank" rel="noopener noreferrer">
-                  <span aria-hidden="true">⌘</span>
-                  <span>github.com/altindagsimal</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Right Column: Real Figma Red Portable CRT TV Held by Hand + Live Inputs Inside Screen -->
-          <div class="tv-collage-wrapper">
-            <img class="tv-backdrop-img" src="assets/retro-tv-collage.png" alt="Retro red portable television held by a hand with a dangling red corded telephone">
-
-            <!-- Live Form Inputs Overlaid Directly Inside the 3 Light-Gray TV Screen Boxes -->
-            <form id="tv-form" class="tv-interactive-overlay" aria-label="Send a message through the retro red television">
-              <input id="tv-name" class="tv-screen-input" type="text" placeholder="Name" aria-label="Name" required>
-              <input id="tv-mail" class="tv-screen-input" type="email" placeholder="Mail" aria-label="Mail" required>
-              <textarea id="tv-message" class="tv-screen-textarea" placeholder="Message" aria-label="Message" required>Hi Şimal! I loved exploring your scrapbook portfolio and 35mm photographs.</textarea>
-            </form>
-
-            <div class="tv-controls-under">
-              <div class="tv-ch-pills" role="group" aria-label="Tune TV conversation topic">
-                <button type="button" class="tv-ch-btn active" data-tv-ch="1">✦ Say Hello</button>
-                <button type="button" class="tv-ch-btn" data-tv-ch="3">✦ Club Posters</button>
-                <button type="button" class="tv-ch-btn" data-tv-ch="4">✦ 35mm Photography</button>
-                <button type="button" class="tv-ch-btn" data-tv-ch="2">✦ Spatial Resonator</button>
+            <div class="palette-switcher" role="group" aria-label="Choose studio risograph color palette">
+              <span class="palette-label">🎨 SWITCH COLLAGE MOOD PALETTE (AGENCY):</span>
+              <div class="palette-btns">
+                <button type="button" class="palette-chip active" data-palette="risograph" aria-pressed="true">✦ Pop Risograph</button>
+                <button type="button" class="palette-chip" data-palette="forest" aria-pressed="false">🌲 Forest Studio</button>
+                <button type="button" class="palette-chip" data-palette="sunset" aria-pressed="false">🎒 Backpack Sunset</button>
+                <button type="button" class="palette-chip" data-palette="midnight" aria-pressed="false">☾ Night Zine</button>
               </div>
-              <button type="submit" form="tv-form" class="tv-send-pill">Send Message ↗</button>
             </div>
-            <p id="tv-feedback" style="margin: 6px 0 0; font-style: italic; color: #f7d6dc; font-size: 14.5px;" role="status"></p>
+          </div>
+
+          <div class="hero-action-row">
+            <button id="stamp-hero-btn" class="collage-btn primary" type="button">
+              ✦ Stamp Paper Cutout [Space]
+            </button>
+            <button id="shuffle-stickers-btn" class="collage-btn yellow" type="button">
+              ⇄ Shuffle Stickers [S]
+            </button>
+            <a href="#projects" class="collage-btn mint">
+              Explore My Projects ↓
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive p5.js Collage Board + Draggable Paper Stickers -->
+        <div class="canvas-board-panel" aria-label="Interactive p5.js collage canvas and draggable stickers">
+          <div class="board-topbar">
+            <span>✂ LIVING COLLAGE WALL (p5.js + GSAP)</span>
+            <span id="cutout-counter">14 Paper Cutouts Active</span>
+          </div>
+
+          <div class="board-stage" id="board-stage" title="Click anywhere to stamp a new risograph paper cutout!">
+            <!-- p5.js Interactive Paper Cutouts Canvas -->
+            <div id="collage-canvas-host" aria-hidden="true"></div>
+
+            <!-- Draggable Paper Collage Stickers (Premise 01: Agency) -->
+            <div class="stickers-layer">
+              <div class="collage-sticker s1" tabindex="0" role="button" data-sticker="Düzce → İzmir">📍 Düzce → İzmir</div>
+              <div class="collage-sticker s2" tabindex="0" role="button" data-sticker="YKS #4,185 Full Scholarship">🎓 YKS #4,185 Full Scholarship</div>
+              <div class="collage-sticker s3" tabindex="0" role="button" data-sticker="Yaşar New Media">✨ Yaşar New Media</div>
+              <div class="collage-sticker s4" tabindex="0" role="button" data-sticker="1 Backpack World Dream">🎒 1 Backpack World Dream</div>
+              <div class="collage-sticker s5" tabindex="0" role="button" data-sticker="Forest House Studio">🌲 Forest House Studio</div>
+              <div class="collage-sticker s6" tabindex="0" role="button" data-sticker="35mm Analogue Soul">📷 35mm Analogue Soul</div>
+            </div>
+          </div>
+
+          <div class="board-footbar">
+            <span>Click canvas to stamp cutouts · Drag stickers freely</span>
+            <button type="button" id="clear-cutouts-btn" class="mini-bloom-btn" style="background:#141210; color:#FFB800; border-color:#141210;">
+              ↺ Reset Wall
+            </button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         SECTION 7 · PROCESS OUTPUTS (WIREFRAME & EARLY FIGMA PROTOTYPE)
+         SECTION 3 · ABOUT ME (STORY COLLAGE, INTERESTS & FOREST DREAM)
          =================================================================== -->
-    <section id="process" class="process-scrapbook-section" aria-labelledby="process-heading">
-      <div class="figma-stage-inner">
-        <h2 id="process-heading" class="figma-italic-heading" style="font-size: clamp(32px, 4vw, 48px);">Design Process &amp; Wireframes</h2>
-        <p style="margin: 6px 0 0; font-size: 18px; color: var(--blush); max-width: 720px;">
-          How my early static Figma scrapbook prototype evolved into an interactive web experience with <strong>p5.js</strong> and <strong>GSAP</strong> (full archive in <a href="./process/README.md" style="color: #fff;"><code>./process/</code></a>).
+    <section id="about" class="section-block" aria-labelledby="about-heading">
+      <div class="section-head">
+        <div>
+          <span class="kicker-pill">01 · GETTING TO KNOW ME</span>
+          <h2 id="about-heading" class="section-title"><span>About Me</span> &amp; My Way of Making</h2>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <!-- Left Column: Crisp Vector Polaroid Collage Illustration -->
+        <div class="polaroid-collage-card">
+          <svg viewBox="0 0 440 440" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Colorful collage illustration of Şimal's forest cabin dream, travel backpack, and camera">
+            <rect width="440" height="440" rx="14" fill="#2454FF" stroke="#141210" stroke-width="4"/>
+            <!-- Sunburst circle -->
+            <circle cx="335" cy="95" r="56" fill="#FFB800" stroke="#141210" stroke-width="3.5"/>
+            <!-- Forest hills & pine trees -->
+            <path d="M0,310 Q110,235 230,305 T440,285 L440,440 L0,440 Z" fill="#14B866" stroke="#141210" stroke-width="3.5"/>
+            <polygon points="85,175 135,295 35,295" fill="#102417" stroke="#141210" stroke-width="3"/>
+            <polygon points="355,165 405,290 305,290" fill="#102417" stroke="#141210" stroke-width="3"/>
+            <!-- Forest Studio Cabin cutout -->
+            <rect x="145" y="210" width="150" height="115" rx="8" fill="#FAF6EE" stroke="#141210" stroke-width="3.5"/>
+            <polygon points="130,215 220,140 310,215" fill="#FF4D2E" stroke="#141210" stroke-width="3.5"/>
+            <rect x="198" y="262" width="44" height="63" rx="6" fill="#FFB800" stroke="#141210" stroke-width="3"/>
+            <!-- Sticker labels inside illustration -->
+            <g transform="translate(26, 36) rotate(-4)">
+              <rect x="0" y="0" width="176" height="42" rx="10" fill="#FF85A2" stroke="#141210" stroke-width="3"/>
+              <text x="88" y="27" font-size="15" font-weight="900" text-anchor="middle" fill="#141210">DÜZCE → İZMİR</text>
+            </g>
+            <g transform="translate(80, 355) rotate(2)">
+              <rect x="0" y="0" width="280" height="50" rx="12" fill="#FFB800" stroke="#141210" stroke-width="3.5"/>
+              <text x="140" y="31" font-size="15.5" font-weight="900" text-anchor="middle" fill="#141210">1 BACKPACK · FOREST STUDIO</text>
+            </g>
+          </svg>
+          <div class="polaroid-caption">
+            Esma Şimal Altındağ · New Media &amp; Communication Full Scholar
+          </div>
+        </div>
+
+        <!-- Right Column: Biography + Interactive Chapter Cards + Temporality Bloom Drawer -->
+        <div class="bio-scrapbook-card">
+          <div class="washi-strip" style="left:auto; right:32px; background:var(--accent2); transform:rotate(4deg);" aria-hidden="true"></div>
+
+          <p>
+            I’m <strong>Esma Şimal Altındağ</strong>. I’m originally from Düzce. In the 2023 university entrance exam (YKS), I ranked <strong>4,185th</strong> and got accepted into <strong>Yaşar University’s New Media and Communication Department</strong> with a full scholarship. After studying English prep for one year, I started my department.
+          </p>
+          <p>
+            I’m very happy in my department; I’m taking courses that introduce me to many different career paths—from interactive web applications and sound design to visual storytelling and analogue photography—and seeing all areas of media helps me make the best decision for my future.
+          </p>
+          <p>
+            My biggest dream is to travel the world with just one backpack. Meeting new people and new cultures truly excites me. Later on, I want to start my own business in the field of communication and live my life working from home in a beautiful house surrounded by nature, in the middle of a forest.
+          </p>
+
+          <!-- 3 Interactive Story Chapter Cards (Agency + Reciprocity) -->
+          <div class="chapters-grid" role="group" aria-label="Click a chapter to explore my approach">
+            <button type="button" class="chapter-card active" data-chapter="origin" data-chapter-msg="Chapter 01 · From Düzce to ranking 4,185th in YKS for a full scholarship at Yaşar University New Media &amp; Communication.">
+              <strong>01 · Scholarship Journey</strong>
+              <span>Düzce → YKS #4,185 → Yaşar University Full Scholarship.</span>
+            </button>
+            <button type="button" class="chapter-card" data-chapter="making" data-chapter-msg="Chapter 02 · My Way of Making: I combine colorful paper-cutout collage aesthetics with rule-driven interactive web code.">
+              <strong>02 · Way of Making</strong>
+              <span>Colorful tactile collage meets interactive media rules.</span>
+            </button>
+            <button type="button" class="chapter-card" data-chapter="dream" data-chapter-msg="Chapter 03 · My Forest Dream: Travelling the world with one backpack, then running my own communication studio in a forest house.">
+              <strong>03 · Forest &amp; Backpack</strong>
+              <span>Global cultures with one backpack &amp; a forest studio.</span>
+            </button>
+          </div>
+
+          <!-- Temporality Bloom Journal Banner -->
+          <div id="forest-bloom-banner" class="forest-bloom-banner" role="status">
+            <div>
+              <strong id="bloom-stage-title" style="display:block; font-family:var(--display); font-size:16px;">🌱 Stage 1/3 · Fresh Paper Cutouts (20% Bloomed)</strong>
+              <span id="bloom-stage-note" style="font-size:13.5px;">Stay a little longer—or click the button—to watch my forest studio journal bloom and unlock my secret note at 85%.</span>
+            </div>
+            <button type="button" id="bloom-about-btn" class="collage-btn mint">
+              🌱 Bloom Time (+5s)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 4 · PORTFOLIO / PROJECTS (SPATIAL RESONATOR + READY SLOTS)
+         =================================================================== -->
+    <section id="projects" class="section-block" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <div>
+          <span class="kicker-pill">02 · COURSE WORK &amp; CREATIVE ARCHIVE</span>
+          <h2 id="projects-heading" class="section-title"><span>Portfolio</span> &amp; Course Projects</h2>
+        </div>
+        <p style="margin:0; max-width:440px; font-weight:600;">
+          Every project I built in NMED 3203 alongside ready-to-expand collage cards for my visual communication and photography works.
         </p>
+      </div>
 
-        <div class="process-cards-grid">
-          <figure class="process-polaroid wide">
-            <img src="process/00-wireframe-and-flow.svg" alt="Information architecture, wireframe and interaction flow diagram">
-            <figcaption>
-              <strong>1 · Information Architecture, Wireframe &amp; Interaction Flow</strong>
-              Mapping the six required sections and the dependency loop between <em>Agency</em> (opening the envelope, rearranging notes, filtering cards), <em>Temporality</em> (developing the 35mm Kodak 400 film strip over visit time), and <em>Reciprocity</em> (studio whispers &amp; auto-tuned Red TV topics).
-            </figcaption>
-          </figure>
+      <!-- Filter & Reorder Toolbar (Premise 01: Agency) -->
+      <div class="projects-toolbar" role="region" aria-label="Filter and reorder portfolio cards">
+        <div class="filter-pills" role="group" aria-label="Filter projects by medium">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects (4)</button>
+          <button type="button" class="filter-btn" data-filter="interactive" aria-pressed="false">★ NMED 3203 Interactive Media</button>
+          <button type="button" class="filter-btn" data-filter="visual" aria-pressed="false">Visual &amp; Poster Design</button>
+          <button type="button" class="filter-btn" data-filter="photo" aria-pressed="false">Analogue Photography</button>
+        </div>
+        <button type="button" id="flip-projects-btn" class="collage-btn yellow">
+          ⇄ Reorder Cards
+        </button>
+      </div>
 
-          <figure class="process-polaroid">
-            <img src="process/01-figma-hero-prototype.png" alt="Early Figma Hero prototype frame">
-            <figcaption>
-              <strong>2 · Early Figma Hero &amp; Envelope</strong>
-              The static black-and-white optical ribbon from my Figma prototype became a live <strong>p5.js</strong> wave ribbon that bends with cursor movement.
-            </figcaption>
-          </figure>
+      <div class="projects-grid" id="projects-grid">
+        <!-- CARD 1: NMED 3203 ASSIGNMENT 1 — SPATIAL RESONATOR (/premise-remix/) -->
+        <article class="project-card" data-category="interactive" data-order="1">
+          <div class="project-art-wrap">
+            <img src="assets/project-spatial-resonator.svg" alt="Colorful collage illustration of Spatial Resonator 8x8 sequencer">
+            <span class="project-badge">★ Assignment 1 · Context × Feedback</span>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>Spatial Resonator (SPATIAL_RESONATOR.EXE)</h3>
+              <p>An 8×8 musical step sequencer where your browser window size acts as an acoustic room (pitch &amp; hall echo) and real room light controls tempo and visual feedback layers.</p>
+            </div>
+            <div class="project-links">
+              <a class="collage-btn primary" href="./premise-remix/index.html" target="_blank" rel="noopener">
+                ▶ Launch App (/premise-remix/) ↗
+              </a>
+            </div>
+          </div>
+        </article>
 
-          <figure class="process-polaroid">
-            <img src="process/04-figma-projects-overview.png" alt="Early Figma Projects detail frame">
-            <figcaption>
-              <strong>3 · Ornate Vintage Frame &amp; Course Work</strong>
-              Preserving my torn crimson borders and vintage ornate red frames while integrating my NMED 3203 project <em>Spatial Resonator</em> (<code>/premise-remix/</code>).
-            </figcaption>
-          </figure>
+        <!-- CARD 2: VISUAL COMMUNICATION & POSTER SERIES SLOT -->
+        <article class="project-card" data-category="visual" data-order="2">
+          <div class="project-art-wrap">
+            <img src="assets/project-slot-2.svg" alt="Colorful risograph poster collage illustration">
+            <span class="project-badge" style="background:var(--accent5);">Visual Design · Club Posters</span>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>Community &amp; Advocacy Poster Series</h3>
+              <p>Event posters and visual communication designs created for university student clubs, cultural screenings, and discussion workshops.</p>
+            </div>
+            <div class="project-links">
+              <button type="button" class="collage-btn yellow" data-inspect-card="Community &amp; Advocacy Poster Series">
+                ✦ Inspect Collage Card
+              </button>
+            </div>
+          </div>
+        </article>
 
-          <figure class="process-polaroid">
-            <img src="process/05-figma-gallery-filmstrip.png" alt="Early Figma 35mm Gallery frame">
-            <figcaption>
-              <strong>4 · 35mm Kodak 400 Analogue Darkroom</strong>
-              Turning my two 35mm film strips into a temporal darkroom where photographs develop with dwell time and open in full-resolution lightboxes.
-            </figcaption>
-          </figure>
+        <!-- CARD 3: 35MM ANALOGUE PHOTOGRAPHY DIARY SLOT -->
+        <article class="project-card" data-category="photo" data-order="3">
+          <div class="project-art-wrap">
+            <img src="assets/project-slot-3.svg" alt="35mm film strip collage illustration">
+            <span class="project-badge" style="background:var(--accent4);">35mm Film · Visual Diary</span>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>35mm Analogue Photography Diary</h3>
+              <p>A collection of analogue film photographs capturing everyday warmth, nature, cats, and candid portraits on 35mm colour film.</p>
+            </div>
+            <div class="project-links">
+              <button type="button" class="collage-btn mint" data-inspect-card="35mm Analogue Photography Diary">
+                ✦ Inspect Collage Card
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 4: READY EXPANSION SLOT FOR FUTURE PROJECTS -->
+        <article class="project-card" data-category="interactive" data-order="4">
+          <div class="project-art-wrap">
+            <img src="assets/project-slot-4.svg" alt="Future interactive project collage illustration">
+            <span class="project-badge" style="background:#fff;">NMED 3203 · Next Experiment</span>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>Interactive Media Lab Experiment (Slot 04)</h3>
+              <p>A ready-to-customize project card slot structured for upcoming NMED 3203 course experiments and creative coding prototypes.</p>
+            </div>
+            <div class="project-links">
+              <button type="button" class="collage-btn blue" data-inspect-card="Interactive Media Lab Experiment">
+                ✦ Inspect Collage Card
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 5 · PROCESS OUTPUTS (WIREFRAME & PROTOTYPE EVOLUTION)
+         =================================================================== -->
+    <section id="process" class="section-block" aria-labelledby="process-heading">
+      <div class="section-head">
+        <div>
+          <span class="kicker-pill">03 · DISCOVER, DESIGN, DEVELOP, REFINE</span>
+          <h2 id="process-heading" class="section-title"><span>Process</span> &amp; Wireframes</h2>
+        </div>
+        <p style="margin:0; max-width:440px; font-weight:600;">
+          Traces of how I structured the six sections and evolved a static collage layout into an interdependent three-premise system (<a href="./process/README.md" style="color:var(--accent1);"><code>./process/</code></a>).
+        </p>
+      </div>
+
+      <div class="process-grid">
+        <figure class="process-figure">
+          <img src="process/01-wireframe-architecture.svg" alt="Information Architecture, Wireframe and Interaction Flow diagram">
+          <figcaption>
+            <strong>1 · Information Architecture, Wireframe &amp; Interaction Flow</strong>
+            I mapped how all six required sections connect so that visitor actions on the p5.js collage wall (<em>Agency</em>) and dwell duration in the Forest Bloom timer (<em>Temporality</em>) directly drive the Studio Dialogue and Contact Postcard stamp (<em>Reciprocity</em>).
+          </figcaption>
+        </figure>
+
+        <figure class="process-figure">
+          <img src="process/02-prototype-evolution.svg" alt="Early static prototype compared with final living collage system">
+          <figcaption>
+            <strong>2 · Prototype Evolution &amp; What Testing Taught Me</strong>
+            During peer testing without explanation, my friend tried dragging stickers and asked if the site noticed what she clicked. I added draggable stickers, the visible Forest Bloom meter with a manual <code>[🌱 Bloom +5s]</code> button, and the auto-stamped Reciprocity Postcard.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 6 · CONTACT (RECIPROCITY POSTCARD STUDIO)
+         =================================================================== -->
+    <section id="contact" class="section-block" aria-labelledby="contact-heading">
+      <div class="section-head">
+        <div>
+          <span class="kicker-pill">04 · LET’S TALK</span>
+          <h2 id="contact-heading" class="section-title"><span>Contact</span> &amp; Reciprocity Postcard</h2>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <h3 style="margin:0 0 10px; font:800 24px/1.2 var(--display);">Reach Out Anytime</h3>
+          <p style="margin:0; font-size:15.5px;">
+            Whether you want to talk about interactive media, visual communication, analogue photography, or backpack travel stories, you can reach me directly here:
+          </p>
+
+          <ul class="social-list" aria-label="Direct contact links">
+            <li>
+              <a href="mailto:altindagsimal@gmail.com">
+                <span>✉ Email</span>
+                <strong>altindagsimal@gmail.com ↗</strong>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/altindagsimal" target="_blank" rel="noopener noreferrer">
+                <span>⌘ GitHub</span>
+                <strong>github.com/altindagsimal ↗</strong>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/simaltndag_/" target="_blank" rel="noopener noreferrer">
+                <span>◎ Instagram</span>
+                <strong>@simaltndag_ ↗</strong>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Interactive Reciprocity Postcard -->
+        <div class="postcard-studio-card">
+          <div class="postcard-top">
+            <div>
+              <strong style="font:800 20px/1.2 var(--display); display:block;">✉ Interactive Studio Postcard</strong>
+              <span style="font-size:13px;">Automatically stamped based on how you explored my site (<em>Reciprocity</em>)</span>
+            </div>
+            <span class="stamp-seal" id="postcard-stamp">★ STAMPED: FIRST ENCOUNTER</span>
+          </div>
+
+          <div class="topic-chips" role="group" aria-label="Switch postcard conversation topic">
+            <button type="button" class="palette-chip active" data-topic="hello">✦ General Hello</button>
+            <button type="button" class="palette-chip" data-topic="collage">🎨 Collage &amp; Design</button>
+            <button type="button" class="palette-chip" data-topic="code">⚡ Spatial Resonator / Code</button>
+            <button type="button" class="palette-chip" data-topic="forest">🌲 Backpack &amp; Forest Dream</button>
+          </div>
+
+          <form id="postcard-form">
+            <div class="form-row">
+              <label for="pc-name">YOUR NAME</label>
+              <input id="pc-name" type="text" placeholder="Your name" required>
+            </div>
+            <div class="form-row">
+              <label for="pc-mail">YOUR EMAIL</label>
+              <input id="pc-mail" type="email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-row">
+              <label for="pc-message">POSTCARD MESSAGE (TAILORED BY YOUR VISIT)</label>
+              <textarea id="pc-message" required>Hi Şimal! I just visited your interactive risograph collage portfolio and wanted to say hello.</textarea>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+              <button type="submit" class="collage-btn primary">
+                ▶ Send Postcard via Email
+              </button>
+              <span id="pc-feedback" style="font-weight:700; font-size:13.5px; color:var(--accent4);" role="status"></span>
+            </div>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
   <!-- =====================================================================
-       SECTION 8 · FOOTER
+       SECTION 7 · FOOTER
        ===================================================================== -->
-  <footer class="scrapbook-footer">
-    <div class="footer-flex">
+  <footer class="site-footer">
+    <div class="footer-inner">
       <div>
-        <strong>© 2026 Esma Şimal Altındağ</strong> · NMED 3203 Interactive Media Applications · Yaşar University.
-        <div style="font-size: 14px; opacity: 0.85;">
-          Interactive Scrapbook &amp; 35mm Darkroom built with <strong>p5.js</strong> &amp; <strong>GSAP</strong> (Interaction Atlas) · <em>Agency × Temporality × Reciprocity</em>.
+        <strong>© 2026 Esma Şimal Altındağ (`@altindagsimal`)</strong> · NMED 3203 Interactive Media Applications (Assignment 2).
+        <div style="font-size:13px; margin-top:3px;">
+          Built with <strong>p5.js</strong> &amp; <strong>GSAP</strong> (chosen via the NMED 3203 Interaction Atlas) · Premises: <em>Agency × Temporality × Reciprocity</em>.
         </div>
       </div>
-      <div class="footer-nav-links">
-        <a href="./premise-remix/index.html">Assignment 1: Spatial Resonator ↗</a>
-        <a href="./PROJECT-NOTE.md">Project Note (300w)</a>
+      <div class="footer-links">
+        <a href="./premise-remix/index.html">Assignment 1: Spatial Resonator (/premise-remix/)</a>
+        <a href="./PROJECT-NOTE.md">PROJECT-NOTE.md (300w)</a>
         <a href="./process/README.md">Process (/process/)</a>
         <a href="#top">↑ Back to Top</a>
       </div>
@@ -470,95 +464,47 @@
   </footer>
 
   <!-- =====================================================================
-       MODAL 1 · FIGMA ORNATE VINTAGE RED FRAME DETAIL VIEW (BACK TO PROJECTS)
+       FLOATING LIVE CODE INSPECTOR (FOR PRESENTATION LIVE CHANGE)
        ===================================================================== -->
-  <div id="project-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="figma-project-detail-view">
-      <img class="sunburst-fan-corner" src="assets/sunburst-corner.png" alt="" aria-hidden="true">
-
-      <div class="detail-top-nav">
-        <button type="button" id="modal-close-btn" class="figma-back-link">Back to Projects</button>
-      </div>
-
-      <div class="detail-body-grid">
-        <div class="detail-framed-artwork">
-          <img id="modal-img" src="assets/poster-8mart-framed.png" alt="Project detail in ornate red frame">
-        </div>
-        <div class="detail-description-col">
-          <span id="modal-tag" style="display:inline-block; margin-bottom:6px; font: italic 700 15px/1 var(--display); opacity:0.85;">Yaşar University</span>
-          <h3 id="modal-title">8 Mart “Kadınların İlham Veren Hikayeleri”</h3>
-          <p id="modal-desc">A film screening poster I designed for my university’s Gender Equality Club.</p>
-          <a id="modal-link" class="scrap-link-pill" style="padding: 9px 20px; font-size: 16px;" href="#projects">Back to Collage</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       MODAL 2 · FIGMA GALLERY 35MM PHOTO LIGHTBOX (BACK TO GALLERY)
-       ===================================================================== -->
-  <div id="gallery-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Enlarged 35mm analogue photograph">
-    <div class="figma-gallery-lightbox">
-      <div class="detail-top-nav" style="margin-bottom: 8px;">
-        <button type="button" id="gallery-close-btn" class="figma-back-link" style="color: #1a1512;">Back to Gallery</button>
-      </div>
-      <img id="gallery-modal-img" src="assets/film-1-large.png" alt="Enlarged 35mm Kodak 400 photograph">
-      <p id="gallery-modal-caption" style="margin: 10px 0 0; font: italic 700 18px/1.3 var(--display); color: #1a1512;"></p>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       DISCREET FLOATING LIVE CODE BUTTON & EDITOR (FOR PRESENTATION DEMO)
-       ===================================================================== -->
-  <button id="code-top-btn" class="floating-code-tab" type="button" aria-pressed="false" onclick="var w=document.getElementById('code-win');if(w)w.hidden=!w.hidden;" title="Open Live Code Inspector for presentation live change (Key: E)">
-    ✦ Live Code [E]
+  <button id="code-top-btn" class="collage-btn yellow floating-code-btn" type="button" aria-pressed="false" onclick="var w=document.getElementById('code-win');if(w)w.hidden=!w.hidden;" title="Open Live Code Editor for presentation live change (Key: E)">
+    &lt;/&gt; Live Code [E]
   </button>
 
   <section class="code-win" id="code-win" hidden aria-label="Live Code Editor — config.js and rules.js">
     <div class="code-titlebar">
-      <span>config.js + rules.js — Live Presentation Rule Editor</span>
-      <button type="button" id="code-close-btn" class="code-close-btn" onclick="var w=document.getElementById('code-win');if(w)w.hidden=true;" aria-label="Close code editor">×</button>
+      <span>&lt;/&gt; config.js + rules.js — Live Presentation Rule Editor</span>
+      <button type="button" id="code-close-btn" class="preset-btn" onclick="var w=document.getElementById('code-win');if(w)w.hidden=true;" aria-label="Close code editor">×</button>
     </div>
 
     <div class="code-presets" role="group" aria-label="Quick live-change presets">
-      <span class="preset-label">Presets:</span>
       <button type="button" class="preset-btn" data-preset="slow2x">2× Slower Response</button>
       <button type="button" class="preset-btn" data-preset="cooldown1s">1s Action Cooldown</button>
-      <button type="button" class="preset-btn" data-preset="instantDevelop">100% Develop 35mm</button>
-      <button type="button" class="preset-btn" data-preset="wildRibbon">2× Op-Art Wave</button>
+      <button type="button" class="preset-btn" data-preset="instantBloom">100% Forest Bloom</button>
+      <button type="button" class="preset-btn" data-preset="magnet2x">2× Cursor Magnet</button>
     </div>
 
     <div class="code-body">
-      <pre id="code-knobs" class="code-pre" aria-label="Interactive CONFIG parameters"><span class="ln"><i>1</i><span><span class="c">// 1) DESIGN PARAMETERS (js/config.js) · edit any value live</span></span></span><span class="ln"><i>2</i><span><span class="k">const</span> CONFIG = {</span></span><span class="ln"><i>3</i><span>  temporality.fullDevelopSeconds: <input type="number" data-knob="temporality.fullDevelopSeconds" step="2" min="4" max="120" value="28">, <span class="c">// s for 0%→100% 35mm film</span></span></span><span class="ln"><i>4</i><span>  temporality.passiveRateMul: <input type="number" data-knob="temporality.passiveRateMul" step="0.25" min="0.1" max="5" value="1">, <span class="c">// 0.5 = 2× slower, 2 = 2× faster</span></span></span><span class="ln"><i>5</i><span>  temporality.agitateBoostSec: <input type="number" data-knob="temporality.agitateBoostSec" step="1" min="1" max="28" value="5">, <span class="c">// +seconds per Develop click</span></span></span><span class="ln"><i>6</i><span>  ribbon.waveSpeed: <input type="number" data-knob="ribbon.waveSpeed" step="0.005" min="0.002" max="0.15" value="0.028">, <span class="c">// p5.js op-art ribbon speed</span></span></span><span class="ln"><i>7</i><span>  ribbon.waveAmplitude: <input type="number" data-knob="ribbon.waveAmplitude" step="4" min="0" max="160" value="56">, <span class="c">// p5.js wave bend amplitude</span></span></span><span class="ln"><i>8</i><span>  ribbon.stripes: <input type="number" data-knob="ribbon.stripes" step="2" min="4" max="40" value="18">, <span class="c">// B&amp;W optical stripe count</span></span></span><span class="ln"><i>9</i><span>  ribbon.cursorInfluence: <input type="number" data-knob="ribbon.cursorInfluence" step="0.1" min="0" max="2" value="0.45">, <span class="c">// cursor pull on ribbon</span></span></span><span class="ln"><i>10</i><span>  reciprocity.responseDelayMs: <input type="number" data-knob="reciprocity.responseDelayMs" step="50" min="0" max="2000" value="120">, <span class="c">// ms before studio replies</span></span></span><span class="ln"><i>11</i><span>  limits.actionCooldownMs: <input type="number" data-knob="limits.actionCooldownMs" step="200" min="0" max="5000" value="0">, <span class="c">// ms cooldown between actions</span></span></span><span class="ln"><i>12</i><span>  agency.cardTiltDeg: <input type="number" data-knob="agency.cardTiltDeg" step="1" min="0" max="20" value="5">, <span class="c">// collage card tilt degrees</span></span></span><span class="ln"><i>13</i><span>};</span></span></pre>
+      <pre id="code-knobs" class="code-pre" aria-label="Interactive CONFIG parameters"><span class="ln"><i>1</i><span><span class="c">// 1) DESIGN PARAMETERS (js/config.js) · edit any value live</span></span></span><span class="ln"><i>2</i><span><span class="k">const</span> CONFIG = {</span></span><span class="ln"><i>3</i><span>  temporality.fullBloomSeconds: <input type="number" data-knob="temporality.fullBloomSeconds" step="2" min="4" max="120" value="28">, <span class="c">// s for 0%→100% Forest Bloom</span></span></span><span class="ln"><i>4</i><span>  temporality.passiveRateMul: <input type="number" data-knob="temporality.passiveRateMul" step="0.25" min="0.1" max="5" value="1">, <span class="c">// 0.5 = 2× slower, 2 = 2× faster</span></span></span><span class="ln"><i>5</i><span>  temporality.bloomBoostSec: <input type="number" data-knob="temporality.bloomBoostSec" step="1" min="1" max="28" value="5">, <span class="c">// +seconds per [Bloom +5s] click</span></span></span><span class="ln"><i>6</i><span>  agency.cutoutDriftSpeed: <input type="number" data-knob="agency.cutoutDriftSpeed" step="0.15" min="0" max="4" value="0.75">, <span class="c">// p5.js paper cutout drift speed</span></span></span><span class="ln"><i>7</i><span>  agency.cursorMagnetPx: <input type="number" data-knob="agency.cursorMagnetPx" step="20" min="0" max="400" value="140">, <span class="c">// cursor pull radius on cutouts</span></span></span><span class="ln"><i>8</i><span>  agency.maxCutouts: <input type="number" data-knob="agency.maxCutouts" step="2" min="6" max="80" value="36">, <span class="c">// max stamped paper cutouts</span></span></span><span class="ln"><i>9</i><span>  reciprocity.responseDelayMs: <input type="number" data-knob="reciprocity.responseDelayMs" step="50" min="0" max="2000" value="100">, <span class="c">// ms before studio replies</span></span></span><span class="ln"><i>10</i><span>  limits.actionCooldownMs: <input type="number" data-knob="limits.actionCooldownMs" step="200" min="0" max="5000" value="0">, <span class="c">// ms rate-limit between clicks</span></span></span><span class="ln"><i>11</i><span>};</span></span></pre>
 
       <div class="code-rules-header">
         // 2) LIVE RULES (<code>js/rules.js</code>) · edit JS functions &amp; click <b>▶ Apply Code</b>
       </div>
       <textarea id="rules-editor" class="rules-textarea" spellcheck="false" aria-label="Editable rules.js code">// Edit any rule function below &amp; click [▶ Apply Code]:
-RULES.developmentRatio = function (exposureSec) {
-  const full = Math.max(1, CONFIG.temporality.fullDevelopSeconds);
-  return clamp(exposureSec / full, 0, 1);
+RULES.bloomRatio = function (elapsedSec) {
+  const full = Math.max(1, CONFIG.temporality.fullBloomSeconds);
+  return clamp(elapsedSec / full, 0, 1);
 };
 
-RULES.filmCssFilter = function (devRatio) {
-  // 0% = warm sepia negative; 100% = full Kodak 400 colour print
-  const sepiaPct = Math.round(lerp(82, 0, devRatio));
-  const satPct = Math.round(lerp(55, 108, devRatio));
-  return `sepia(${sepiaPct}%) saturate(${satPct}%)`;
-};
-
-RULES.ribbonOffsetAt = function (yNorm, frameTick, pointerXNorm) {
-  const r = CONFIG.ribbon;
-  const wave = Math.sin(yNorm * Math.PI * 2.2 + frameTick) * r.waveAmplitude;
-  const pull = (pointerXNorm - 0.5) * 220 * r.cursorInfluence * Math.sin(yNorm * Math.PI);
-  return wave + pull;
+RULES.cutoutVelocityMultiplier = function (bloomRatio) {
+  // Paper cutouts drift gently at start and gain energy as the journal blooms
+  return CONFIG.agency.cutoutDriftSpeed * lerp(0.8, 1.35, bloomRatio);
 };</textarea>
     </div>
 
     <div class="code-foot">
       <span id="code-status" class="code-status" role="status">Ready — Edit any number above or edit JS &amp; click ▶ Apply Code</span>
       <div style="display:flex; gap:6px;">
-        <button type="button" id="code-run-btn" class="preset-btn" style="background:var(--crimson); color:#fff;">▶ Apply Code</button>
+        <button type="button" id="code-run-btn" class="preset-btn" style="background:var(--accent4);">▶ Apply Code</button>
         <button type="button" id="code-reset-btn" class="preset-btn">↺ Reset</button>
       </div>
     </div>
@@ -568,9 +514,9 @@ RULES.ribbonOffsetAt = function (yNorm, frameTick, pointerXNorm) {
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="js/vendor-fallback.js?v=2"></script>
-  <script src="js/config.js?v=2"></script>
-  <script src="js/rules.js?v=2"></script>
-  <script src="js/main.js?v=2"></script>
+  <script src="js/vendor-fallback.js?v=3"></script>
+  <script src="js/config.js?v=3"></script>
+  <script src="js/rules.js?v=3"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>
