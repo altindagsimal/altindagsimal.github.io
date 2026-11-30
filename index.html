@@ -3,59 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Esma Şimal Altındağ · Interactive Scrapbook &amp; Analogue Studio</title>
+  <title>Esma Şimal Altındağ · Interactive Collage &amp; Analogue Portfolio</title>
   <meta name="description" content="Personal portfolio website of Esma Şimal Altındağ for NMED 3203 Interactive Media Applications. Combines Agency × Temporality × Reciprocity with p5.js and GSAP.">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body id="top">
 
+  <!-- SVG Filter for Wavy Torn Crimson Paper Borders (matches Figma Projects cards) -->
+  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+    <defs>
+      <filter id="torn-paper-edge" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
   <!-- =====================================================================
-       SECTION 1 · HEADER & NAVIGATION + LIVE INTERACTION PROMISE STRIP
+       SECTION 1 · SCRAPBOOK HEADER & HANDWRITTEN WHISPER RIBBON
        ===================================================================== -->
-  <header class="site-header" aria-label="Site header and navigation">
-    <div class="header-inner">
-      <a href="#top" class="brand-mark" aria-label="Esma Şimal Altındağ home">
-        <span class="sa-monogram" aria-hidden="true">SA</span>
-        <span class="brand-text">
-          <strong>Esma Şimal Altındağ</strong>
-          <small>New Media &amp; Communication · Yaşar University</small>
-        </span>
+  <header class="scrapbook-header" aria-label="Site navigation">
+    <div class="header-row">
+      <a href="#top" class="sa-logo-link" aria-label="Şimal Altındağ Home">
+        <span class="sa-monogram-glyph" aria-hidden="true">SA</span>
+        <span class="sa-logo-name">Şimal Altındağ</span>
       </a>
 
-      <nav class="main-nav" aria-label="Primary sections">
-        <a class="nav-link" href="#hero">Hero</a>
-        <a class="nav-link" href="#about">About Me</a>
-        <a class="nav-link" href="#projects">Projects</a>
-        <a class="nav-link" href="#gallery">35mm Gallery</a>
-        <a class="nav-link" href="#process">Process</a>
-        <a class="nav-link" href="#contact">Contact</a>
+      <nav class="scrapbook-nav" aria-label="Main sections">
+        <a href="#about">About Me</a>
+        <a href="#projects">Projects</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact Me</a>
       </nav>
 
-      <div class="header-actions">
-        <button id="top-env-btn" class="env-nav-btn" type="button" aria-expanded="false" title="Toggle pink envelope menu (Key: M)">
-          ✉ Envelope <kbd>M</kbd>
-        </button>
-        <button id="code-top-btn" class="code-pill-btn" type="button" aria-pressed="false" onclick="var w=document.getElementById('code-win');if(w)w.hidden=!w.hidden;" title="Open Live Code Editor for CONFIG &amp; RULES (Key: E)">
-          &lt;/&gt; CODE <kbd>E</kbd>
-        </button>
-      </div>
+      <button id="top-env-btn" class="envelope-pill-trigger" type="button" aria-expanded="false">
+        ✉ Open Envelope Menu
+      </button>
     </div>
 
-    <!-- Live Studio Dialogue & Darkroom Temporality Strip (keeps promise across the entire site) -->
-    <div class="promise-strip" role="region" aria-label="Live interaction promise status">
-      <div class="promise-strip-inner">
-        <div class="dialogue-live">
-          <span class="premise-badge" id="premise-badge">PROMISE · AGENCY × TEMPORALITY × RECIPROCITY</span>
-          <span class="dialogue-text" id="dialogue-text">Welcome! Open my envelope, drag a scrapbook stamp, inspect a project, or press [D] to develop my 35mm film.</span>
+    <!-- Soft Paper Whisper Strip (Keeps Interaction Promise Across the Site) -->
+    <div class="whisper-ribbon" role="region" aria-label="Scrapbook studio dialogue">
+      <div class="whisper-inner">
+        <div class="whisper-note">
+          <span class="whisper-heart" aria-hidden="true">✦</span>
+          <span id="dialogue-text">Welcome to my scrapbook! Move across the ribbon, open my pink envelope, or rearrange the taped paper notes.</span>
         </div>
-        <div class="darkroom-meter" title="Temporality rule: 35mm Kodak 400 photographs develop from sepia negative to full colour as you spend time on the site">
-          <span>🎞 35mm Film: <strong id="darkroom-pct">18%</strong></span>
-          <div class="meter-track" aria-hidden="true">
-            <div class="meter-fill" id="darkroom-bar-fill"></div>
+
+        <div class="film-warmth-indicator" title="As you spend time here or click the Kodak 400 roll, my 35mm photographs develop from sepia film into full colour">
+          <span>35mm Kodak 400 Film: <strong id="darkroom-pct">22%</strong> developed</span>
+          <div class="warmth-bar" aria-hidden="true">
+            <div class="warmth-fill" id="darkroom-bar-fill"></div>
           </div>
-          <button id="agitate-top-btn" class="agitate-mini-btn" type="button" title="Develop 35mm film faster (Key: D)">
-            ☀ Develop <kbd>D</kbd>
-          </button>
+          <button id="agitate-top-btn" class="paper-tag-btn" type="button">Develop Film ✦</button>
         </div>
       </div>
     </div>
@@ -63,127 +63,97 @@
 
   <main>
     <!-- ===================================================================
-         SECTION 2 · HERO (ESPRESSO BROWN + p5.js OP-ART RIBBON + ENVELOPE)
+         SECTION 2 · HERO (EXACT FIGMA 46-212: ESPRESSO BROWN + OP-ART RIBBON)
          =================================================================== -->
-    <section id="hero" class="hero-section" aria-labelledby="hero-heading">
-      <!-- p5.js live optical wave ribbon canvas -->
+    <section id="hero" class="hero-canvas-section" aria-labelledby="hero-heading">
+      <!-- p5.js Flowing Black & White Op-Art Wavy Ribbon -->
       <div id="ribbon-canvas-host" aria-hidden="true"></div>
 
-      <div class="hero-grid">
-        <!-- Left column: Figma Portrait + Hi! I'm Şimal + Interaction Promise -->
-        <div class="hero-intro-card">
-          <div class="hero-greeting-row">
-            <p class="greeting-hi">Hi!</p>
-            <div class="portrait-ring" id="portrait-ring" title="Click portrait to open my pink envelope">
-              <img src="assets/hero-portrait.png" alt="Line-art portrait of Esma Şimal Altındağ">
-            </div>
-            <h1 id="hero-heading" class="greeting-name">I’m <em>Şimal</em></h1>
+      <div class="hero-centerpiece">
+        <div class="hero-portrait-cluster">
+          <p class="hi-word">Hi!</p>
+
+          <div class="portrait-medallion" id="portrait-ring" title="Click to open my pink envelope menu">
+            <img src="assets/hero-portrait.png" alt="Circular line-art portrait of Şimal Altındağ">
           </div>
 
-          <div class="promise-box">
-            <span class="promise-kicker">★ Interaction Promise (Agency × Temporality × Reciprocity)</span>
-            <p id="promise-copy">
-              Getting to know me is like opening a handmade scrapbook and developing a 35mm film roll: <strong>you can open my pink envelope, rearrange my desk stamps, filter my projects, and wind my Kodak 400 film strip</strong> (<em>Agency</em>); <strong>the longer you stay, the more my analogue negatives develop into full colour</strong> (<em>Temporality</em>); and <strong>my studio &amp; retro red TV notice what catches your eye and answer back</strong> (<em>Reciprocity</em>).
-            </p>
-          </div>
-
-          <div class="hero-cta-row">
-            <button id="hero-env-btn" class="pill-cta" type="button" aria-expanded="false">
-              Check out my portfolio! [Open Envelope]
-            </button>
-            <button id="wave-pulse-btn" class="secondary-cta" type="button" title="Pulse the p5.js Op-Art Ribbon (Key: W)">
-              〰 Wave Ribbon <kbd>W</kbd>
-            </button>
-          </div>
+          <h1 id="hero-heading" class="im-simal-word">I’m <em>Şimal</em></h1>
         </div>
 
-        <!-- Right column: Figma Pink Textured Envelope Menu + Draggable Scrapbook Stamps -->
-        <div class="envelope-stage">
-          <div id="pink-envelope" class="pink-envelope" aria-label="Interactive pink paper envelope navigation">
-            <div class="envelope-flap" aria-hidden="true"></div>
+        <button id="hero-env-btn" class="figma-portfolio-pill" type="button" aria-expanded="false">
+          Check out my portfolio!
+        </button>
 
-            <div id="envelope-insert-card" class="envelope-insert-card">
-              <p class="envelope-card-title">✉ Inside My Envelope · Pick a Route:</p>
-              <ul class="envelope-menu-grid">
-                <li><a href="#about"><span>• About Me</span><span aria-hidden="true">↗</span></a></li>
-                <li><a href="#projects"><span>• Projects</span><span aria-hidden="true">↗</span></a></li>
-                <li><a href="#gallery"><span>• Gallery</span><span aria-hidden="true">↗</span></a></li>
-                <li><a href="#contact"><span>• Contact Me</span><span aria-hidden="true">↗</span></a></li>
-              </ul>
-            </div>
+        <p class="hero-promise-whisper" id="promise-copy">
+          Open my pink envelope, drag the washi-taped paper notes below, and watch my 35mm film &amp; red TV respond to what you explore.
+        </p>
 
-            <div class="envelope-pocket-seal">
-              <span class="seal-monogram">SA</span>
-              <span class="seal-caption">Esma Şimal Altındağ · Scrapbook Index</span>
-            </div>
+        <!-- Movable Washi-Taped Paper Notes (Premise 01: Agency) -->
+        <div class="floating-collage-notes" aria-label="Draggable scrapbook notes">
+          <span class="scrap-stamp pinned" style="--tilt:-3deg;" tabindex="0" role="button" data-stamp="From Düzce to İzmir">From Düzce to İzmir</span>
+          <span class="scrap-stamp pinned" style="--tilt:2.5deg;" tabindex="0" role="button" data-stamp="Yaşar University · Full Scholarship">Yaşar University · YKS #4,185</span>
+          <span class="scrap-stamp" style="--tilt:-2deg;" tabindex="0" role="button" data-stamp="35mm Kodak 400 Analogue">35mm Kodak 400 Hobby</span>
+          <span class="scrap-stamp" style="--tilt:3deg;" tabindex="0" role="button" data-stamp="One Backpack &amp; Forest House">One Backpack &amp; Forest Dream</span>
+        </div>
+      </div>
+
+      <!-- FIGMA PINK TEXTURED PAPER ENVELOPE OVERLAY (EXACT FRAME 46-217) -->
+      <div id="envelope-modal" class="envelope-overlay" hidden role="dialog" aria-modal="true" aria-label="Pink paper envelope navigation menu">
+        <div class="figma-envelope-card">
+          <div class="envelope-img-stage">
+            <img src="assets/pink-envelope.png" alt="Pink textured paper envelope with About Me, Projects, Gallery, Contact Me and SA monogram">
+            <a class="envelope-hotspot-link hs-about" href="#about" data-env-nav="about" aria-label="Go to About Me">•About Me</a>
+            <a class="envelope-hotspot-link hs-projects" href="#projects" data-env-nav="projects" aria-label="Go to Projects">•Projects</a>
+            <a class="envelope-hotspot-link hs-gallery" href="#gallery" data-env-nav="gallery" aria-label="Go to Gallery">•Gallery</a>
+            <a class="envelope-hotspot-link hs-contact" href="#contact" data-env-nav="contact" aria-label="Go to Contact Me">•Contact Me</a>
+            <button type="button" class="hs-sa-close" id="env-sa-close-btn" aria-label="Close envelope menu" title="Close envelope"></button>
           </div>
-
-          <!-- Draggable / Keyboard-toggleable Scrapbook Stamps (Agency) -->
-          <div class="stamps-tray" aria-label="Draggable scrapbook stamps">
-            <div class="stamps-tray-head">
-              <span>✂ DRAG OR CLICK MY SCRAPBOOK STAMPS (<strong id="stamps-count">2 / 6 Pinned</strong>):</span>
-              <button id="shuffle-stamps-btn" class="agitate-mini-btn" type="button" title="Rearrange all stamps (Key: S)">
-                ⇄ Rearrange <kbd>S</kbd>
-              </button>
-            </div>
-            <div class="stamps-list">
-              <span class="scrap-stamp pinned" tabindex="0" role="button" data-stamp="Düzce → İzmir">📍 Düzce → İzmir</span>
-              <span class="scrap-stamp pinned" tabindex="0" role="button" data-stamp="YKS #4,185 Full Scholarship">🎓 YKS #4,185 Full Scholarship</span>
-              <span class="scrap-stamp" tabindex="0" role="button" data-stamp="Yaşar New Media">✨ Yaşar New Media</span>
-              <span class="scrap-stamp" tabindex="0" role="button" data-stamp="Kodak 400 Analogue">🎞 Kodak 400 Analogue</span>
-              <span class="scrap-stamp" tabindex="0" role="button" data-stamp="1 Backpack World Travel">🎒 1 Backpack World Travel</span>
-              <span class="scrap-stamp" tabindex="0" role="button" data-stamp="Forest House Studio">🌲 Forest House Studio</span>
-            </div>
-          </div>
+          <p class="envelope-close-caption">Click any section on the pink insert card — or click the <strong>SA</strong> seal to fold the envelope.</p>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         SECTION 3 · ABOUT ME (FIGMA BURGUNDY + LIME GREEN STRIPES & FRAME)
+         SECTION 3 · ABOUT ME (EXACT FIGMA 51-246: BURGUNDY + LIME GREEN)
          =================================================================== -->
-    <section id="about" class="about-section" aria-labelledby="about-heading">
-      <div class="about-stripes-v" aria-hidden="true"></div>
-      <div class="about-stripes-h" aria-hidden="true"></div>
+    <section id="about" class="about-figma-section" aria-labelledby="about-heading">
+      <div class="lime-stripes-vertical" aria-hidden="true"></div>
+      <div class="lime-stripes-horizontal" aria-hidden="true"></div>
 
-      <div class="section-container">
-        <div class="section-header-row">
-          <h2 id="about-heading" class="figma-title">ABOUT ME</h2>
-          <a href="#top" class="sa-monogram" style="background: var(--about-lime); color: #1b1212;" title="Return to top">SA</a>
-        </div>
+      <div class="figma-stage-inner">
+        <a href="#top" class="corner-sa-monogram" style="color: var(--lime);" title="Back to top">SA</a>
 
-        <div class="about-layout">
-          <div class="ornate-lime-frame">
-            <img src="assets/about-framed-photo.png" alt="Esma Şimal Altındağ blowing pink bubblegum inside an ornate lime-green picture frame">
-            <div class="frame-caption">Şimal Altındağ · New Media &amp; Communication</div>
+        <div class="about-columns">
+          <div class="about-left-col">
+            <h2 id="about-heading" class="figma-italic-heading">ABOUT ME</h2>
+            <div class="about-framed-portrait">
+              <img src="assets/about-framed-photo.png" alt="Şimal Altındağ blowing pink bubblegum inside an ornate lime-green vintage picture frame">
+            </div>
           </div>
 
-          <div class="about-bio-card">
-            <div class="washi-tape" aria-hidden="true"></div>
+          <div class="about-story-paper">
+            <div class="polka-washi-tape" aria-hidden="true"></div>
 
             <p>
-              I’m <strong>Esma Şimal Altındağ</strong>. I’m originally from Düzce. In the 2023 university entrance exam (YKS), I ranked <strong>4,185th</strong> and got accepted into <strong>Yaşar University’s New Media and Communication Department</strong> with a full scholarship. After studying English prep for one year, I started my department.
+              I’m Şimal Altındağ. I’m originally from Düzce. In the 2023 university entrance exam (YKS), I ranked 4,185th and got accepted into Yaşar University’s New Media and Communication Department with a full scholarship. After studying English prep for one year, I started my department.
             </p>
             <p>
-              I’m very happy in my department; I’m taking courses that introduce me to many different career paths—from interactive web media and sound systems to visual advocacy posters and analogue photography—and seeing all areas of media helps me shape my own way of making.
+              I’m very happy in my department; I’m taking courses that introduce me to many different career paths, and seeing all areas of media will help me make the best decision for my future.
             </p>
             <p>
               My biggest dream is to travel the world with just one backpack. Meeting new people and new cultures truly excites me. Later on, I want to start my own business in the field of communication and live my life working from home in a beautiful house surrounded by nature, in the middle of a forest.
             </p>
 
-            <!-- Interactive Story Lenses (Agency + Reciprocity) -->
-            <div class="story-lenses" role="group" aria-label="Click a lens to ask my studio about my approach">
-              <button type="button" class="lens-btn active" data-lens="making" data-lens-msg="My Way of Making: I mix tactile collage, analogue 35mm film patience, and rule-driven interactive web code.">
-                <strong>1 · Way of Making</strong>
-                <span>Tactile scrapbook collage meets rule-driven web code.</span>
+            <!-- Tactile Paper Bookmark Tabs (Agency + Reciprocity) -->
+            <div class="paper-bookmarks" role="group" aria-label="Explore my story chapters">
+              <button type="button" class="bookmark-tab active" data-lens="origin" data-lens-msg="From Düzce to ranking 4,185th in YKS for a full scholarship at Yaşar University’s New Media and Communication department.">
+                ✦ Düzce &amp; Full Scholarship
               </button>
-              <button type="button" class="lens-btn" data-lens="interests" data-lens-msg="My Areas of Interest: Interactive media systems, social advocacy posters, and 35mm Kodak 400 analogue photography.">
-                <strong>2 · Areas of Interest</strong>
-                <span>Interactive media, social posters &amp; 35mm film photography.</span>
+              <button type="button" class="bookmark-tab" data-lens="making" data-lens-msg="My approach to making blends tactile paper collage, social advocacy posters, analogue 35mm film, and interactive media.">
+                ✦ My Way of Making
               </button>
-              <button type="button" class="lens-btn" data-lens-msg="My Forest Studio Dream: One backpack around the world, then running my own communication studio from a forest house.">
-                <strong>3 · Forest Studio Dream</strong>
-                <span>One backpack, global cultures &amp; a studio in the forest.</span>
+              <button type="button" class="bookmark-tab" data-lens="forest" data-lens-msg="My dream: travelling the world with one backpack and running my own communication studio from a house in the middle of a forest.">
+                ✦ One Backpack &amp; Forest House
               </button>
             </div>
           </div>
@@ -192,137 +162,99 @@
     </section>
 
     <!-- ===================================================================
-         SECTION 4 · PORTFOLIO / PROJECTS (PASTEL PINK + CRIMSON + COURSE WORK)
+         SECTION 4 · PROJECTS (EXACT FIGMA 58-486: PASTEL PINK + CRIMSON)
          =================================================================== -->
-    <section id="projects" class="projects-section" aria-labelledby="projects-heading">
-      <div class="projects-stripes-top" aria-hidden="true"></div>
-      <div class="projects-stripes-right" aria-hidden="true"></div>
+    <section id="projects" class="projects-figma-section" aria-labelledby="projects-heading">
+      <div class="crimson-stripes-top" aria-hidden="true"></div>
+      <div class="crimson-stripes-right" aria-hidden="true"></div>
 
-      <div class="section-container">
-        <div class="section-header-row">
-          <div>
-            <h2 id="projects-heading" class="figma-title">PROJECTS</h2>
-            <p class="projects-subtitle">
-              My NMED 3203 interactive media application (<strong>Spatial Resonator</strong>) alongside the posters I designed for university clubs and my favourite photography assignments.
-            </p>
-          </div>
-          <a href="#top" class="sa-monogram" style="background: var(--projects-crimson); color: var(--projects-bg);" title="Return to top">SA</a>
+      <div class="figma-stage-inner">
+        <a href="#top" class="corner-sa-monogram" style="color: var(--pastel-pink); top: 38px; right: 20px;" title="Back to top">SA</a>
+
+        <div class="projects-head-block">
+          <h2 id="projects-heading" class="figma-italic-heading">PROJECTS</h2>
+          <p class="projects-lead-copy">
+            These are the posters I made for a school community/club and my favorite assignments.
+          </p>
         </div>
 
-        <!-- Interactive Filter & Reorder Toolbar (Premise 01: Agency) -->
-        <div class="projects-toolbar" role="region" aria-label="Filter and reorder portfolio projects">
-          <div class="filter-group" role="group" aria-label="Filter projects by category">
-            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Works (6)</button>
-            <button type="button" class="filter-btn" data-filter="interactive" aria-pressed="false">★ NMED 3203 Interactive Code (1)</button>
-            <button type="button" class="filter-btn" data-filter="poster" aria-pressed="false">Club &amp; Event Posters (4)</button>
-            <button type="button" class="filter-btn" data-filter="photo" aria-pressed="false">Photography Series (1)</button>
-          </div>
-          <div class="sort-group">
-            <button type="button" id="sort-default-btn" class="filter-btn">↑ Course Work First</button>
-            <button type="button" id="sort-reverse-btn" class="filter-btn">⇄ Flip Order</button>
-          </div>
+        <!-- Soft Paper-Ribbon Filter Tabs (Premise 01: Agency) -->
+        <div class="collage-filter-row" role="group" aria-label="Filter projects">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Works (6)</button>
+          <button type="button" class="filter-btn" data-filter="poster" aria-pressed="false">Community &amp; Club Posters (4)</button>
+          <button type="button" class="filter-btn" data-filter="photo" aria-pressed="false">Photography Study (1)</button>
+          <button type="button" class="filter-btn" data-filter="interactive" aria-pressed="false">NMED 3203 Interactive Media (1)</button>
+          <button type="button" id="sort-reverse-btn" class="filter-btn">⇄ Rearrange Collage</button>
         </div>
 
-        <div class="projects-grid" id="projects-grid">
-          <!-- CARD 1: NMED 3203 ASSIGNMENT 1 — SPATIAL RESONATOR (/premise-remix/) -->
-          <article class="project-card featured-course-card" data-category="interactive" data-order="1">
-            <div class="project-thumb-wrap">
-              <img src="assets/spatial-resonator.png" alt="Spatial Resonator 8x8 interactive sequencer interface">
-              <span class="project-tag-pill">★ NMED 3203 · Assignment 1 (Context × Feedback)</span>
+        <!-- Staggered Wavy Torn-Crimson Collage Cards (Exact Figma 58-486 layout + Spatial Resonator) -->
+        <div class="collage-posters-stage" id="projects-grid">
+          <!-- CARD 1: 8 MART FILM SCREENING POSTER -->
+          <article class="project-card" data-category="poster" data-order="1" data-open-project="8mart" tabindex="0" role="button" aria-label="8 Mart Women's Inspiring Stories poster">
+            <div class="poster-img-holder">
+              <img src="assets/poster-8mart.png" alt="8 Mart Kadınların İlham Veren Hikayeleri film screening poster">
             </div>
-            <div class="project-body">
-              <div>
-                <h3>Spatial Resonator (SPATIAL_RESONATOR.EXE)</h3>
-                <p>An 8×8 step sequencer shaped by your browser window size (pitch &amp; room echo) and real room light (tempo &amp; visual feedback layers).</p>
-              </div>
-              <div class="project-actions">
-                <a class="card-btn" href="./premise-remix/index.html" target="_blank" rel="noopener">▶ Open Live App (/premise-remix/) ↗</a>
-                <button type="button" class="card-btn outline" data-open-project="spatial-resonator">Inspect Rule Card</button>
-              </div>
+            <div class="scrapbook-card-tag">
+              <h3>8 Mart “Kadınların İlham Veren Hikayeleri”</h3>
+              <p>Film screening poster for the Gender Equality Club.</p>
             </div>
           </article>
 
-          <!-- CARD 2: 8 MART FILM SCREENING POSTER -->
-          <article class="project-card" data-category="poster" data-order="2">
-            <div class="project-thumb-wrap">
-              <img src="assets/poster-8mart-framed.png" alt="8 Mart Kadınların İlham Veren Hikayeleri film screening poster">
-              <span class="project-tag-pill">Gender Equality Club · Poster</span>
+          <!-- CARD 2: KENT KONSEYİ KADIN MECLİSİ POSTER -->
+          <article class="project-card" data-category="poster" data-order="2" data-open-project="kentkonseyi" tabindex="0" role="button" aria-label="Kent Konseyi Kadın Meclisi meetup poster">
+            <div class="poster-img-holder">
+              <img src="assets/poster-kentkonseyi.png" alt="Kent Konseyi Kadın Meclisi İle Buluşuyoruz meetup poster">
             </div>
-            <div class="project-body">
-              <div>
-                <h3>8 Mart “Kadınların İlham Veren Hikayeleri”</h3>
-                <p>A film screening poster I designed for Yaşar University’s Gender Equality Club celebrating Women’s Inspiring Stories.</p>
-              </div>
-              <div class="project-actions">
-                <button type="button" class="card-btn" data-open-project="8mart">🖼 View in Ornate Red Frame</button>
-              </div>
+            <div class="scrapbook-card-tag">
+              <h3>Kent Konseyi Kadın Meclisi</h3>
+              <p>Meetup poster created for the Gender Equality Club.</p>
             </div>
           </article>
 
-          <!-- CARD 3: KENT KONSEYİ KADIN MECLİSİ POSTER -->
-          <article class="project-card" data-category="poster" data-order="3">
-            <div class="project-thumb-wrap">
-              <img src="assets/poster-kentkonseyi-framed.png" alt="Kent Konseyi Kadın Meclisi İle Buluşuyoruz meetup poster">
-              <span class="project-tag-pill">Gender Equality Club · Meetup</span>
+          <!-- CARD 3: TOPLU YOGA ETKİNLİĞİ POSTER -->
+          <article class="project-card" data-category="poster" data-order="3" data-open-project="yoga" tabindex="0" role="button" aria-label="Toplu Yoga Etkinliği Group Yoga Event poster">
+            <div class="poster-img-holder">
+              <img src="assets/poster-yoga.png" alt="Toplu Yoga Etkinliği Group Yoga Event poster">
             </div>
-            <div class="project-body">
-              <div>
-                <h3>Kent Konseyi Kadın Meclisi İle Buluşuyoruz!</h3>
-                <p>An illustrated meetup poster I created for the Gender Equality Club’s gathering with the City Council Women’s Assembly.</p>
-              </div>
-              <div class="project-actions">
-                <button type="button" class="card-btn" data-open-project="kentkonseyi">🖼 View in Ornate Red Frame</button>
-              </div>
+            <div class="scrapbook-card-tag">
+              <h3>Toplu Yoga Etkinliği</h3>
+              <p>Group yoga poster for Social CSS Appreciations Community.</p>
             </div>
           </article>
 
-          <!-- CARD 4: TOPLU YOGA ETKİNLİĞİ POSTER -->
-          <article class="project-card" data-category="poster" data-order="4">
-            <div class="project-thumb-wrap">
-              <img src="assets/poster-yoga-framed.png" alt="Toplu Yoga Etkinliği Group Yoga Event poster">
-              <span class="project-tag-pill">Social CSS Community · Poster</span>
+          <!-- CARD 4: EMOTION-THEMED EYE PHOTOGRAPHY -->
+          <article class="project-card" data-category="photo" data-order="4" data-open-project="eyes" tabindex="0" role="button" aria-label="Emotion-themed 3-panel eye photography">
+            <div class="poster-img-holder">
+              <img src="assets/photo-eyes.png" alt="Three-panel black and white emotion-themed eye photograph">
             </div>
-            <div class="project-body">
-              <div>
-                <h3>Toplu Yoga Etkinliği — Group Yoga Event</h3>
-                <p>A yoga and mindfulness event poster I made for the Social CSS Appreciations Community at Yaşar University.</p>
-              </div>
-              <div class="project-actions">
-                <button type="button" class="card-btn" data-open-project="yoga">🖼 View in Ornate Red Frame</button>
-              </div>
+            <div class="scrapbook-card-tag">
+              <h3>Emotion Eye Triptych</h3>
+              <p>An emotion-themed photograph for my photography class.</p>
             </div>
           </article>
 
-          <!-- CARD 5: EMOTION-THEMED EYE PHOTOGRAPHY -->
-          <article class="project-card" data-category="photo" data-order="5">
-            <div class="project-thumb-wrap">
-              <img src="assets/photo-eyes-framed.png" alt="Three-panel black and white eye photography series">
-              <span class="project-tag-pill">Photography Class · Triptych</span>
+          <!-- CARD 5: CİNSİYETSİZ KOLTUKLAR WORKSHOP POSTER -->
+          <article class="project-card" data-category="poster" data-order="5" data-open-project="koltuklar" tabindex="0" role="button" aria-label="Cinsiyetsiz Koltuklar Discussion Workshop poster">
+            <div class="poster-img-holder">
+              <img src="assets/poster-koltuklar.png" alt="Cinsiyetsiz Koltuklar Tartışma Atölyesi discussion workshop poster">
             </div>
-            <div class="project-body">
-              <div>
-                <h3>Emotion-Themed Triple Eye Study</h3>
-                <p>An emotion-themed 3-panel monochrome photograph I took and framed for my university photography class.</p>
-              </div>
-              <div class="project-actions">
-                <button type="button" class="card-btn" data-open-project="eyes">🖼 View in Ornate Red Frame</button>
-              </div>
+            <div class="scrapbook-card-tag">
+              <h3>Cinsiyetsiz Koltuklar</h3>
+              <p>Discussion workshop poster for the Gender Equality Club.</p>
             </div>
           </article>
 
-          <!-- CARD 6: CİNSİYETSİZ KOLTUKLAR WORKSHOP POSTER -->
-          <article class="project-card" data-category="poster" data-order="6">
-            <div class="project-thumb-wrap">
-              <img src="assets/poster-koltuklar-framed.png" alt="Cinsiyetsiz Koltuklar Tartışma Atölyesi poster">
-              <span class="project-tag-pill">Gender Equality Club · Workshop</span>
+          <!-- CARD 6: NMED 3203 ASSIGNMENT 1 — SPATIAL RESONATOR (IN MATCHING TORN-PAPER COLLAGE FRAME) -->
+          <article class="project-card" data-category="interactive" data-order="6">
+            <div class="poster-img-holder" data-open-project="spatial-resonator">
+              <img src="assets/spatial-resonator.png" alt="Spatial Resonator NMED 3203 interactive sound and light sequencer">
             </div>
-            <div class="project-body">
-              <div>
-                <h3>Cinsiyetsiz Koltuklar Tartışma Atölyesi</h3>
-                <p>A discussion workshop poster I designed for the Gender Equality Club’s “Gender-Neutral Seats” event.</p>
-              </div>
-              <div class="project-actions">
-                <button type="button" class="card-btn" data-open-project="koltuklar">🖼 View in Ornate Red Frame</button>
+            <div class="scrapbook-card-tag">
+              <h3>Spatial Resonator · NMED 3203</h3>
+              <p>Assignment 1 (Context × Feedback): window size &amp; room light sequencer.</p>
+              <div class="scrapbook-card-links">
+                <a class="scrap-link-pill" href="./premise-remix/index.html" target="_blank" rel="noopener">Open Project ↗</a>
+                <button type="button" class="scrap-link-pill secondary" data-open-project="spatial-resonator">Frame View</button>
               </div>
             </div>
           </article>
@@ -331,296 +263,287 @@
     </section>
 
     <!-- ===================================================================
-         SECTION 5 · GALLERY (MUSTARD YELLOW + 35MM KODAK 400 DARKROOM)
+         SECTION 5 · GALLERY (EXACT FIGMA 51-240: MUSTARD YELLOW + 35MM FILM)
          =================================================================== -->
-    <section id="gallery" class="gallery-section" aria-labelledby="gallery-heading">
-      <div class="section-container">
-        <div class="section-header-row">
-          <div>
-            <span class="kodak-badge">🎞 KODAK 400 · 36 EXP · 35MM</span>
-            <h2 id="gallery-heading" class="figma-title" style="margin-top: 8px;">GALLERY</h2>
-            <p class="gallery-lead">
-              Analogue photography is my hobby. These are some of the 35mm photos that I take—and because analogue film requires patience (<em>Temporality</em>), they develop from sepia negatives into full colour as you spend time here.
-            </p>
-          </div>
-          <a href="#top" class="sa-monogram" style="background: #181410; color: var(--gallery-bg);" title="Return to top">SA</a>
-        </div>
+    <section id="gallery" class="gallery-figma-section" aria-labelledby="gallery-heading">
+      <div class="figma-stage-inner">
+        <a href="#top" class="corner-sa-monogram" style="color: #1a1512; top: -18px; right: 8px;" title="Back to top">SA</a>
 
-        <!-- Darkroom Temporality & Film Reel Controls -->
-        <div class="darkroom-controls-card">
-          <div class="darkroom-status-col">
-            <strong id="darkroom-stage-label">🎞 KODAK 400 DARKROOM (18%): Stage 1/3 · Unexposed 35mm Negative</strong>
-            <span>Hover or click any frame on the 35mm strip—or press <kbd>D</kbd>—to agitate the chemical bath and develop the colours faster.</span>
-          </div>
-          <div class="darkroom-btn-row">
-            <button type="button" id="film-prev-btn" class="code-pill-btn" style="background:#fff;" title="Rewind 35mm film strip (Key: Left Arrow)">◀ Rewind</button>
-            <button type="button" id="agitate-btn" class="code-pill-btn" title="Agitate darkroom developer bath (+5s exposure, Key: D)">☀ Agitate Bath <kbd>D</kbd></button>
-            <button type="button" id="film-next-btn" class="code-pill-btn" style="background:#fff;" title="Advance 35mm film strip (Key: Right Arrow)">Advance ▶</button>
-          </div>
-        </div>
-
-        <!-- 35mm Perforated Film Strip -->
-        <div class="film-reel-viewport" id="film-reel-viewport" tabindex="0" aria-label="35mm Kodak 400 analogue film strip gallery">
-          <div class="film-strip-track">
-            <figure class="film-frame-card" data-caption="Frame 01A · Wooden Cabin &amp; Light Leak (Kodak 400)">
-              <div class="film-frame-num"><span>KODAK 400</span><span>▶ 01A</span></div>
-              <div class="film-img-box">
-                <img class="film-photo-img" src="assets/film-1-large.png" alt="Analogue photograph of an elder man standing before a wooden cabin with warm film light leak">
-              </div>
-              <figcaption><strong>01A · Wooden Cabin</strong> — Warm afternoon light leak on 35mm film.</figcaption>
-            </figure>
-
-            <figure class="film-frame-card" data-caption="Frame 02A · Sleeping Ginger Cat (Kodak 400)">
-              <div class="film-frame-num"><span>KODAK 400</span><span>▶ 02A</span></div>
-              <div class="film-img-box">
-                <img class="film-photo-img" src="assets/film-2.png" alt="Analogue photograph of a sleeping orange and white cat">
-              </div>
-              <figcaption><strong>02A · Quiet Afternoon</strong> — Sleeping cat captured on 35mm grain.</figcaption>
-            </figure>
-
-            <figure class="film-frame-card" data-caption="Frame 03A · Friends Around the Garden Table">
-              <div class="film-frame-num"><span>KODAK 400</span><span>▶ 03A</span></div>
-              <div class="film-img-box">
-                <img class="film-photo-img" src="assets/film-3.png" alt="Analogue photograph of an outdoor gathering around a table">
-              </div>
-              <figcaption><strong>03A · Table Gathering</strong> — Conversations and shared time outdoors.</figcaption>
-            </figure>
-
-            <figure class="film-frame-card" data-caption="Frame 04A · Cat Among Green Leaves">
-              <div class="film-frame-num"><span>KODAK 400</span><span>▶ 04A</span></div>
-              <div class="film-img-box">
-                <img class="film-photo-img" src="assets/film-4.png" alt="Analogue photograph of a cat looking out from green leaves">
-              </div>
-              <figcaption><strong>04A · Hidden in Foliage</strong> — Curious gaze framed by summer leaves.</figcaption>
-            </figure>
-
-            <figure class="film-frame-card" data-caption="Frame 05A · Forest Garden &amp; Sunlight">
-              <div class="film-frame-num"><span>KODAK 400</span><span>▶ 05A</span></div>
-              <div class="film-img-box">
-                <img class="film-photo-img" src="assets/film-5.png" alt="Analogue photograph of trees and garden light">
-              </div>
-              <figcaption><strong>05A · Trees &amp; Shadow</strong> — The calm nature atmosphere I love.</figcaption>
-            </figure>
-
-            <figure class="film-frame-card" data-caption="Frame 06A · Self-Portrait with Vintage SLR Camera">
-              <div class="film-frame-num"><span>KODAK 400</span><span>▶ 06A</span></div>
-              <div class="film-img-box">
-                <img class="film-photo-img" src="assets/film-6.png" alt="Self-portrait of Şimal holding her vintage analogue film camera">
-              </div>
-              <figcaption><strong>06A · Behind the Viewfinder</strong> — Self-portrait with my vintage SLR camera.</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <p id="darkroom-secret" class="darkroom-secret-note" role="status">
-          ⏳ DARKROOM CHEMICAL BATH: Stay on the site or press [☀ Agitate Bath / D] to develop my 35mm sepia negatives into full Kodak 400 colour and reveal the hidden forest note at 85%.
-        </p>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 6 · PROCESS OUTPUTS (WIREFRAME + EARLY FIGMA PROTOTYPE)
-         =================================================================== -->
-    <section id="process" class="process-section" aria-labelledby="process-heading">
-      <div class="section-container">
-        <div class="section-header-row">
-          <div>
-            <h2 id="process-heading" class="figma-title">PROCESS</h2>
-            <p style="margin: 8px 0 0; color: #f7c8d0; max-width: 720px;">
-              How I evolved my early static Figma collage prototype (<code>EsmaŞimalAltındağ_Midterm</code>) into a rule-driven interactive website combining <strong>Agency × Temporality × Reciprocity</strong> (full files in <a href="./process/README.md" style="color: var(--about-lime);"><code>./process/</code></a>).
-            </p>
-          </div>
-          <a href="#top" class="sa-monogram" title="Return to top">SA</a>
-        </div>
-
-        <div class="process-grid">
-          <figure class="process-card wide">
-            <img src="process/00-wireframe-and-flow.svg" alt="Wireframe, Information Architecture, and Interaction Flow diagram">
-            <figcaption>
-              <strong>WIREFRAME &amp; INTERACTION FLOW (process/00-wireframe-and-flow.svg)</strong>
-              I mapped the six required sections and designed the dependency loop across my three premises: visitor actions (<em>Agency</em>) and dwell/development time (<em>Temporality</em>) feed into the studio dialogue bar and auto-tuned Retro TV channels (<em>Reciprocity</em>).
-            </figcaption>
-          </figure>
-
-          <figure class="process-card">
-            <img src="process/01-figma-hero-prototype.png" alt="Early Figma Hero and Envelope prototype screen">
-            <figcaption>
-              <strong>EARLY PROTOTYPE 1 · HERO &amp; ENVELOPE</strong>
-              In my initial Figma slide, the black-and-white optical ribbon was a static vector. In the final site, I turned it into a live <strong>p5.js</strong> wave canvas that bends with pointer movement and added draggable scrapbook stamps.
-            </figcaption>
-          </figure>
-
-          <figure class="process-card">
-            <img src="process/04-figma-projects-overview.png" alt="Early Figma Projects screen">
-            <figcaption>
-              <strong>EARLY PROTOTYPE 2 · PROJECTS ARCHIVE</strong>
-              My early prototype held five static poster cards. I added my NMED 3203 course project <strong>Spatial Resonator</strong> (<code>/premise-remix/</code>), live category filtering, card reordering, and an ornate vintage red frame modal.
-            </figcaption>
-          </figure>
-
-          <figure class="process-card">
-            <img src="process/05-figma-gallery-filmstrip.png" alt="Early Figma Gallery and Contact prototype screen">
-            <figcaption>
-              <strong>EARLY PROTOTYPE 3 · 35MM FILM DARKROOM</strong>
-              Instead of displaying static film strips, I introduced a temporal darkroom rule (<code>RULES.filmCssFilter</code>) that develops the 35mm negatives from sepia to full Kodak 400 colour as the visitor stays and interacts.
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 7 · CONTACT ME (NAVY BLUE + INTERACTIVE RETRO RED CRT TV)
-         =================================================================== -->
-    <section id="contact" class="contact-section" aria-labelledby="contact-heading">
-      <div class="section-container">
-        <div class="contact-layout">
-          <div>
-            <div class="section-header-row" style="justify-content: flex-start; gap: 14px;">
-              <a href="#top" class="sa-monogram" style="background: var(--tv-red); color: #fff;" title="Return to top">SA</a>
-              <h2 id="contact-heading" class="figma-title">CONTACT ME</h2>
+        <div class="gallery-figma-grid">
+          <!-- Left/Center: Two Vertical Black 35mm Perforated Film Strips + Tilted Kodak 400 Roll -->
+          <div class="film-strips-collage">
+            <!-- Real Kodak 400 Canister at Top-Left (click to develop film!) -->
+            <div class="kodak-canister-sticker" id="kodak-roll-btn" role="button" tabindex="0" title="Click the Kodak 400 roll to develop the 35mm film faster!">
+              <img src="assets/kodak-canister.png" alt="Kodak 400 35mm color print film canister">
             </div>
-            <p style="font-size: 16.5px; color: #dbe6ff; max-width: 460px;">
-              You can contact me anytime about anything from here. My <strong>Retro Red CRT Television</strong> on the right automatically tunes its channel to match what you explored most on my site (<em>Reciprocity</em>)!
+
+            <!-- Left Vertical 35mm Strip (Frames 1, 2, 3) -->
+            <div class="vertical-35mm-strip" aria-label="First 35mm film strip">
+              <figure class="film-frame-card" data-gallery-idx="1" data-caption="Wooden cabin in warm afternoon light leak (Kodak 400 35mm)">
+                <img class="film-photo-img" src="assets/film-1.png" alt="Analogue 35mm photograph of an elder man before a wooden cabin with warm light leak">
+                <span class="film-edge-code">▶ 4</span>
+              </figure>
+
+              <figure class="film-frame-card" data-gallery-idx="2" data-caption="Sleeping ginger and white cat on a quiet afternoon (Kodak 400 35mm)">
+                <img class="film-photo-img" src="assets/film-2.png" alt="Analogue 35mm photograph of a sleeping orange and white cat">
+                <span class="film-edge-code">▶ 3A</span>
+              </figure>
+
+              <figure class="film-frame-card" data-gallery-idx="3" data-caption="Friends and family gathered around an outdoor garden table (Kodak 400 35mm)">
+                <img class="film-photo-img" src="assets/film-3.png" alt="Analogue 35mm photograph of people gathered around a garden table">
+                <span class="film-edge-code">▶ 3</span>
+              </figure>
+            </div>
+
+            <!-- Right Vertical 35mm Strip (Frames 4, 5, 6) -->
+            <div class="vertical-35mm-strip" aria-label="Second 35mm film strip">
+              <figure class="film-frame-card" data-gallery-idx="4" data-caption="Cat looking out from summer green leaves (Kodak 400 35mm)">
+                <img class="film-photo-img" src="assets/film-4.png" alt="Analogue 35mm photograph of a cat among green leaves">
+                <span class="film-edge-code">▶ 4</span>
+              </figure>
+
+              <figure class="film-frame-card" data-gallery-idx="5" data-caption="Garden lawn and afternoon trees (Kodak 400 35mm)">
+                <img class="film-photo-img" src="assets/film-5.png" alt="Analogue 35mm photograph of a garden with trees and hydrangeas">
+                <span class="film-edge-code">▶ 3A</span>
+              </figure>
+
+              <figure class="film-frame-card" data-gallery-idx="6" data-caption="Self-portrait holding my vintage Zenit SLR film camera (Kodak 400 35mm)">
+                <img class="film-photo-img" src="assets/film-6.png" alt="Self-portrait of Şimal holding her vintage Zenit analogue SLR camera">
+                <span class="film-edge-code">▶ 3</span>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Right Column: GALLERY Title, Subtitle, Darkroom Note & Hanging Vintage SLR Camera -->
+          <div class="gallery-right-col">
+            <h2 id="gallery-heading" class="figma-italic-heading">GALLERY</h2>
+            <p class="gallery-sub-copy">
+              Analogue photography is my hobby. These are some of the photos that I take.
             </p>
 
-            <ul class="contact-links-list" aria-label="Contact links">
+            <div class="darkroom-paper-note">
+              <div id="darkroom-stage-label"><strong>Kodak 400 Darkroom (22%):</strong> My 35mm frames develop into full colour as you spend time here.</div>
+              <p id="darkroom-secret" style="margin: 8px 0 10px; font-size: 14px;">
+                Click any photograph on the film strips to inspect its full 35mm print—or click the <strong>Kodak 400 roll</strong> to develop the colours faster.
+              </p>
+              <button type="button" id="agitate-btn" class="paper-tag-btn">✦ Develop 35mm Film Bath</button>
+            </div>
+
+            <figure class="hanging-camera-figure" id="hanging-camera-btn" title="Click my hanging Zenit SLR camera to develop a frame">
+              <img src="assets/hanging-camera.png" alt="Hanging vintage Zenit SLR film camera on a strap">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 6 · CONTACT ME (EXACT FIGMA 51-251: NAVY + RETRO RED TV)
+         =================================================================== -->
+    <section id="contact" class="contact-figma-section" aria-labelledby="contact-heading">
+      <div class="op-corner-bl" aria-hidden="true"></div>
+      <div class="op-corner-tr" aria-hidden="true"></div>
+
+      <div class="figma-stage-inner">
+        <a href="#top" class="corner-sa-monogram" style="color: var(--tv-red); left: 8px; right: auto; top: -22px;" title="Back to top">SA</a>
+
+        <div class="contact-figma-grid">
+          <div class="contact-left-col">
+            <h2 id="contact-heading" class="figma-italic-heading">CONTACT ME</h2>
+            <p class="contact-lead">
+              You can contact me anytime about anything from here.
+            </p>
+
+            <ul class="contact-items" aria-label="Contact addresses">
               <li>
                 <a href="mailto:altindagsimal@gmail.com">
-                  <span>✉ Email:</span>
-                  <strong>altindagsimal@gmail.com</strong>
-                </a>
-              </li>
-              <li>
-                <a href="https://github.com/altindagsimal" target="_blank" rel="noopener noreferrer">
-                  <span>⌘ GitHub:</span>
-                  <strong>github.com/altindagsimal ↗</strong>
+                  <span aria-hidden="true">✉</span>
+                  <span>altindagsimal@gmail.com</span>
                 </a>
               </li>
               <li>
                 <a href="https://www.instagram.com/simaltndag_/" target="_blank" rel="noopener noreferrer">
-                  <span>◎ Instagram:</span>
-                  <strong>@simaltndag_ ↗</strong>
+                  <span aria-hidden="true">◎</span>
+                  <span>@simaltndag_</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/altindagsimal" target="_blank" rel="noopener noreferrer">
+                  <span aria-hidden="true">⌘</span>
+                  <span>github.com/altindagsimal</span>
                 </a>
               </li>
             </ul>
           </div>
 
-          <!-- Interactive Retro Red Portable CRT Television (Figma Contact Me centerpiece) -->
-          <div class="retro-tv-shell" aria-label="Interactive Retro Red CRT Television Contact Terminal">
-            <div class="tv-bezel">
-              <div class="tv-crt-screen">
-                <div class="tv-channel-bar">
-                  <span class="tv-ch-label" id="tv-ch-title">CH 01 · WELCOME &amp; SCRAPBOOK HELLO</span>
-                  <div class="tv-ch-btns" role="group" aria-label="Switch TV topic channel">
-                    <button type="button" class="tv-ch-btn active" data-tv-ch="1" aria-pressed="true">CH 1</button>
-                    <button type="button" class="tv-ch-btn" data-tv-ch="2" aria-pressed="false">CH 2 · Code</button>
-                    <button type="button" class="tv-ch-btn" data-tv-ch="3" aria-pressed="false">CH 3 · Posters</button>
-                    <button type="button" class="tv-ch-btn" data-tv-ch="4" aria-pressed="false">CH 4 · 35mm</button>
-                  </div>
-                </div>
+          <!-- Right Column: Real Figma Red Portable CRT TV Held by Hand + Live Inputs Inside Screen -->
+          <div class="tv-collage-wrapper">
+            <img class="tv-backdrop-img" src="assets/retro-tv-collage.png" alt="Retro red portable television held by a hand with a dangling red corded telephone">
 
-                <form id="tv-form">
-                  <div class="tv-form-field">
-                    <label for="tv-name">Name</label>
-                    <input id="tv-name" type="text" placeholder="Your name" required>
-                  </div>
-                  <div class="tv-form-field">
-                    <label for="tv-mail">Mail</label>
-                    <input id="tv-mail" type="email" placeholder="your@email.com" required>
-                  </div>
-                  <div class="tv-form-field">
-                    <label for="tv-message">Message (Auto-tuned by your exploration)</label>
-                    <textarea id="tv-message" required>Hi Şimal! I explored your interactive scrapbook portfolio and wanted to say hello.</textarea>
-                  </div>
-                  <div class="tv-submit-row">
-                    <button type="submit" class="tv-send-btn">▶ Broadcast Message via Email</button>
-                    <span id="tv-feedback" class="tv-feedback-msg" role="status"></span>
-                  </div>
-                </form>
+            <!-- Live Form Inputs Overlaid Directly Inside the 3 Light-Gray TV Screen Boxes -->
+            <form id="tv-form" class="tv-interactive-overlay" aria-label="Send a message through the retro red television">
+              <input id="tv-name" class="tv-screen-input" type="text" placeholder="Name" aria-label="Name" required>
+              <input id="tv-mail" class="tv-screen-input" type="email" placeholder="Mail" aria-label="Mail" required>
+              <textarea id="tv-message" class="tv-screen-textarea" placeholder="Message" aria-label="Message" required>Hi Şimal! I loved exploring your scrapbook portfolio and 35mm photographs.</textarea>
+            </form>
+
+            <div class="tv-controls-under">
+              <div class="tv-ch-pills" role="group" aria-label="Tune TV conversation topic">
+                <button type="button" class="tv-ch-btn active" data-tv-ch="1">✦ Say Hello</button>
+                <button type="button" class="tv-ch-btn" data-tv-ch="3">✦ Club Posters</button>
+                <button type="button" class="tv-ch-btn" data-tv-ch="4">✦ 35mm Photography</button>
+                <button type="button" class="tv-ch-btn" data-tv-ch="2">✦ Spatial Resonator</button>
               </div>
+              <button type="submit" form="tv-form" class="tv-send-pill">Send Message ↗</button>
             </div>
+            <p id="tv-feedback" style="margin: 6px 0 0; font-style: italic; color: #f7d6dc; font-size: 14.5px;" role="status"></p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 7 · PROCESS OUTPUTS (WIREFRAME & EARLY FIGMA PROTOTYPE)
+         =================================================================== -->
+    <section id="process" class="process-scrapbook-section" aria-labelledby="process-heading">
+      <div class="figma-stage-inner">
+        <h2 id="process-heading" class="figma-italic-heading" style="font-size: clamp(32px, 4vw, 48px);">Design Process &amp; Wireframes</h2>
+        <p style="margin: 6px 0 0; font-size: 18px; color: var(--blush); max-width: 720px;">
+          How my early static Figma scrapbook prototype evolved into an interactive web experience with <strong>p5.js</strong> and <strong>GSAP</strong> (full archive in <a href="./process/README.md" style="color: #fff;"><code>./process/</code></a>).
+        </p>
+
+        <div class="process-cards-grid">
+          <figure class="process-polaroid wide">
+            <img src="process/00-wireframe-and-flow.svg" alt="Information architecture, wireframe and interaction flow diagram">
+            <figcaption>
+              <strong>1 · Information Architecture, Wireframe &amp; Interaction Flow</strong>
+              Mapping the six required sections and the dependency loop between <em>Agency</em> (opening the envelope, rearranging notes, filtering cards), <em>Temporality</em> (developing the 35mm Kodak 400 film strip over visit time), and <em>Reciprocity</em> (studio whispers &amp; auto-tuned Red TV topics).
+            </figcaption>
+          </figure>
+
+          <figure class="process-polaroid">
+            <img src="process/01-figma-hero-prototype.png" alt="Early Figma Hero prototype frame">
+            <figcaption>
+              <strong>2 · Early Figma Hero &amp; Envelope</strong>
+              The static black-and-white optical ribbon from my Figma prototype became a live <strong>p5.js</strong> wave ribbon that bends with cursor movement.
+            </figcaption>
+          </figure>
+
+          <figure class="process-polaroid">
+            <img src="process/04-figma-projects-overview.png" alt="Early Figma Projects detail frame">
+            <figcaption>
+              <strong>3 · Ornate Vintage Frame &amp; Course Work</strong>
+              Preserving my torn crimson borders and vintage ornate red frames while integrating my NMED 3203 project <em>Spatial Resonator</em> (<code>/premise-remix/</code>).
+            </figcaption>
+          </figure>
+
+          <figure class="process-polaroid">
+            <img src="process/05-figma-gallery-filmstrip.png" alt="Early Figma 35mm Gallery frame">
+            <figcaption>
+              <strong>4 · 35mm Kodak 400 Analogue Darkroom</strong>
+              Turning my two 35mm film strips into a temporal darkroom where photographs develop with dwell time and open in full-resolution lightboxes.
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
   </main>
 
   <!-- =====================================================================
-       SECTION 8 · FOOTER (CREDITS, PROJECT LINKS, COPYRIGHT, BACK TO TOP)
+       SECTION 8 · FOOTER
        ===================================================================== -->
-  <footer class="site-footer">
-    <div class="footer-inner">
+  <footer class="scrapbook-footer">
+    <div class="footer-flex">
       <div>
-        <strong>© 2026 Esma Şimal Altındağ (`@altindagsimal`)</strong> · NMED 3203 Interactive Media Applications (Assignment 2).
-        <div style="margin-top: 4px; color: #9ab0e0;">
-          Built with <strong>p5.js</strong> &amp; <strong>GSAP</strong> (chosen via the NMED 3203 Interaction Atlas) · Premises: <em>Agency × Temporality × Reciprocity</em>.
+        <strong>© 2026 Esma Şimal Altındağ</strong> · NMED 3203 Interactive Media Applications · Yaşar University.
+        <div style="font-size: 14px; opacity: 0.85;">
+          Interactive Scrapbook &amp; 35mm Darkroom built with <strong>p5.js</strong> &amp; <strong>GSAP</strong> (Interaction Atlas) · <em>Agency × Temporality × Reciprocity</em>.
         </div>
       </div>
-      <div class="footer-links">
-        <a href="./premise-remix/index.html">Assignment 1: Spatial Resonator (/premise-remix/)</a>
-        <a href="./PROJECT-NOTE.md">PROJECT-NOTE.md (300w)</a>
-        <a href="./process/README.md">Process Outputs (/process/)</a>
+      <div class="footer-nav-links">
+        <a href="./premise-remix/index.html">Assignment 1: Spatial Resonator ↗</a>
+        <a href="./PROJECT-NOTE.md">Project Note (300w)</a>
+        <a href="./process/README.md">Process (/process/)</a>
         <a href="#top">↑ Back to Top</a>
       </div>
     </div>
   </footer>
 
   <!-- =====================================================================
-       ORNATE VINTAGE RED FRAME MODAL (FIGMA PROJECT DETAIL VIEW)
+       MODAL 1 · FIGMA ORNATE VINTAGE RED FRAME DETAIL VIEW (BACK TO PROJECTS)
        ===================================================================== -->
   <div id="project-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="figma-detail-modal">
-      <div class="modal-top-bar">
-        <span class="premise-badge" id="modal-tag">PROJECT DETAIL</span>
-        <button type="button" id="modal-close-btn" class="back-to-projects-btn">Back to Projects ×</button>
+    <div class="figma-project-detail-view">
+      <img class="sunburst-fan-corner" src="assets/sunburst-corner.png" alt="" aria-hidden="true">
+
+      <div class="detail-top-nav">
+        <button type="button" id="modal-close-btn" class="figma-back-link">Back to Projects</button>
       </div>
-      <div class="modal-content-grid">
-        <div class="ornate-red-frame">
-          <img id="modal-img" src="assets/spatial-resonator.png" alt="Project preview">
+
+      <div class="detail-body-grid">
+        <div class="detail-framed-artwork">
+          <img id="modal-img" src="assets/poster-8mart-framed.png" alt="Project detail in ornate red frame">
         </div>
-        <div class="modal-desc-col">
-          <h3 id="modal-title">Spatial Resonator</h3>
-          <p id="modal-desc">Project description</p>
-          <a id="modal-link" class="card-btn" href="./premise-remix/index.html" target="_blank" rel="noopener">▶ Launch Project</a>
+        <div class="detail-description-col">
+          <span id="modal-tag" style="display:inline-block; margin-bottom:6px; font: italic 700 15px/1 var(--display); opacity:0.85;">Yaşar University</span>
+          <h3 id="modal-title">8 Mart “Kadınların İlham Veren Hikayeleri”</h3>
+          <p id="modal-desc">A film screening poster I designed for my university’s Gender Equality Club.</p>
+          <a id="modal-link" class="scrap-link-pill" style="padding: 9px 20px; font-size: 16px;" href="#projects">Back to Collage</a>
         </div>
       </div>
     </div>
   </div>
 
   <!-- =====================================================================
-       IN-APP LIVE CODE EDITOR WINDOW (</> CODE [E]) FOR LIVE DEMO CHANGES
+       MODAL 2 · FIGMA GALLERY 35MM PHOTO LIGHTBOX (BACK TO GALLERY)
        ===================================================================== -->
+  <div id="gallery-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Enlarged 35mm analogue photograph">
+    <div class="figma-gallery-lightbox">
+      <div class="detail-top-nav" style="margin-bottom: 8px;">
+        <button type="button" id="gallery-close-btn" class="figma-back-link" style="color: #1a1512;">Back to Gallery</button>
+      </div>
+      <img id="gallery-modal-img" src="assets/film-1-large.png" alt="Enlarged 35mm Kodak 400 photograph">
+      <p id="gallery-modal-caption" style="margin: 10px 0 0; font: italic 700 18px/1.3 var(--display); color: #1a1512;"></p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       DISCREET FLOATING LIVE CODE BUTTON & EDITOR (FOR PRESENTATION DEMO)
+       ===================================================================== -->
+  <button id="code-top-btn" class="floating-code-tab" type="button" aria-pressed="false" onclick="var w=document.getElementById('code-win');if(w)w.hidden=!w.hidden;" title="Open Live Code Inspector for presentation live change (Key: E)">
+    ✦ Live Code [E]
+  </button>
+
   <section class="code-win" id="code-win" hidden aria-label="Live Code Editor — config.js and rules.js">
     <div class="code-titlebar">
-      <span>&lt;/&gt; config.js + rules.js — Şimal’s Interactive Studio (LIVE CODE)</span>
+      <span>config.js + rules.js — Live Presentation Rule Editor</span>
       <button type="button" id="code-close-btn" class="code-close-btn" onclick="var w=document.getElementById('code-win');if(w)w.hidden=true;" aria-label="Close code editor">×</button>
     </div>
 
-    <div class="code-presets" role="group" aria-label="Quick live-change presets for presentation">
-      <span class="preset-label">LIVE DEMO PRESETS:</span>
-      <button type="button" class="preset-btn" data-preset="slow2x" title="Make film development &amp; wave response twice as slow">2× Slower Response</button>
-      <button type="button" class="preset-btn" data-preset="cooldown1s" title="Add a 1000ms rate limit between visitor actions">1s Action Cooldown</button>
-      <button type="button" class="preset-btn" data-preset="instantDevelop" title="Develop 35mm Kodak 400 film to 100% immediately">100% Develop Film</button>
-      <button type="button" class="preset-btn" data-preset="wildRibbon" title="Double the p5.js Op-Art Ribbon wave amplitude &amp; stripe count">2× Op-Art Wave</button>
+    <div class="code-presets" role="group" aria-label="Quick live-change presets">
+      <span class="preset-label">Presets:</span>
+      <button type="button" class="preset-btn" data-preset="slow2x">2× Slower Response</button>
+      <button type="button" class="preset-btn" data-preset="cooldown1s">1s Action Cooldown</button>
+      <button type="button" class="preset-btn" data-preset="instantDevelop">100% Develop 35mm</button>
+      <button type="button" class="preset-btn" data-preset="wildRibbon">2× Op-Art Wave</button>
     </div>
 
     <div class="code-body">
-      <pre id="code-knobs" class="code-pre" aria-label="Interactive CONFIG parameters"><span class="ln"><i>1</i><span><span class="c">// 1) DESIGN PARAMETERS (js/config.js) · change any number for instant effect</span></span></span><span class="ln"><i>2</i><span><span class="k">const</span> CONFIG = {</span></span><span class="ln"><i>3</i><span>  temporality.fullDevelopSeconds: <input type="number" data-knob="temporality.fullDevelopSeconds" step="2" min="4" max="120" value="28">, <span class="c">// s for 0%→100% 35mm film</span></span></span><span class="ln"><i>4</i><span>  temporality.passiveRateMul: <input type="number" data-knob="temporality.passiveRateMul" step="0.25" min="0.1" max="5" value="1">, <span class="c">// 0.5 = 2× slower, 2 = 2× faster</span></span></span><span class="ln"><i>5</i><span>  temporality.agitateBoostSec: <input type="number" data-knob="temporality.agitateBoostSec" step="1" min="1" max="28" value="5">, <span class="c">// +seconds per [Develop / D] click</span></span></span><span class="ln"><i>6</i><span>  ribbon.waveSpeed: <input type="number" data-knob="ribbon.waveSpeed" step="0.005" min="0.002" max="0.15" value="0.028">, <span class="c">// p5.js op-art ribbon speed</span></span></span><span class="ln"><i>7</i><span>  ribbon.waveAmplitude: <input type="number" data-knob="ribbon.waveAmplitude" step="4" min="0" max="160" value="56">, <span class="c">// p5.js wave bend amplitude (px)</span></span></span><span class="ln"><i>8</i><span>  ribbon.stripes: <input type="number" data-knob="ribbon.stripes" step="2" min="4" max="40" value="18">, <span class="c">// number of B&amp;W optical stripes</span></span></span><span class="ln"><i>9</i><span>  ribbon.cursorInfluence: <input type="number" data-knob="ribbon.cursorInfluence" step="0.1" min="0" max="2" value="0.45">, <span class="c">// cursor pull strength on ribbon</span></span></span><span class="ln"><i>10</i><span>  reciprocity.responseDelayMs: <input type="number" data-knob="reciprocity.responseDelayMs" step="50" min="0" max="2000" value="120">, <span class="c">// ms before studio replies</span></span></span><span class="ln"><i>11</i><span>  limits.actionCooldownMs: <input type="number" data-knob="limits.actionCooldownMs" step="200" min="0" max="5000" value="0">, <span class="c">// ms rate-limit between clicks</span></span></span><span class="ln"><i>12</i><span>  agency.cardTiltDeg: <input type="number" data-knob="agency.cardTiltDeg" step="1" min="0" max="20" value="5">, <span class="c">// 3D tilt angle on project cards</span></span></span><span class="ln"><i>13</i><span>  agency.filmStepPx: <input type="number" data-knob="agency.filmStepPx" step="25" min="50" max="400" value="150">, <span class="c">// px wound per film reel click</span></span></span><span class="ln"><i>14</i><span>};</span></span></pre>
+      <pre id="code-knobs" class="code-pre" aria-label="Interactive CONFIG parameters"><span class="ln"><i>1</i><span><span class="c">// 1) DESIGN PARAMETERS (js/config.js) · edit any value live</span></span></span><span class="ln"><i>2</i><span><span class="k">const</span> CONFIG = {</span></span><span class="ln"><i>3</i><span>  temporality.fullDevelopSeconds: <input type="number" data-knob="temporality.fullDevelopSeconds" step="2" min="4" max="120" value="28">, <span class="c">// s for 0%→100% 35mm film</span></span></span><span class="ln"><i>4</i><span>  temporality.passiveRateMul: <input type="number" data-knob="temporality.passiveRateMul" step="0.25" min="0.1" max="5" value="1">, <span class="c">// 0.5 = 2× slower, 2 = 2× faster</span></span></span><span class="ln"><i>5</i><span>  temporality.agitateBoostSec: <input type="number" data-knob="temporality.agitateBoostSec" step="1" min="1" max="28" value="5">, <span class="c">// +seconds per Develop click</span></span></span><span class="ln"><i>6</i><span>  ribbon.waveSpeed: <input type="number" data-knob="ribbon.waveSpeed" step="0.005" min="0.002" max="0.15" value="0.028">, <span class="c">// p5.js op-art ribbon speed</span></span></span><span class="ln"><i>7</i><span>  ribbon.waveAmplitude: <input type="number" data-knob="ribbon.waveAmplitude" step="4" min="0" max="160" value="56">, <span class="c">// p5.js wave bend amplitude</span></span></span><span class="ln"><i>8</i><span>  ribbon.stripes: <input type="number" data-knob="ribbon.stripes" step="2" min="4" max="40" value="18">, <span class="c">// B&amp;W optical stripe count</span></span></span><span class="ln"><i>9</i><span>  ribbon.cursorInfluence: <input type="number" data-knob="ribbon.cursorInfluence" step="0.1" min="0" max="2" value="0.45">, <span class="c">// cursor pull on ribbon</span></span></span><span class="ln"><i>10</i><span>  reciprocity.responseDelayMs: <input type="number" data-knob="reciprocity.responseDelayMs" step="50" min="0" max="2000" value="120">, <span class="c">// ms before studio replies</span></span></span><span class="ln"><i>11</i><span>  limits.actionCooldownMs: <input type="number" data-knob="limits.actionCooldownMs" step="200" min="0" max="5000" value="0">, <span class="c">// ms cooldown between actions</span></span></span><span class="ln"><i>12</i><span>  agency.cardTiltDeg: <input type="number" data-knob="agency.cardTiltDeg" step="1" min="0" max="20" value="5">, <span class="c">// collage card tilt degrees</span></span></span><span class="ln"><i>13</i><span>};</span></span></pre>
 
       <div class="code-rules-header">
-        // 2) LIVE RULES (<code>js/rules.js</code>) · edit JS functions below &amp; click <b>▶ APPLY CODE</b>
+        // 2) LIVE RULES (<code>js/rules.js</code>) · edit JS functions &amp; click <b>▶ Apply Code</b>
       </div>
-      <textarea id="rules-editor" class="rules-textarea" spellcheck="false" aria-label="Editable rules.js code">// Edit any rule function below &amp; click [▶ APPLY CODE]:
+      <textarea id="rules-editor" class="rules-textarea" spellcheck="false" aria-label="Editable rules.js code">// Edit any rule function below &amp; click [▶ Apply Code]:
 RULES.developmentRatio = function (exposureSec) {
   const full = Math.max(1, CONFIG.temporality.fullDevelopSeconds);
   return clamp(exposureSec / full, 0, 1);
 };
 
 RULES.filmCssFilter = function (devRatio) {
-  // 0% = sepia negative; 100% = full Kodak 400 colour print
-  const sepiaPct = Math.round(lerp(92, 0, devRatio));
-  const satPct = Math.round(lerp(38, 112, devRatio));
+  // 0% = warm sepia negative; 100% = full Kodak 400 colour print
+  const sepiaPct = Math.round(lerp(82, 0, devRatio));
+  const satPct = Math.round(lerp(55, 108, devRatio));
   return `sepia(${sepiaPct}%) saturate(${satPct}%)`;
 };
 
@@ -633,22 +556,21 @@ RULES.ribbonOffsetAt = function (yNorm, frameTick, pointerXNorm) {
     </div>
 
     <div class="code-foot">
-      <span id="code-status" class="code-status" role="status">READY — Edit any CONFIG number above or edit RULES &amp; click ▶ APPLY CODE</span>
+      <span id="code-status" class="code-status" role="status">Ready — Edit any number above or edit JS &amp; click ▶ Apply Code</span>
       <div style="display:flex; gap:6px;">
-        <button type="button" id="code-run-btn" class="preset-btn" style="background:#c3e822; font-weight:900;">▶ APPLY CODE</button>
-        <button type="button" id="code-reset-btn" class="preset-btn">↺ RESET</button>
+        <button type="button" id="code-run-btn" class="preset-btn" style="background:var(--crimson); color:#fff;">▶ Apply Code</button>
+        <button type="button" id="code-reset-btn" class="preset-btn">↺ Reset</button>
       </div>
     </div>
   </section>
 
   <p id="sr-live" class="sr-only" aria-live="polite"></p>
 
-  <!-- Libraries chosen with the NMED 3203 Interaction Atlas: p5.js & GSAP (+ offline fallback) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="js/vendor-fallback.js?v=1"></script>
-  <script src="js/config.js?v=1"></script>
-  <script src="js/rules.js?v=1"></script>
-  <script src="js/main.js?v=1"></script>
+  <script src="js/vendor-fallback.js?v=2"></script>
+  <script src="js/config.js?v=2"></script>
+  <script src="js/rules.js?v=2"></script>
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>
