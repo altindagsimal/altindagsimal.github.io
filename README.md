@@ -50,7 +50,8 @@ altindagsimal.github.io/
 │   ├── rules.js                # Pure rule functions for Agency, Temporality & Reciprocity
 │   ├── main.js                 # p5.js 4-scene viewfinder, GSAP Polaroid ejection & live code panel
 │   └── vendor-fallback.js      # Offline fallback shim when opened without internet
-├── assets/                     # Clean vector project covers for Portfolio / Projects
+├── assets/                     # Project covers + 7 original photographs for the lightbox gallery
+│   ├── photos/                 # 7 original street, portrait & 35mm analog film photographs
 │   ├── slide-spatial-resonator.svg
 │   ├── slide-freelance.svg
 │   ├── slide-film-photo.svg

@@ -527,6 +527,108 @@
   window.toggleCodeWin = toggleCodeWin;
 
   // ---------------------------------------------------------------------
+  // 4B. PHOTO GALLERY LIGHTBOX & CLICKABLE PROJECT MODALS
+  // ---------------------------------------------------------------------
+  const PHOTO_GALLERY = [
+    { src: 'assets/photos/photo-01-street-portrait.jpg', title: '01 · Street Portrait (B&W)', desc: 'Black-and-white candid street portrait' },
+    { src: 'assets/photos/photo-02-canon-graffiti.jpg', title: '02 · Behind the Lens', desc: 'Portrait with DSLR camera & street graffiti' },
+    { src: 'assets/photos/photo-03-flower-market.jpg', title: '03 · Street Florist Diptych', desc: 'Colorful flower buckets & sunlit white daisies' },
+    { src: 'assets/photos/photo-04-analog-lightleak.jpg', title: '04 · 35mm Light Leak', desc: 'Analog film frame with warm light leak' },
+    { src: 'assets/photos/photo-05-mirror-film.jpg', title: '05 · Mirror Film Study', desc: 'Soft-focus 35mm analog mirror portrait' },
+    { src: 'assets/photos/photo-06-eye-triptych.jpg', title: '06 · Eye Triptych (B&W)', desc: 'Three-frame black-and-white close-up sequence' },
+    { src: 'assets/photos/photo-07-garden-film.jpg', title: '07 · Garden in 35mm', desc: 'Warm analog film photograph in the garden' },
+  ];
+
+  const PROJECT_DETAILS = {
+    freelance: {
+      img: 'assets/slide-freelance.svg',
+      tag: 'Internships & Freelance',
+      title: 'Freelance & Visual Design',
+      desc: 'This section showcases my experience from two internships—one through the National Internship Program (Ulusal Staj Programı) and another via an independent channel—alongside freelance visual communication work. Detailed case studies and links can be added here anytime.',
+      actionText: 'Ask About Collaborations',
+      actionHref: '#contact',
+    },
+    upcoming: {
+      img: 'assets/slide-upcoming.svg',
+      tag: 'NMED 3203 · Coming Soon',
+      title: 'Upcoming Interactive Project',
+      desc: 'This card is reserved for my next NMED 3203 interactive media application and creative coding experiments at İzmir Yaşar University. Stay tuned or explore Spatial Resonator live right now!',
+      actionText: 'Open Spatial Resonator ↗',
+      actionHref: './premise-remix/index.html',
+      external: true,
+    },
+  };
+
+  let lightboxIdx = 0;
+
+  function renderLightbox(index) {
+    const n = PHOTO_GALLERY.length;
+    lightboxIdx = ((index % n) + n) % n;
+    const item = PHOTO_GALLERY[lightboxIdx];
+    if ($('lb-img')) {
+      $('lb-img').src = item.src;
+      $('lb-img').alt = item.title;
+    }
+    if ($('lb-title')) $('lb-title').textContent = item.title;
+    if ($('lb-counter')) $('lb-counter').textContent = `${lightboxIdx + 1} / ${n} · ${item.desc}`;
+
+    const thumbs = $('lb-thumbs');
+    if (thumbs) {
+      if (thumbs.children.length === 0) {
+        PHOTO_GALLERY.forEach((ph, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'lb-thumb';
+          btn.innerHTML = `<img src="${ph.src}" alt="${ph.title}">`;
+          btn.addEventListener('click', () => renderLightbox(i));
+          thumbs.appendChild(btn);
+        });
+      }
+      Array.from(thumbs.children).forEach((b, i) => b.classList.toggle('active', i === lightboxIdx));
+    }
+  }
+
+  function openLightbox(index = 0) {
+    const lb = $('photo-lightbox');
+    if (!lb) return;
+    renderLightbox(index);
+    lb.hidden = false;
+  }
+
+  function closeLightbox() {
+    const lb = $('photo-lightbox');
+    if (lb) lb.hidden = true;
+  }
+
+  function openProjectModal(key) {
+    const info = PROJECT_DETAILS[key];
+    const modal = $('project-modal');
+    if (!info || !modal) return;
+    if ($('pm-img')) { $('pm-img').src = info.img; $('pm-img').alt = info.title; }
+    if ($('pm-tag')) $('pm-tag').textContent = info.tag;
+    if ($('pm-title')) $('pm-title').textContent = info.title;
+    if ($('pm-desc')) $('pm-desc').textContent = info.desc;
+    const act = $('pm-action');
+    if (act) {
+      act.textContent = info.actionText;
+      act.href = info.actionHref;
+      if (info.external) {
+        act.target = '_blank';
+        act.rel = 'noopener';
+      } else {
+        act.removeAttribute('target');
+        act.removeAttribute('rel');
+      }
+    }
+    modal.hidden = false;
+  }
+
+  function closeProjectModal() {
+    const modal = $('project-modal');
+    if (modal) modal.hidden = true;
+  }
+
+  // ---------------------------------------------------------------------
   // 5. WIRE EVENTS & KEYBOARD ACCESSIBILITY
   // ---------------------------------------------------------------------
   function wireEvents() {
@@ -542,6 +644,53 @@
     document.querySelectorAll('[data-filter]').forEach((btn) => {
       btn.addEventListener('click', () => applyProjectFilter(btn.dataset.filter));
     });
+
+    // Clickable Photo Tiles & Gallery buttons
+    document.querySelectorAll('[data-open-gallery]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLightbox(Number(el.dataset.openGallery) || 0);
+      });
+    });
+
+    // Clickable Project Cards & Detail buttons
+    document.querySelectorAll('.project-card').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        if (card.dataset.href) {
+          window.open(card.dataset.href, '_blank', 'noopener');
+        } else if (card.dataset.openGallery !== undefined) {
+          openLightbox(Number(card.dataset.openGallery) || 0);
+        } else if (card.dataset.modal) {
+          openProjectModal(card.dataset.modal);
+        }
+      });
+    });
+
+    document.querySelectorAll('button[data-modal]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openProjectModal(btn.dataset.modal);
+      });
+    });
+
+    // Lightbox & Project Modal Controls
+    if ($('lb-close')) $('lb-close').addEventListener('click', closeLightbox);
+    if ($('lb-prev')) $('lb-prev').addEventListener('click', () => renderLightbox(lightboxIdx - 1));
+    if ($('lb-next')) $('lb-next').addEventListener('click', () => renderLightbox(lightboxIdx + 1));
+    if ($('photo-lightbox')) {
+      $('photo-lightbox').addEventListener('click', (e) => {
+        if (e.target === $('photo-lightbox')) closeLightbox();
+      });
+    }
+
+    if ($('pm-close')) $('pm-close').addEventListener('click', closeProjectModal);
+    if ($('pm-action')) $('pm-action').addEventListener('click', () => closeProjectModal());
+    if ($('project-modal')) {
+      $('project-modal').addEventListener('click', (e) => {
+        if (e.target === $('project-modal')) closeProjectModal();
+      });
+    }
 
     if ($('c-msg')) {
       $('c-msg').addEventListener('input', () => { $('c-msg').dataset.userEdited = 'true'; });
@@ -563,6 +712,16 @@
     if ($('code-close-btn')) $('code-close-btn').onclick = () => toggleCodeWin(false);
 
     window.addEventListener('keydown', (e) => {
+      if ($('photo-lightbox') && !$('photo-lightbox').hidden) {
+        if (e.key === 'Escape') { closeLightbox(); return; }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); renderLightbox(lightboxIdx - 1); return; }
+        if (e.key === 'ArrowRight') { e.preventDefault(); renderLightbox(lightboxIdx + 1); return; }
+        return;
+      }
+      if ($('project-modal') && !$('project-modal').hidden) {
+        if (e.key === 'Escape') { closeProjectModal(); return; }
+        return;
+      }
       if (e.key === 'Escape' && $('code-win') && !$('code-win').hidden) { toggleCodeWin(false); return; }
       if (e.target.closest && e.target.closest('input, textarea, select, button, a')) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
