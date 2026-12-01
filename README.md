@@ -1,7 +1,7 @@
 # Şimal Altındağ — Colorful Analog Camera & Polaroid Studio
 
 **Live Personal Website:** `https://altindagsimal.github.io/`  
-**Assignment 1 (Spatial Resonator):** `https://altindagsimal.github.io/premise-remix/` ([`./premise-remix/`](./premise-remix/index.html))  
+**Assignment 1 (Spatial Resonator — Dedicated Repository):** [`https://altindagsimal.github.io/premise-remix/`](https://altindagsimal.github.io/premise-remix/) (`github.com/altindagsimal/premise-remix`)  
 **Short Project Note (300 words):** [`./PROJECT-NOTE.md`](./PROJECT-NOTE.md)  
 **Process Outputs (Wireframe & Simplification):** [`./process/`](./process/README.md)  
 **Course:** NMED 3203 – Interactive Media Applications (Yaşar University · Instructor: Mert Seven, PhD)
@@ -61,7 +61,7 @@ altindagsimal.github.io/
 │   ├── README.md
 │   ├── 01-wireframe-camera-flow.svg
 │   └── 02-prototype-evolution.svg
-└── premise-remix/              # NMED 3203 Assignment 1: Spatial Resonator (Context × Feedback)
+└── (premise-remix lives in its own repository: github.com/altindagsimal/premise-remix → altindagsimal.github.io/premise-remix/)
 ```
 
 ---
