@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Şimal Altındağ · 1960s Analog Darkroom Lab</title>
-  <meta name="description" content="Personal portfolio website of Şimal Altındağ (İzmir Yaşar University, New Media &amp; Communication). Step inside a 1960s vintage analog darkroom built with p5.js and GSAP.">
-  <link rel="stylesheet" href="style.css?v=8">
+  <title>My Darkroom · Şimal Altındağ</title>
+  <meta name="description" content="Welcome to my 1960s analog darkroom. Explore my vintage cameras, photography, freelance visual designs, and interactive media work by Şimal Altındağ.">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
-<body id="top" data-light="red">
+<body id="top" class="show-hints">
 
   <!-- =====================================================================
        SECTION 1 · HEADER & NAVIGATION
@@ -15,187 +15,127 @@
   <header class="site-header" aria-label="Main navigation">
     <div class="header-inner">
       <a href="#top" class="brand">
-        <span class="safelight-led" aria-hidden="true"></span>
-        <span>Şimal Altındağ · Darkroom Lab</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>My Darkroom · Şimal Altındağ</span>
       </a>
 
       <nav class="nav-links" aria-label="Sections">
-        <a href="#darkroom">Darkroom</a>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
+        <a href="#darkroom">My Room</a>
+        <a href="#about">About Me</a>
+        <a href="#projects">My Projects</a>
         <a href="#photos">Light-Table</a>
-        <a href="#process">Process</a>
+        <a href="#process">My Process</a>
         <a href="#contact">Contact</a>
       </nav>
 
-      <button type="button" id="header-lamp-btn" class="lamp-pill-btn" aria-label="Switch darkroom lighting mode">
-        <span aria-hidden="true">🔴</span>
-        <span id="header-lamp-label">Red Safelight</span>
-      </button>
+      <div class="header-tools">
+        <button type="button" id="hints-toggle-btn" class="tool-pill active" title="Show or hide object labels (Key: H)">Tags [H]</button>
+        <button type="button" id="header-lamp-btn" class="tool-pill" title="Pull ceiling lamp chain (Key: L)">🟡 <span id="header-lamp-label">Warm Darkroom</span></button>
+      </div>
     </div>
   </header>
 
   <main>
     <!-- ===================================================================
-         SECTION 2 · HERO — FULL-SCREEN 1960s ANALOG DARKROOM LAB
+         SECTION 2 · HERO — FULL-BLEED INTERACTIVE 1960s DARKROOM WORLD
          =================================================================== -->
-    <section id="darkroom" class="darkroom-stage" aria-labelledby="hero-heading">
-      <div class="container">
+    <section id="darkroom" class="room-hero" aria-labelledby="hero-heading">
 
-        <!-- Overhead Hanging Safelight Lamp with Clickable Pull-Chain -->
-        <div class="ceiling-rig">
-          <div class="lamp-cord" aria-hidden="true"></div>
-          <div class="lamp-assembly" id="lamp-assembly">
-            <div class="lamp-dome">
-              <div class="lamp-bulb" aria-hidden="true"></div>
-            </div>
-            <button type="button" id="pull-chain-btn" class="pull-chain-btn" title="Pull lamp chain to change room lighting (Key: L)">
-              ⛓ Pull Lamp Chain [L] · <span id="lamp-mode-tag">Ruby 640nm</span>
-            </button>
-          </div>
+      <div class="room-stage" id="room-stage">
+        <!-- Illustrated 1960s Darkroom Interior -->
+        <img id="room-backdrop" class="room-backdrop" src="assets/darkroom-room.jpg" alt="Inside my 1960s vintage analog darkroom with vintage cameras, clothesline prints, photo enlarger, ceramic developing tray, wall timer, sketchbook, and wax-sealed envelope">
+
+        <!-- Minimal First-Person Welcome Note in Top-Left Dark Corner -->
+        <div class="room-welcome-tag">
+          <h1 id="hero-heading">Welcome to my darkroom.</h1>
+          <p>Click any vintage camera, hanging print, tray, or envelope in my room to get to know me.</p>
         </div>
 
-        <!-- Immediate Promise Headline -->
-        <div class="darkroom-intro-banner">
-          <span class="darkroom-kicker">Est. 1968 · İzmir Analog Darkroom Portfolio</span>
-          <h1 id="hero-heading" class="darkroom-title">
-            Step Inside <em>Şimal’s Darkroom</em>.
-          </h1>
-          <p class="darkroom-promise">
-            Pick one of my five vintage camera rolls on the left, dip the sheet into the glowing chemical bath, and watch my story, photography, and designs emerge in real time.
-          </p>
+        <!-- Live Emerging Wet Photo Paper Lying Flat Inside the Ceramic Tray -->
+        <div class="tray-wet-paper" aria-hidden="true">
+          <img id="tray-wet-img" src="assets/photos/photo-07-garden-film.jpg" alt="Developing print submerged in my ceramic tray">
         </div>
 
-        <!-- Overhead Twine Clothesline Holding Developed Prints -->
-        <div class="clothesline-zone" aria-label="Hanging developed prints on darkroom clothesline">
-          <div class="clothesline-wire" aria-hidden="true"></div>
-          <div class="clothesline-track" id="clothesline-track">
-            <span class="clothesline-empty">Developed prints clip onto this drying line automatically…</span>
-          </div>
+        <!-- Live p5.js Volumetric Lamp Beam, Dust Motes & Ceramic Tray Ripples -->
+        <div id="room-p5-host" aria-hidden="true"></div>
+
+        <!-- Warm Enlarger Exposure Flash -->
+        <div class="enlarger-flash" id="enlarger-flash" aria-hidden="true"></div>
+
+        <!-- Live Timer Badge Mounted Beneath the Wall Clock -->
+        <div class="clock-readout" id="clock-readout" aria-live="polite">00:10 · 0%</div>
+
+        <!-- CLICKABLE PHYSICAL OBJECT HOTSPOTS INSIDE MY ROOM -->
+        <button type="button" class="room-hotspot hs-lamp" data-room-action="lamp" aria-label="Pull ceiling lamp chain to switch darkroom light">
+          <span class="hs-dot"></span>
+          <span class="hs-tag">Pull Lamp [L]</span>
+        </button>
+
+        <button type="button" class="room-hotspot hs-slr" data-room-action="photos" aria-label="Pick up my 35mm SLR camera to view my 7 photographs">
+          <span class="hs-dot"></span>
+          <span class="hs-tag">35mm SLR · My Photos (7)</span>
+        </button>
+
+        <button type="button" class="room-hotspot hs-polaroid" data-room-action="about" aria-label="Pick up my Polaroid camera to read about me">
+          <span class="hs-dot"></span>
+          <span class="hs-tag">Polaroid · About Me</span>
+        </button>
+
+        <button type="button" class="room-hotspot hs-rolleiflex" data-room-action="spatial" aria-label="Pick up my Rolleiflex camera to explore Spatial Resonator">
+          <span class="hs-dot"></span>
+          <span class="hs-tag">Rolleiflex · Spatial Resonator</span>
+        </button>
+
+        <button type="button" class="room-hotspot hs-prints" data-room-action="freelance" aria-label="Inspect my 9 freelance and campaign prints hanging on the line">
+          <span class="hs-dot"></span>
+          <span class="hs-tag">Hanging Prints · My Freelance (9)</span>
+        </button>
+
+        <button type="button" class="room-hotspot hs-enlarger" data-room-action="expose" aria-label="Use my photo enlarger to expose and dip the next camera roll">
+          <span class="hs-dot"></span>
+          <span class="hs-tag">Enlarger · Expose Film [Space]</span>
+        </button>
+
+        <button type="button" class="room-hotspot hs-tray" data-room-action="agitate" aria-label="Click ceramic developing tray to agitate liquid and speed up development">
+          <span class="hs-dot"></span>
+          <span class="hs-tag" id="tray-hs-tag">Developer Tray · Agitate [A]</span>
+        </button>
+
+        <button type="button" class="room-hotspot hs-notebook" data-room-action="process" aria-label="Open my darkroom sketchbook to see my design process">
+          <span class="hs-dot"></span>
+          <span class="hs-tag">Sketchbook · My Process</span>
+        </button>
+
+        <button type="button" class="room-hotspot hs-envelope" data-room-action="contact" aria-label="Unseal my wax-stamped film envelope to contact me">
+          <span class="hs-dot"></span>
+          <span class="hs-tag">Wax Envelope · Contact Me</span>
+        </button>
+      </div>
+
+      <!-- Clean Single-Line Bench Status & Quick Controls Right Under the Room -->
+      <div class="room-bench-bar" aria-label="Darkroom tray status and controls">
+        <div class="bench-status-left">
+          <span class="bench-pill" id="bench-dev-pill">DEVELOPING 0%</span>
+          <span id="bench-roll-text">In my tray: <strong>My Photography (7 Frames)</strong> — click the tray to ripple &amp; develop faster.</span>
         </div>
-
-        <!-- 3-Station Vintage Darkroom Workbench -->
-        <div class="workbench-grid">
-
-          <!-- STATION 1 (LEFT): BACKLIT 35MM NEGATIVE RACK (5 VINTAGE CAMERAS) -->
-          <div class="station-panel" aria-label="Select a vintage camera film roll">
-            <div class="station-label">
-              <span>01 · Camera Film Negatives</span>
-              <span>[← / →]</span>
-            </div>
-            <div class="negative-rack" id="negative-rack" role="listbox" aria-label="Five vintage camera rolls">
-              <button type="button" class="film-roll-btn active" data-roll="0" aria-selected="true">
-                <span class="film-thumb"><img src="assets/photos/photo-04-analog-lightleak.jpg" alt="Polaroid SX-70 negative"></span>
-                <span class="film-roll-meta">
-                  <small>ROLL 01 · POLAROID SX-70</small>
-                  <strong>Düzce → İzmir Story</strong>
-                </span>
-              </button>
-              <button type="button" class="film-roll-btn" data-roll="1" aria-selected="false">
-                <span class="film-thumb"><img src="assets/photos/photo-07-garden-film.jpg" alt="35mm SLR negative"></span>
-                <span class="film-roll-meta">
-                  <small>ROLL 02 · 35MM ANALOG SLR</small>
-                  <strong>My Photography (7 Frames)</strong>
-                </span>
-              </button>
-              <button type="button" class="film-roll-btn" data-roll="2" aria-selected="false">
-                <span class="film-thumb"><img src="assets/freelance/01-baglum-campaign.jpg" alt="Medium Format negative"></span>
-                <span class="film-roll-meta">
-                  <small>ROLL 03 · MEDIUM FORMAT 120</small>
-                  <strong>Bağlum &amp; UGR Freelance</strong>
-                </span>
-              </button>
-              <button type="button" class="film-roll-btn" data-roll="3" aria-selected="false">
-                <span class="film-thumb"><img src="assets/freelance/06-muzeler-haftasi.jpg" alt="Super-8 negative"></span>
-                <span class="film-roll-meta">
-                  <small>ROLL 04 · SUPER-8 PRESS</small>
-                  <strong>Düzce Education Posters</strong>
-                </span>
-              </button>
-              <button type="button" class="film-roll-btn" data-roll="4" aria-selected="false">
-                <span class="film-thumb"><img src="assets/slide-spatial-resonator.svg" alt="Rolleiflex negative"></span>
-                <span class="film-roll-meta">
-                  <small>ROLL 05 · ROLLEIFLEX TWIN-LENS</small>
-                  <strong>Spatial Resonator (A1)</strong>
-                </span>
-              </button>
-            </div>
-          </div>
-
-          <!-- STATION 2 (CENTER): ENLARGER & LIVE p5.js CHEMICAL DEVELOPER TRAY -->
-          <div class="station-panel tray-station" aria-label="Chemical developer tray">
-            <div class="station-label">
-              <span>02 · Chemical Developer Tray (p5.js)</span>
-              <span id="tray-hint">Move cursor or agitate bath</span>
-            </div>
-
-            <div class="enlarger-head">
-              <span id="enlarger-camera">CAMERA: Polaroid SX-70 (1972)</span>
-              <span class="enlarger-badge" id="tray-percent-badge">DEVELOPING 0%</span>
-            </div>
-
-            <div class="chemical-tray-frame" id="chemical-tray" title="Click to agitate the chemical bath">
-              <div class="submerged-sheet" id="submerged-sheet">
-                <div class="sheet-photo-box">
-                  <img id="tray-sheet-img" src="assets/photos/photo-04-analog-lightleak.jpg" alt="Developing print in chemical tray">
-                  <span class="sheet-dev-pill" id="sheet-dev-pill">0%</span>
-                </div>
-                <div class="sheet-caption">
-                  <strong id="sheet-title">Düzce → İzmir Story</strong>
-                  <small id="sheet-note">2023 YKS Sözel #4,185 · Yaşar Univ. New Media (3rd Yr)</small>
-                </div>
-              </div>
-              <div id="darkroom-canvas-host" aria-hidden="true"></div>
-              <div class="exposure-flash" id="exposure-flash" aria-hidden="true"></div>
-            </div>
-
-            <div class="tray-controls">
-              <button type="button" id="dip-btn" class="btn btn-primary">💧 Dip &amp; Develop [Space]</button>
-              <button type="button" id="agitate-btn" class="btn btn-brass">🌊 Agitate Tray [A]</button>
-              <button type="button" id="inspect-roll-btn" class="btn btn-paper">📌 Hang &amp; Open →</button>
-            </div>
-          </div>
-
-          <!-- STATION 3 (RIGHT): GRALAB ANALOG TIMER & RECIPROCITY LOG -->
-          <div class="station-panel" aria-label="Darkroom timer and reciprocity log">
-            <div class="station-label">
-              <span>03 · Lab Timer &amp; Log</span>
-              <span id="developed-total">0 Prints</span>
-            </div>
-
-            <div class="timer-dial-wrap">
-              <div class="timer-clock-face" id="timer-clock-face">
-                <div class="timer-inner">
-                  <span class="timer-digits" id="timer-digits">00:10</span>
-                  <span class="timer-sub">GRALAB 300</span>
-                </div>
-              </div>
-              <p class="timer-status-text" id="timer-status-text">Bath active — agitate tray to accelerate emergence.</p>
-            </div>
-
-            <div class="lab-log-card">
-              <div>
-                <small id="log-stamp">DARKROOM READY · RED SAFELIGHT</small>
-                <strong id="log-headline">Dip any camera film roll and this lab responds.</strong>
-                <p id="log-note">Every roll you develop updates your personalized Film Order Envelope in Contact below.</p>
-              </div>
-              <a href="#contact" class="btn btn-primary" style="width:100%;">Open Lab Envelope ↓</a>
-            </div>
-          </div>
-
+        <div class="bench-actions">
+          <button type="button" id="bench-expose-btn" class="btn btn-primary btn-sm">Expose Next Roll [Space]</button>
+          <button type="button" id="bench-agitate-btn" class="btn btn-brass btn-sm">Agitate Bath [A]</button>
+          <button type="button" id="bench-inspect-btn" class="btn btn-paper btn-sm">Inspect Print →</button>
         </div>
       </div>
+
     </section>
 
     <!-- ===================================================================
-         SECTION 3 · ABOUT ME (ARCHIVAL CONTACT DOSSIER)
+         SECTION 3 · ABOUT ME (REACHABLE BELOW WITHOUT INTERACTION)
          =================================================================== -->
     <section id="about" class="section" aria-labelledby="about-heading">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Contact Sheet 01 · Biography</span>
-            <h2 id="about-heading" class="section-title">About Şimal Altındağ</h2>
+            <span class="eyebrow">01 · About Me</span>
+            <h2 id="about-heading" class="section-title">Hi, I’m Şimal Altındağ</h2>
           </div>
         </div>
 
@@ -203,13 +143,13 @@
           <div class="about-grid">
             <div class="about-prose">
               <p>
-                I’m <strong>Şimal Altındağ</strong>, originally from <strong>Düzce</strong>. In the 2023 university entrance exam (YKS), I ranked <strong>4,185th</strong> in the verbal track (<em>Sözel</em>) and entered <strong>İzmir Yaşar University’s New Media and Communication Department</strong>, where I am currently a <strong>3rd-year student</strong>.
+                I’m <strong>Şimal Altındağ</strong>, originally from <strong>Düzce</strong>. In the 2023 university entrance exam (YKS), I ranked <strong>4,185th</strong> in the verbal track (<em>Sözel</em>) and got accepted into <strong>İzmir Yaşar University’s New Media and Communication Department</strong>, where I am currently a <strong>3rd-year student</strong>.
               </p>
               <p>
-                During my studies, I have completed <strong>two internships</strong>—one through Turkey’s <strong>National Internship Program (<em>Ulusal Staj Programı</em>)</strong> and a second through an independent channel—and delivered multiple <strong>freelance visual communication and campaign design projects</strong>.
+                So far, I have completed <strong>two internships</strong>—one through Turkey’s <strong>National Internship Program (<em>Ulusal Staj Programı</em>)</strong> and a second through an independent channel—and created several <strong>freelance visual design and campaign projects</strong>.
               </p>
               <p>
-                I love <strong>taking photographs, watching films, and traveling</strong>, and I’m drawn to tactile, atmospheric visual storytelling—from 35mm analog cameras and vintage darkroom textures to interactive web experiences.
+                I love <strong>taking photographs, watching films, and traveling</strong>, and I’m especially drawn to analog cameras, vintage textures, and interactive storytelling. I designed this darkroom as my own creative space where every camera and print holds part of what I make.
               </p>
             </div>
 
@@ -220,14 +160,14 @@
               </div>
               <div class="highlight-tile">
                 <strong>Internships</strong>
-                <p>Completed two internships: one via Ulusal Staj Programı and a second via an independent channel.</p>
+                <p>Two completed internships: one via Ulusal Staj Programı and a second through an independent channel.</p>
               </div>
               <div class="highlight-tile">
                 <strong>Freelance Design</strong>
-                <p>Brand identity, social campaigns, and event banners for local communities and global maritime brands.</p>
+                <p>Brand identity, social media campaigns, and event visuals for local and international clients.</p>
               </div>
               <div class="highlight-tile">
-                <strong>Passions</strong>
+                <strong>What I Love</strong>
                 <p>Analog &amp; digital photography, watching films, traveling, and tactile vintage visual design.</p>
               </div>
             </div>
@@ -237,17 +177,17 @@
     </section>
 
     <!-- ===================================================================
-         SECTION 4 · PORTFOLIO / PROJECTS (DARKROOM ENLARGEMENTS)
+         SECTION 4 · PORTFOLIO / PROJECTS
          =================================================================== -->
     <section id="projects" class="section" aria-labelledby="projects-heading">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Contact Sheet 02 · Portfolio</span>
-            <h2 id="projects-heading" class="section-title">Selected Projects &amp; Enlargements</h2>
+            <span class="eyebrow">02 · My Portfolio</span>
+            <h2 id="projects-heading" class="section-title">Selected Projects</h2>
           </div>
 
-          <div class="filter-row" role="group" aria-label="Filter projects by category">
+          <div class="filter-row" role="group" aria-label="Filter my projects">
             <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true">All</button>
             <button type="button" class="filter-tab" data-filter="interactive" aria-pressed="false">Interactive</button>
             <button type="button" class="filter-tab" data-filter="design" aria-pressed="false">Design</button>
@@ -256,16 +196,15 @@
         </div>
 
         <div class="projects-grid" id="projects-grid">
-          <!-- CARD 1: SPATIAL RESONATOR -->
           <article class="project-card" data-category="interactive" data-href="https://altindagsimal.github.io/premise-remix/">
             <div class="project-cover">
               <img src="assets/slide-spatial-resonator.svg" alt="Spatial Resonator interactive 8x8 musical grid">
             </div>
             <div class="project-body">
               <div>
-                <span class="project-tag">NMED 3203 · Assignment 1 · Rolleiflex Roll</span>
+                <span class="project-tag">NMED 3203 · Assignment 1 · Rolleiflex Shelf</span>
                 <h3>Spatial Resonator</h3>
-                <p>An 8×8 interactive step sequencer where browser window size reshapes pitch and echo while room light controls tempo and visual feedback layers.</p>
+                <p>My 8×8 interactive step sequencer where browser window size reshapes pitch and echo while room light controls tempo and visual feedback layers.</p>
               </div>
               <div>
                 <a class="btn btn-primary" href="https://altindagsimal.github.io/premise-remix/" target="_blank" rel="noopener">Open Live App ↗</a>
@@ -273,50 +212,47 @@
             </div>
           </article>
 
-          <!-- CARD 2: BAĞLUM ÖĞRETMENLERİ & UGR -->
           <article class="project-card" data-category="design" data-gallery-group="brand" data-open-gallery="0">
             <div class="project-cover">
-              <img src="assets/freelance/01-baglum-campaign.jpg" alt="Bağlum Öğretmenleri campaign poster by Şimal Altındağ">
+              <img src="assets/freelance/01-baglum-campaign.jpg" alt="Bağlum Öğretmenleri campaign poster">
             </div>
             <div class="project-body">
               <div>
-                <span class="project-tag">Freelance · Medium Format Roll · 4 Works</span>
+                <span class="project-tag">Freelance · Brand &amp; Event Design · 4 Works</span>
                 <h3>Bağlum Öğretmenleri &amp; UGR</h3>
-                <p>Identity logo and community campaign visuals for Bağlum Öğretmenleri alongside BreakBulk Middle East 2026 event banners for United Global Ro-Ro (UGR).</p>
+                <p>Identity logo and community campaign visuals I created for Bağlum Öğretmenleri alongside BreakBulk Middle East 2026 event banners for United Global Ro-Ro (UGR).</p>
               </div>
               <div>
-                <button type="button" class="btn btn-paper" data-gallery-group="brand" data-open-gallery="0">Inspect Designs (4) →</button>
+                <button type="button" class="btn btn-paper" data-gallery-group="brand" data-open-gallery="0">View Designs (4) →</button>
               </div>
             </div>
           </article>
 
-          <!-- CARD 3: DÜZCE İL MİLLÎ EĞİTİM MÜDÜRLÜĞÜ -->
           <article class="project-card" data-category="design" data-gallery-group="campaigns" data-open-gallery="0">
             <div class="project-cover">
               <img src="assets/freelance/06-muzeler-haftasi.jpg" alt="Müzeler Haftası poster for Düzce İl Millî Eğitim Müdürlüğü">
             </div>
             <div class="project-body">
               <div>
-                <span class="project-tag">Visual Communication · Super-8 Roll · 5 Posters</span>
+                <span class="project-tag">Visual Communication · 5 Posters</span>
                 <h3>Düzce Provincial Education Campaigns</h3>
-                <p>Social media &amp; awareness poster series for Düzce İl Millî Eğitim Müdürlüğü covering Informatics Week, Museums Week, Energy Saving, 12 March, and Disaster Risk Reduction.</p>
+                <p>Social media &amp; awareness poster series I designed for Düzce İl Millî Eğitim Müdürlüğü covering Informatics Week, Museums Week, Energy Saving, 12 March, and Disaster Risk Reduction.</p>
               </div>
               <div>
-                <button type="button" class="btn btn-paper" data-gallery-group="campaigns" data-open-gallery="0">Inspect Posters (5) →</button>
+                <button type="button" class="btn btn-paper" data-gallery-group="campaigns" data-open-gallery="0">View Posters (5) →</button>
               </div>
             </div>
           </article>
 
-          <!-- CARD 4: PHOTOGRAPHY & FILM ARCHIVE -->
           <article class="project-card" data-category="photo" data-gallery-group="photos" data-open-gallery="0">
             <div class="project-cover">
-              <img src="assets/photos/photo-07-garden-film.jpg" alt="Analog 35mm garden photography by Şimal Altındağ">
+              <img src="assets/photos/photo-07-garden-film.jpg" alt="Analog 35mm garden photography">
             </div>
             <div class="project-body">
               <div>
-                <span class="project-tag">Photography · 35mm SLR Roll · 7 Shots</span>
-                <h3>Photography &amp; Film Archive</h3>
-                <p>A curated selection of my own street portraits, 35mm analog film frames, warm light leaks, mirror studies, and black-and-white visual sequences.</p>
+                <span class="project-tag">Photography · 35mm SLR · 7 Shots</span>
+                <h3>My Photography &amp; Film Archive</h3>
+                <p>A selection of my own street portraits, 35mm analog film frames, warm light leaks, mirror studies, and black-and-white visual sequences.</p>
               </div>
               <div>
                 <button type="button" class="btn btn-paper" data-gallery-group="photos" data-open-gallery="0">Open Photo Gallery (7) →</button>
@@ -334,20 +270,19 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Contact Sheet 02B · Illuminated Light-Table</span>
-            <h2 id="photos-heading" class="section-title">Design Works &amp; Photography</h2>
+            <span class="eyebrow">02B · My Light-Table</span>
+            <h2 id="photos-heading" class="section-title">My Designs &amp; Photographs</h2>
           </div>
 
-          <div class="filter-row" role="group" aria-label="Switch light-table archive tab">
+          <div class="filter-row" role="group" aria-label="Switch light-table tab">
             <button type="button" class="filter-tab active" data-archive-tab="freelance" aria-pressed="true">Freelance &amp; Design (9)</button>
-            <button type="button" class="filter-tab" data-archive-tab="photos" aria-pressed="false">Photography (7)</button>
+            <button type="button" class="filter-tab" data-archive-tab="photos" aria-pressed="false">My Photography (7)</button>
           </div>
         </div>
 
-        <!-- TAB 1: FREELANCE & DESIGN (9 WORKS) -->
         <div class="photo-grid" id="archive-freelance">
           <button type="button" class="photo-tile" data-gallery-group="freelance" data-open-gallery="0">
-            <img src="assets/freelance/01-baglum-campaign.jpg" alt="Bağlum Öğretmenleri Yeni Okullar Yeni Bağlar poster">
+            <img src="assets/freelance/01-baglum-campaign.jpg" alt="Bağlum Öğretmenleri campaign poster">
             <span class="photo-tile-caption">Bağlum Öğretmenleri · Campaign</span>
           </button>
           <button type="button" class="photo-tile" data-gallery-group="freelance" data-open-gallery="1">
@@ -355,63 +290,62 @@
             <span class="photo-tile-caption">Bağlum Öğretmenleri · Logo</span>
           </button>
           <button type="button" class="photo-tile" data-gallery-group="freelance" data-open-gallery="2">
-            <img src="assets/freelance/03-ugr-breakbulk-post.jpg" alt="UGR BreakBulk Middle East 2026 event post">
+            <img src="assets/freelance/03-ugr-breakbulk-post.jpg" alt="UGR BreakBulk 2026 event post">
             <span class="photo-tile-caption">UGR · BreakBulk 2026 Post</span>
           </button>
           <button type="button" class="photo-tile" data-gallery-group="freelance" data-open-gallery="3">
-            <img class="contain-img" src="assets/freelance/04-ugr-breakbulk-banner.jpg" alt="UGR BreakBulk Middle East 2026 wide banner">
+            <img class="contain-img" src="assets/freelance/04-ugr-breakbulk-banner.jpg" alt="UGR BreakBulk 2026 wide banner">
             <span class="photo-tile-caption">UGR · BreakBulk Banner</span>
           </button>
           <button type="button" class="photo-tile" data-gallery-group="freelance" data-open-gallery="4">
-            <img src="assets/freelance/05-bilisim-haftasi.jpg" alt="Düzce İl MEM Bilişim Haftası poster">
+            <img src="assets/freelance/05-bilisim-haftasi.jpg" alt="Bilişim Haftası poster">
             <span class="photo-tile-caption">Bilişim Haftası · Düzce MEM</span>
           </button>
           <button type="button" class="photo-tile" data-gallery-group="freelance" data-open-gallery="5">
-            <img src="assets/freelance/06-muzeler-haftasi.jpg" alt="Düzce İl MEM Müzeler Haftası poster">
+            <img src="assets/freelance/06-muzeler-haftasi.jpg" alt="Müzeler Haftası poster">
             <span class="photo-tile-caption">Müzeler Haftası · Düzce MEM</span>
           </button>
           <button type="button" class="photo-tile" data-gallery-group="freelance" data-open-gallery="6">
-            <img src="assets/freelance/07-enerji-tasarrufu.jpg" alt="Düzce İl MEM Enerji Tasarrufu Haftası poster">
+            <img src="assets/freelance/07-enerji-tasarrufu.jpg" alt="Enerji Tasarrufu Haftası poster">
             <span class="photo-tile-caption">Enerji Tasarrufu · Düzce MEM</span>
           </button>
           <button type="button" class="photo-tile" data-gallery-group="freelance" data-open-gallery="7">
-            <img src="assets/freelance/08-istiklal-marsi.jpg" alt="Düzce İl MEM 12 Mart İstiklal Marşı poster">
+            <img src="assets/freelance/08-istiklal-marsi.jpg" alt="12 Mart İstiklal Marşı poster">
             <span class="photo-tile-caption">12 Mart · İstiklal Marşı</span>
           </button>
           <button type="button" class="photo-tile" data-gallery-group="freelance" data-open-gallery="8">
-            <img src="assets/freelance/09-afet-riskleri.jpg" alt="Düzce İl MEM 13 Ekim Afet Riskleri Azaltma Günü poster">
+            <img src="assets/freelance/09-afet-riskleri.jpg" alt="13 Ekim Afet Riskleri Azaltma Günü poster">
             <span class="photo-tile-caption">13 Ekim · Afet Riskleri Günü</span>
           </button>
         </div>
 
-        <!-- TAB 2: PHOTOGRAPHY (7 PHOTOS) -->
         <div class="photo-grid" id="archive-photos" hidden>
           <button type="button" class="photo-tile" data-gallery-group="photos" data-open-gallery="0">
             <img src="assets/photos/photo-01-street-portrait.jpg" alt="Black and white street portrait">
             <span class="photo-tile-caption">01 · Street Portrait (B&amp;W)</span>
           </button>
           <button type="button" class="photo-tile" data-gallery-group="photos" data-open-gallery="1">
-            <img src="assets/photos/photo-02-canon-graffiti.jpg" alt="Portrait with Canon camera in front of street graffiti">
+            <img src="assets/photos/photo-02-canon-graffiti.jpg" alt="Portrait with Canon camera">
             <span class="photo-tile-caption">02 · Behind the Lens</span>
           </button>
           <button type="button" class="photo-tile" data-gallery-group="photos" data-open-gallery="2">
-            <img src="assets/photos/photo-03-flower-market.jpg" alt="Flower stand and white daisies diptych">
+            <img src="assets/photos/photo-03-flower-market.jpg" alt="Flower market diptych">
             <span class="photo-tile-caption">03 · Street Florist Diptych</span>
           </button>
           <button type="button" class="photo-tile" data-gallery-group="photos" data-open-gallery="3">
-            <img src="assets/photos/photo-04-analog-lightleak.jpg" alt="35mm analog film portrait with warm light leak">
+            <img src="assets/photos/photo-04-analog-lightleak.jpg" alt="35mm analog light leak portrait">
             <span class="photo-tile-caption">04 · 35mm Light Leak</span>
           </button>
           <button type="button" class="photo-tile" data-gallery-group="photos" data-open-gallery="4">
-            <img src="assets/photos/photo-05-mirror-film.jpg" alt="Dreamy analog film mirror portrait">
+            <img src="assets/photos/photo-05-mirror-film.jpg" alt="Analog mirror film portrait">
             <span class="photo-tile-caption">05 · Mirror Film Study</span>
           </button>
           <button type="button" class="photo-tile" data-gallery-group="photos" data-open-gallery="5">
-            <img src="assets/photos/photo-06-eye-triptych.jpg" alt="Black and white eye and teardrop triptych">
+            <img src="assets/photos/photo-06-eye-triptych.jpg" alt="Black and white eye triptych">
             <span class="photo-tile-caption">06 · Eye Triptych (B&amp;W)</span>
           </button>
           <button type="button" class="photo-tile" data-gallery-group="photos" data-open-gallery="6">
-            <img src="assets/photos/photo-07-garden-film.jpg" alt="Warm 35mm analog garden photograph">
+            <img src="assets/photos/photo-07-garden-film.jpg" alt="35mm analog garden photo">
             <span class="photo-tile-caption">07 · Garden in 35mm</span>
           </button>
         </div>
@@ -419,32 +353,32 @@
     </section>
 
     <!-- ===================================================================
-         SECTION 5 · PROCESS OUTPUTS (DARKROOM LAB NOTEBOOK)
+         SECTION 5 · MY PROCESS
          =================================================================== -->
     <section id="process" class="section" aria-labelledby="process-heading">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Contact Sheet 03 · Process</span>
-            <h2 id="process-heading" class="section-title">How I Designed This Darkroom</h2>
+            <span class="eyebrow">03 · My Process</span>
+            <h2 id="process-heading" class="section-title">How I Built My Darkroom</h2>
           </div>
           <a href="./process/README.md" class="btn btn-brass">Open /process/ Folder ↗</a>
         </div>
 
         <div class="process-grid">
           <figure class="process-figure">
-            <img src="process/01-wireframe-camera-flow.svg" alt="Darkroom Information Architecture and Premise Interaction Flow">
+            <img src="process/01-wireframe-camera-flow.svg" alt="Darkroom Wireframe and Interaction Architecture">
             <figcaption>
-              <strong>1 · Darkroom Architecture &amp; Interaction Flow</strong>
-              Structuring a full-screen 1960s darkroom workbench where choosing camera negatives &amp; lamp light (Agency), developing sheets in the chemical bath (Temporality), and stamping the Contact envelope (Reciprocity) work as one physical system.
+              <strong>1 · Room Architecture &amp; Interaction Flow</strong>
+              Mapping every physical object in my illustrated 1960s darkroom—ceiling lamp, 35mm SLR, Polaroid, Rolleiflex, clothesline prints, photo enlarger, ceramic developing tray, sketchbook, and wax-sealed envelope—to Agency, Temporality, and Reciprocity.
             </figcaption>
           </figure>
 
           <figure class="process-figure">
-            <img src="process/02-prototype-evolution.svg" alt="Evolution from flat webpage draft to immersive 1960s analog darkroom">
+            <img src="process/02-prototype-evolution.svg" alt="Evolution from web cards to full-bleed illustrated darkroom">
             <figcaption>
-              <strong>2 · Evolution From Standard Page to Living Darkroom</strong>
-              My earlier versions still felt like standard scrolling cards with a small widget. Moving to a full-screen 1960s darkroom with a pull-chain safelight, chemical ripple tray, and hanging clothesline turned my passion for analog photography into a memorable spatial experience.
+              <strong>2 · Moving Beyond Standard Web Boxes</strong>
+              Early prototypes still looked like boxed webpage cards. Placing visitors directly inside an illustrated vintage darkroom with real perspective objects and live chemical ripples turned my portfolio into a place you actually step into.
             </figcaption>
           </figure>
         </div>
@@ -452,24 +386,24 @@
     </section>
 
     <!-- ===================================================================
-         SECTION 6 · CONTACT (1960s FILM LAB PROCESSING ENVELOPE)
+         SECTION 6 · CONTACT (MY WAX-SEALED FILM ENVELOPE — RECIPROCITY)
          =================================================================== -->
     <section id="contact" class="section" aria-labelledby="contact-heading">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Contact Sheet 04 · Lab Envelope</span>
-            <h2 id="contact-heading" class="section-title">Get in Touch</h2>
+            <span class="eyebrow">04 · Contact Me</span>
+            <h2 id="contact-heading" class="section-title">Leave a Note in My Darkroom</h2>
           </div>
         </div>
 
         <div class="contact-grid">
           <div>
-            <p style="margin:0; font-size:15.5px; color:var(--room-muted);">
-              Reach out for collaborations, freelance visual design projects, or conversations about analog photography, film, and interactive media.
+            <p style="margin:0; font-size:15.5px; color:var(--muted);">
+              Feel free to write to me for freelance design projects, creative collaborations, or conversations about analog photography and film.
             </p>
 
-            <ul class="contact-links-list" aria-label="Contact links">
+            <ul class="contact-links-list" aria-label="My contact links">
               <li>
                 <a href="mailto:altindagsimal@gmail.com">
                   <span>Email</span>
@@ -492,24 +426,24 @@
           </div>
 
           <div class="envelope-card">
-            <span class="reciprocity-stamp" id="reciprocity-stamp">DARKROOM READY · RED SAFELIGHT</span>
-            <h3 class="envelope-headline" id="envelope-headline">Dip any camera film roll above and this envelope replies.</h3>
+            <span class="reciprocity-stamp" id="reciprocity-stamp">MY DARKROOM · WARM DARKROOM</span>
+            <h3 class="envelope-headline" id="envelope-headline">Explore any camera or print in my room and this envelope replies.</h3>
 
             <form id="contact-form">
               <div class="field">
-                <label for="c-name">Customer Name</label>
+                <label for="c-name">Your Name</label>
                 <input id="c-name" type="text" placeholder="Your name" required>
               </div>
               <div class="field">
-                <label for="c-mail">Return Email</label>
+                <label for="c-mail">Your Email</label>
                 <input id="c-mail" type="email" placeholder="your@email.com" required>
               </div>
               <div class="field">
-                <label for="c-msg">Lab Order Note (Auto-tailored by Reciprocity)</label>
-                <textarea id="c-msg" required>Hi Şimal! I visited your 1960s Analog Darkroom portfolio and wanted to say hello.</textarea>
+                <label for="c-msg">Message</label>
+                <textarea id="c-msg" required>Hi Şimal! I stepped inside your analog darkroom portfolio and wanted to say hello.</textarea>
               </div>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
-                <button type="submit" class="btn btn-primary">Send Lab Note</button>
+                <button type="submit" class="btn btn-primary">Send Note</button>
                 <span id="c-feedback" style="font:600 12.5px/1 var(--mono); color:#1F7A53;" role="status"></span>
               </div>
             </form>
@@ -525,19 +459,36 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-row">
-        <span>© 2026 Şimal Altındağ · 1960s Analog Darkroom · Built with p5.js &amp; GSAP for NMED 3203</span>
+        <span>© 2026 Şimal Altındağ · My 1960s Analog Darkroom · Built with p5.js &amp; GSAP for NMED 3203</span>
         <div class="footer-nav">
           <a href="https://altindagsimal.github.io/premise-remix/" target="_blank" rel="noopener">Spatial Resonator</a>
           <a href="./PROJECT-NOTE.md">Project Note</a>
           <a href="./process/README.md">Process</a>
-          <a href="#top">Back to Darkroom ↑</a>
+          <a href="#top">Back to My Room ↑</a>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- =====================================================================
-       FULLSCREEN DARKROOM LIGHTBOX (9 FREELANCE WORKS + 7 REAL PHOTOS)
+       ROOM OBJECT INSPECTOR DRAWER (POLAROID BIO / ROLLEIFLEX / SKETCHBOOK)
+       ===================================================================== -->
+  <div id="room-drawer" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-label="Darkroom object detail">
+    <div class="room-drawer-box">
+      <div class="drawer-top">
+        <div>
+          <span class="project-tag" id="rd-tag">My Darkroom Object</span>
+          <h2 id="rd-title">Object Title</h2>
+        </div>
+        <button type="button" id="rd-close" class="lightbox-close" style="background:#1F1814; color:#FFF;" aria-label="Close">×</button>
+      </div>
+      <div id="rd-body" style="font-size:15px; color:#342A23;"></div>
+      <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;" id="rd-actions"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FULLSCREEN LIGHTBOX (7 REAL PHOTOGRAPHS & 9 FREELANCE WORKS)
        ===================================================================== -->
   <div id="photo-lightbox" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-label="Darkroom lightbox gallery">
     <div class="lightbox-box">
@@ -546,11 +497,11 @@
           <strong id="lb-title">Archive Frame</strong>
           <small id="lb-counter">1 / 7</small>
         </div>
-        <button type="button" id="lb-close" class="lightbox-close" aria-label="Close lightbox">×</button>
+        <button type="button" id="lb-close" class="lightbox-close" aria-label="Close gallery">×</button>
       </div>
       <div class="lightbox-stage">
         <button type="button" id="lb-prev" class="lb-arrow prev" aria-label="Previous image">‹</button>
-        <img id="lb-img" src="assets/photos/photo-01-street-portrait.jpg" alt="Selected archive image">
+        <img id="lb-img" src="assets/photos/photo-01-street-portrait.jpg" alt="Selected image">
         <button type="button" id="lb-next" class="lb-arrow next" aria-label="Next image">›</button>
       </div>
       <div class="lightbox-thumbs" id="lb-thumbs"></div>
@@ -572,25 +523,25 @@
 
     <div class="code-presets">
       <button type="button" class="preset-btn" data-preset="slow2x">2× Slower Bath</button>
-      <button type="button" class="preset-btn" data-preset="cooldown2000">2s Dip Limit</button>
+      <button type="button" class="preset-btn" data-preset="cooldown2000">2s Expose Limit</button>
       <button type="button" class="preset-btn" data-preset="instantDev">Instant 100%</button>
       <button type="button" class="preset-btn" data-preset="strongRipples">2× Liquid Ripples</button>
     </div>
 
     <div class="code-body">
-      <pre id="code-knobs" class="code-pre"><span class="ln"><i>1</i><span><span class="c">// 1) DARKROOM PARAMETERS (js/config.js)</span></span></span><span class="ln"><i>2</i><span><span class="k">const</span> CONFIG = {</span></span><span class="ln"><i>3</i><span>  temporality.developSeconds: <input type="number" data-knob="temporality.developSeconds" step="2" min="2" max="60" value="10">, <span class="c">// s for 0%→100%</span></span></span><span class="ln"><i>4</i><span>  temporality.passiveRateMul: <input type="number" data-knob="temporality.passiveRateMul" step="0.25" min="0.1" max="5" value="1">, <span class="c">// 0.5 = 2× slower</span></span></span><span class="ln"><i>5</i><span>  temporality.agitateBoostSec: <input type="number" data-knob="temporality.agitateBoostSec" step="0.5" min="0.5" max="10" value="3">, <span class="c">// +s per agitate</span></span></span><span class="ln"><i>6</i><span>  darkroom.rippleIntensity: <input type="number" data-knob="darkroom.rippleIntensity" step="0.25" min="0.25" max="3" value="1">, <span class="c">// p5 wave strength</span></span></span><span class="ln"><i>7</i><span>  limits.dipCooldownMs: <input type="number" data-knob="limits.dipCooldownMs" step="500" min="0" max="5000" value="0">, <span class="c">// ms dip limit</span></span></span><span class="ln"><i>8</i><span>};</span></span></pre>
+      <pre id="code-knobs" class="code-pre"><span class="ln"><i>1</i><span><span class="c">// 1) DARKROOM PARAMETERS (js/config.js)</span></span></span><span class="ln"><i>2</i><span><span class="k">const</span> CONFIG = {</span></span><span class="ln"><i>3</i><span>  temporality.developSeconds: <input type="number" data-knob="temporality.developSeconds" step="2" min="2" max="60" value="10">, <span class="c">// s for 0%→100%</span></span></span><span class="ln"><i>4</i><span>  temporality.passiveRateMul: <input type="number" data-knob="temporality.passiveRateMul" step="0.25" min="0.1" max="5" value="1">, <span class="c">// 0.5 = 2× slower</span></span></span><span class="ln"><i>5</i><span>  temporality.agitateBoostSec: <input type="number" data-knob="temporality.agitateBoostSec" step="0.5" min="0.5" max="10" value="3">, <span class="c">// +s per agitate</span></span></span><span class="ln"><i>6</i><span>  darkroom.rippleIntensity: <input type="number" data-knob="darkroom.rippleIntensity" step="0.25" min="0.25" max="3" value="1">, <span class="c">// p5 wave strength</span></span></span><span class="ln"><i>7</i><span>  limits.dipCooldownMs: <input type="number" data-knob="limits.dipCooldownMs" step="500" min="0" max="5000" value="0">, <span class="c">// ms expose limit</span></span></span><span class="ln"><i>8</i><span>};</span></span></pre>
 
       <div class="code-rules-header">// 2) LIVE RULES (<code>js/rules.js</code>)</div>
       <textarea id="rules-editor" class="rules-textarea" spellcheck="false">RULES.printCssFilter = function (devRatio, lightMode) {
-  const blurPx = lerp(8.0, 0, devRatio).toFixed(1);
-  const brightPct = Math.round(lerp(185, 100, devRatio));
-  const sepiaPct = Math.round(lerp(88, 12, devRatio));
+  const blurPx = lerp(6.0, 0, devRatio).toFixed(1);
+  const brightPct = Math.round(lerp(180, 102, devRatio));
+  const sepiaPct = Math.round(lerp(90, 20, devRatio));
   return `blur(${blurPx}px) brightness(${brightPct}%) sepia(${sepiaPct}%)`;
 };</textarea>
     </div>
 
     <div class="code-foot">
-      <span id="code-status" role="status">Ready — edit any darkroom value live</span>
+      <span id="code-status" role="status">Ready — edit any value live</span>
       <div style="display:flex; gap:6px;">
         <button type="button" id="code-run-btn" class="preset-btn" style="background:#1F7A53; color:#fff; border-color:#1F7A53;">Apply</button>
         <button type="button" id="code-reset-btn" class="preset-btn">Reset</button>
@@ -602,9 +553,9 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="js/vendor-fallback.js?v=8"></script>
-  <script src="js/config.js?v=8"></script>
-  <script src="js/rules.js?v=8"></script>
-  <script src="js/main.js?v=8"></script>
+  <script src="js/vendor-fallback.js?v=9"></script>
+  <script src="js/config.js?v=9"></script>
+  <script src="js/rules.js?v=9"></script>
+  <script src="js/main.js?v=9"></script>
 </body>
 </html>

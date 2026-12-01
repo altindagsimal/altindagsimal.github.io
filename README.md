@@ -1,4 +1,4 @@
-# Şimal Altındağ — 1960s Analog Darkroom Lab
+# My Darkroom — Şimal Altındağ
 
 **Live Personal Website:** `https://altindagsimal.github.io/`  
 **Assignment 1 (Spatial Resonator — Dedicated Repository):** [`https://altindagsimal.github.io/premise-remix/`](https://altindagsimal.github.io/premise-remix/) (`github.com/altindagsimal/premise-remix`)  
@@ -6,7 +6,7 @@
 **Process Outputs (Wireframe & Evolution):** [`./process/`](./process/README.md)  
 **Course:** NMED 3203 – Interactive Media Applications (Yaşar University · Instructor: Mert Seven, PhD)
 
-**One-Line Description:** A full-screen 1960s vintage analog darkroom and red-light enlarger lab that introduces my journey from Düzce to İzmir Yaşar University New Media, my two internships, my 9 freelance graphic designs, my 7 original photographs, and my NMED 3203 course work through **Agency × Temporality × Reciprocity**.
+**One-Line Description:** A full-bleed illustrated 1960s analog darkroom that lets visitors pick up my vintage cameras (35mm SLR, Polaroid, Rolleiflex), inspect my hanging freelance prints, expose film into a live **p5.js** developing tray, and unseal my wax-stamped Contact envelope through **Agency × Temporality × Reciprocity**.
 
 ---
 
@@ -50,7 +50,8 @@ altindagsimal.github.io/
 │   ├── rules.js                # Pure rule functions for Agency, Temporality & Reciprocity
 │   ├── main.js                 # p5.js chemical tray, GSAP darkroom physics, lightbox & live code drawer
 │   └── vendor-fallback.js      # Offline fallback shim when opened without internet
-├── assets/                     # Original freelance graphic designs, photographs & project covers
+├── assets/                     # Illustrated darkroom scene, freelance designs & photographs
+│   ├── darkroom-room.jpg       # 1376×768 vintage illustrated 1960s darkroom interior
 │   ├── freelance/              # 9 original freelance, logo, event & Düzce campaign poster designs
 │   ├── photos/                 # 7 original street, portrait & 35mm analog film photographs
 │   └── slide-spatial-resonator.svg

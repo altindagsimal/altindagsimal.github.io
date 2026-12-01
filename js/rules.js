@@ -1,14 +1,15 @@
 /* =========================================================================
-   ŞİMAL ALTINDAĞ · 1960s ANALOG DARKROOM LAB · RULES.JS
+   MY DARKROOM · ŞİMAL ALTINDAĞ · RULES.JS
    -------------------------------------------------------------------------
    NMED 3203 – Assignment 2: Premise Synthesis
-     1) AGENCY (Premise 01)      → pull lamp chain, pick camera film rolls,
-                                   dip & agitate prints in chemical tray,
-                                   filter & inspect enlargements
-     2) TEMPORALITY (Premise 04) → prints emerge from negative haze (0%) to
-                                   archival contrast (100%) in the bath
-     3) RECIPROCITY (Premise 02) → Contact lab envelope remembers which
-                                   camera rolls & safelight you preferred
+     1) AGENCY (Premise 01)      → pull the ceiling lamp chain, inspect each
+                                   vintage camera & object in my darkroom,
+                                   expose film & agitate the ceramic tray
+     2) TEMPORALITY (Premise 04) → submerged photo inside the ceramic tray
+                                   emerges 0% -> 100% over time (or when
+                                   agitated), ticking the wall clock readout
+     3) RECIPROCITY (Premise 02) → my red-wax-sealed Contact envelope remembers
+                                   which objects & lighting you explored most
    ========================================================================= */
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -35,30 +36,22 @@ const RULES = {
     return clamp(ageSec / total, 0, 1);
   },
 
-  // Authentic analog darkroom emergence: starts ghostly/washed sepia & blurred,
-  // gradually deepens into crisp archival photography as chemical time passes.
   printCssFilter(devRatio, lightMode) {
-    const blurPx = lerp(8.0, 0, devRatio).toFixed(1);
-    const brightPct = Math.round(lerp(185, 100, devRatio));
-    const contrastPct = Math.round(lerp(35, 108, devRatio));
-    const sepiaPct = Math.round(lerp(88, lightMode === 'white' ? 4 : 18, devRatio));
-    const satPct = Math.round(lerp(20, lightMode === 'red' ? 92 : 108, devRatio));
+    const blurPx = lerp(6.0, 0, devRatio).toFixed(1);
+    const brightPct = Math.round(lerp(180, 102, devRatio));
+    const contrastPct = Math.round(lerp(35, 110, devRatio));
+    const sepiaPct = Math.round(lerp(90, lightMode === 'white' ? 6 : 24, devRatio));
+    const satPct = Math.round(lerp(20, 108, devRatio));
     return `blur(${blurPx}px) brightness(${brightPct}%) contrast(${contrastPct}%) sepia(${sepiaPct}%) saturate(${satPct}%)`;
   },
 
-  captionOpacity(devRatio) {
-    const start = CONFIG.temporality.captionRevealAt;
-    if (devRatio < start) return 0.15;
-    return clamp((devRatio - start) / Math.max(0.05, 1 - start), 0.15, 1);
-  },
-
   // ---------- PREMISE 02 · RECIPROCITY -----------------------------------
-  dominantRoll(rollCounts) {
+  dominantObject(counts) {
     let bestId = null;
     let bestCount = 0;
-    Object.keys(rollCounts).forEach((id) => {
-      if (rollCounts[id] > bestCount) {
-        bestCount = rollCounts[id];
+    Object.keys(counts).forEach((id) => {
+      if (counts[id] > bestCount) {
+        bestCount = counts[id];
         bestId = id;
       }
     });
@@ -66,49 +59,42 @@ const RULES = {
   },
 
   reciprocityEnvelope(state) {
-    const light = CONFIG.lights[state.lightMode] || CONFIG.lights.red;
-    const fav = RULES.dominantRoll(state.rollCounts);
-    const total = state.developedCount || 0;
+    const light = CONFIG.lights[state.lightMode] || CONFIG.lights.amber;
+    const fav = RULES.dominantObject(state.objectCounts);
+    const interactions = state.totalInteractions || 0;
 
     if (fav === 'photos') {
       return {
-        stamp: `DEVELOPED: 35MM ANALOG SLR (${total} PRINTS) · ${light.name.toUpperCase()}`,
-        headline: 'You lingered over my 35mm photography roll.',
-        emailDraft: `Hi Şimal! I developed your 35mm Analog SLR roll under the ${light.name} in your darkroom portfolio and loved your photographs. I’d love to connect about photography and cinema!`,
+        stamp: `EXPLORED: 35MM SLR CAMERA (${interactions} ACTIONS) · ${light.name.toUpperCase()}`,
+        headline: 'You picked up my 35mm SLR and looked through my photography.',
+        emailDraft: `Hi Şimal! I stepped into your darkroom under the ${light.name} lamp, picked up your 35mm SLR camera, and loved your photographs. Let’s connect!`,
       };
     }
-    if (fav === 'brand') {
+    if (fav === 'freelance' || fav === 'brand' || fav === 'campaigns') {
       return {
-        stamp: `DEVELOPED: MEDIUM FORMAT FREELANCE (${total} PRINTS) · ${light.name.toUpperCase()}`,
-        headline: 'You inspected my Bağlum & UGR freelance designs.',
-        emailDraft: `Hi Şimal! I developed your Medium Format freelance roll in your darkroom lab and saw your Bağlum Öğretmenleri & UGR work. Let’s talk about a visual design project!`,
-      };
-    }
-    if (fav === 'campaigns') {
-      return {
-        stamp: `DEVELOPED: SUPER-8 POSTER PRESS (${total} PRINTS) · ${light.name.toUpperCase()}`,
-        headline: 'You printed my Düzce campaign poster series.',
-        emailDraft: `Hi Şimal! I explored your Düzce İl Millî Eğitim Müdürlüğü poster series in your darkroom portfolio and would love to reach out.`,
+        stamp: `EXPLORED: HANGING PRINTS (${interactions} ACTIONS) · ${light.name.toUpperCase()}`,
+        headline: 'You inspected my freelance designs & campaign posters.',
+        emailDraft: `Hi Şimal! I explored the hanging prints in your darkroom and saw your Bağlum Öğretmenleri, UGR, and Düzce campaign posters. I’d love to collaborate!`,
       };
     }
     if (fav === 'spatial') {
       return {
-        stamp: `DEVELOPED: ROLLEIFLEX SYNTH LAB (${total} PRINTS) · ${light.name.toUpperCase()}`,
-        headline: 'You tested my Spatial Resonator roll.',
-        emailDraft: `Hi Şimal! I developed your Rolleiflex Spatial Resonator print under the ${light.name} and explored your NMED 3203 interactive work!`,
+        stamp: `EXPLORED: ROLLEIFLEX SYNTH (${interactions} ACTIONS) · ${light.name.toUpperCase()}`,
+        headline: 'You inspected my Rolleiflex & Spatial Resonator work.',
+        emailDraft: `Hi Şimal! I explored your Rolleiflex Spatial Resonator work inside your darkroom portfolio and wanted to say hello!`,
       };
     }
-    if (fav === 'bio') {
+    if (fav === 'bio' || fav === 'process') {
       return {
-        stamp: `DEVELOPED: POLAROID SX-70 BIO (${total} PRINTS) · ${light.name.toUpperCase()}`,
-        headline: 'You started with my Düzce → İzmir story.',
-        emailDraft: `Hi Şimal! I developed your Polaroid SX-70 story roll in your 1960s darkroom portfolio and wanted to say hello!`,
+        stamp: `EXPLORED: POLAROID & NOTEBOOK (${interactions} ACTIONS) · ${light.name.toUpperCase()}`,
+        headline: 'You read my Polaroid story and darkroom sketchbook.',
+        emailDraft: `Hi Şimal! I picked up your Polaroid and sketchbook in your darkroom portfolio and enjoyed learning about your journey from Düzce to İzmir.`,
       };
     }
     return {
-      stamp: `DARKROOM READY · ${light.name.toUpperCase()}`,
-      headline: 'Dip any camera film roll above and this envelope replies.',
-      emailDraft: 'Hi Şimal! I visited your 1960s Analog Darkroom portfolio and wanted to say hello.',
+      stamp: `MY DARKROOM · ${light.name.toUpperCase()}`,
+      headline: 'Explore any camera or print in my room and this envelope replies.',
+      emailDraft: 'Hi Şimal! I stepped inside your analog darkroom portfolio and wanted to say hello.',
     };
   },
 };

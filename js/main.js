@@ -1,21 +1,18 @@
 /* =========================================================================
-   ŞİMAL ALTINDAĞ · 1960s ANALOG DARKROOM LAB · MAIN.JS
+   MY DARKROOM · ŞİMAL ALTINDAĞ · MAIN.JS
    -------------------------------------------------------------------------
-   Interactive full-screen vintage darkroom powered by p5.js + GSAP:
-     - Pull-chain safelight lamp (Red Safelight / Amber Tungsten / Inspection)
-     - 5 vintage camera film rolls (Polaroid SX-70, 35mm SLR, Medium Format,
-       Super-8 Poster Press, Rolleiflex Twin-Lens)
-     - Live p5.js chemical bath liquid ripples & floating enlarger dust
-     - Temporality: submerged photographic paper emerges 0% -> 100% + GraLab timer
-     - Overhead clothesline clipping developed prints with wooden clothespins
-     - Reciprocity: Film Lab Order Envelope replies based on developed rolls
-     - Fullscreen Darkroom Lightbox for 9 freelance works & 7 original photos
+   Full-bleed interactive illustrated 1960s analog darkroom:
+     - p5.js full-room volumetric lamp beam, dust motes & ceramic tray ripples
+     - GSAP enlarger flash, tray wave rock & vintage archival drawers
+     - Pinpoint clickable hotspots on every real camera & object in my room
+     - Temporality: submerged photo inside ceramic tray emerges 0% -> 100%
+     - Reciprocity: red-wax Contact envelope adapts to explored room objects
    ========================================================================= */
 (function () {
   const $ = (id) => document.getElementById(id);
 
-  const LIGHT_ORDER = ['red', 'amber', 'white'];
-  const LIGHT_ICONS = { red: '🔴', amber: '🟡', white: '☀️' };
+  const LIGHT_ORDER = ['amber', 'red', 'white'];
+  const LIGHT_ICONS = { amber: '🟡', red: '🔴', white: '☀️' };
 
   const STATE = {
     lightMode: CONFIG.darkroom.defaultLightMode,
@@ -23,16 +20,14 @@
     activeFilter: 'all',
     lastDipMs: 0,
     trayAgeSec: 0,
-    trayClipped: false,
-    developedCount: 0,
-    rollCounts: {},
-    hangingPrints: [],
+    totalInteractions: 0,
+    objectCounts: {},
     audioCtx: null,
   };
   window.DARKROOM_STATE = STATE;
 
   // ---------------------------------------------------------------------
-  // 0. TACTILE VINTAGE DARKROOM AUDIO (WEB AUDIO API)
+  // 0. VINTAGE DARKROOM SOUNDS (WEB AUDIO API)
   // ---------------------------------------------------------------------
   function ensureAudio() {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -42,24 +37,24 @@
     return STATE.audioCtx;
   }
 
-  function playPullChainClick() {
+  function playClick(freqStart = 1100, freqEnd = 260) {
     try {
       const ctx = ensureAudio();
       if (!ctx) return;
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();
       const g = ctx.createGain();
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(1150, now);
-      osc.frequency.exponentialRampToValueAtTime(280, now + 0.035);
-      g.gain.setValueAtTime(0.08, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freqStart, now);
+      osc.frequency.exponentialRampToValueAtTime(freqEnd, now + 0.045);
+      g.gain.setValueAtTime(0.10, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
       osc.connect(g); g.connect(ctx.destination);
-      osc.start(now); osc.stop(now + 0.045);
+      osc.start(now); osc.stop(now + 0.055);
     } catch (_) {}
   }
 
-  function playLiquidSplash() {
+  function playSplash() {
     try {
       const ctx = ensureAudio();
       if (!ctx) return;
@@ -67,9 +62,9 @@
       const osc = ctx.createOscillator();
       const g = ctx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(240, now);
-      osc.frequency.exponentialRampToValueAtTime(95, now + 0.16);
-      g.gain.setValueAtTime(0.10, now);
+      osc.frequency.setValueAtTime(250, now);
+      osc.frequency.exponentialRampToValueAtTime(92, now + 0.16);
+      g.gain.setValueAtTime(0.09, now);
       g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
       osc.connect(g); g.connect(ctx.destination);
       osc.start(now); osc.stop(now + 0.19);
@@ -77,22 +72,22 @@
   }
 
   // ---------------------------------------------------------------------
-  // 1. LIVE p5.js CHEMICAL DEVELOPER TRAY & ENLARGER DUST CANVAS
+  // 1. LIVE p5.js FULL-ROOM VOLUMETRIC LAMP, DUST & CERAMIC TRAY RIPPLES
   // ---------------------------------------------------------------------
   const ripples = [];
-  window.spawnDarkroomRipple = function (nx, ny, strength = 1.0) {
+  window.spawnTrayRipple = function (nx = 0.563, ny = 0.77, strength = 1.0) {
     ripples.push({
-      nx: clamp(nx, 0.05, 0.95),
-      ny: clamp(ny, 0.05, 0.95),
-      r: 8,
-      maxR: 130 * strength * CONFIG.darkroom.rippleIntensity,
-      alpha: 0.75,
+      nx: clamp(nx, 0.46, 0.66),
+      ny: clamp(ny, 0.72, 0.82),
+      r: 4,
+      maxR: 72 * strength * CONFIG.darkroom.rippleIntensity,
+      alpha: 0.85,
     });
-    if (ripples.length > 26) ripples.shift();
+    if (ripples.length > 22) ripples.shift();
   };
 
-  function initDarkroomCanvas() {
-    const host = $('darkroom-canvas-host');
+  function initRoomCanvas() {
+    const host = $('room-p5-host');
     if (!host || !window.p5) return;
 
     new window.p5((p) => {
@@ -100,12 +95,12 @@
 
       function seedMotes(w, h) {
         motes = [];
-        for (let i = 0; i < 42; i++) {
+        for (let i = 0; i < 48; i++) {
           motes.push({
             x: Math.random() * w,
             y: Math.random() * h,
-            r: 1.5 + Math.random() * 3.5,
-            vx: 0.12 + Math.random() * 0.25,
+            r: 1.4 + Math.random() * 2.8,
+            vx: 0.08 + Math.random() * 0.22,
             ph: Math.random() * Math.PI * 2,
           });
         }
@@ -113,8 +108,8 @@
 
       p.setup = function () {
         const rect = host.getBoundingClientRect();
-        const w = Math.max(300, rect.width || 480);
-        const h = Math.max(260, rect.height || 318);
+        const w = Math.max(320, rect.width || 1100);
+        const h = Math.max(180, rect.height || 614);
         const cnv = p.createCanvas(w, h);
         if (cnv && typeof cnv.parent === 'function') cnv.parent(host);
         seedMotes(w, h);
@@ -122,8 +117,8 @@
 
       p.windowResized = function () {
         const rect = host.getBoundingClientRect();
-        const w = Math.max(300, rect.width || 480);
-        const h = Math.max(260, rect.height || 318);
+        const w = Math.max(320, rect.width || 1100);
+        const h = Math.max(180, rect.height || 614);
         p.resizeCanvas(w, h);
         seedMotes(w, h);
       };
@@ -131,53 +126,48 @@
       p.draw = function () {
         const w = p.width;
         const h = p.height;
-        const t = p.frameCount * 0.02;
-        const light = CONFIG.lights[STATE.lightMode] || CONFIG.lights.red;
+        const t = p.frameCount * 0.018;
+        const light = CONFIG.lights[STATE.lightMode] || CONFIG.lights.amber;
 
         p.clear();
 
-        // Subtle translucent chemical bath tint over the submerged photo
+        // Subtle swaying volumetric cone from the ceiling dome lamp (x=0.50, y=0.25)
+        const sway = Math.sin(t * 0.7) * w * 0.012;
         p.noStroke();
-        p.fill(light.trayTint);
-        p.rect(0, 0, w, h);
-
-        // Soft overhead enlarger light cone
         p.fill(light.beamColor);
-        p.triangle(w * 0.36, 0, w * 0.64, 0, w * 0.92, h);
-        p.triangle(w * 0.36, 0, w * 0.64, 0, w * 0.08, h);
+        p.triangle(w * 0.44, h * 0.24, w * 0.56, h * 0.24, w * 0.76 + sway, h * 0.92);
+        p.triangle(w * 0.44, h * 0.24, w * 0.56, h * 0.24, w * 0.24 + sway, h * 0.92);
 
-        // Gentle horizontal chemical surface shimmer
+        // Soft ambient liquid ripples directly over the ceramic tray (x: 0.47..0.65, y: 0.74..0.81)
         p.noFill();
         p.stroke(light.rippleColor);
-        p.strokeWeight(1.1);
-        for (let y = 26; y < h; y += 54) {
-          const drift = Math.sin(t + y * 0.04) * 14 * CONFIG.darkroom.rippleIntensity;
-          p.line(24 + drift, y, w - 24 + drift, y);
-        }
+        p.strokeWeight(1.2);
+        const waveShift = Math.sin(t * 1.4) * 6 * CONFIG.darkroom.rippleIntensity;
+        p.ellipse(w * 0.563 + waveShift * 0.3, h * 0.772, w * 0.14, h * 0.042);
 
-        // Expanding concentric liquid ripples from dips / agitation / cursor
+        // Expanding ripples from exposing or agitating the tray
         for (let i = ripples.length - 1; i >= 0; i--) {
           const rp = ripples[i];
-          rp.r += 2.3 * CONFIG.darkroom.rippleIntensity;
-          rp.alpha *= 0.955;
-          if (rp.alpha < 0.03 || rp.r > rp.maxR) {
+          rp.r += 1.5 * CONFIG.darkroom.rippleIntensity;
+          rp.alpha *= 0.95;
+          if (rp.alpha < 0.04 || rp.r > rp.maxR) {
             ripples.splice(i, 1);
             continue;
           }
           p.noFill();
           p.stroke(light.rippleColor);
-          p.strokeWeight(1.6);
-          p.ellipse(rp.nx * w, rp.ny * h, rp.r * 1.45, rp.r * 0.9);
+          p.strokeWeight(1.5);
+          p.ellipse(rp.nx * w, rp.ny * h, rp.r * 1.9, rp.r * 0.52);
         }
 
-        // Floating dust motes in the enlarger light beam
+        // Floating darkroom dust motes catching the overhead lamp light
         p.noStroke();
         const dustN = Math.min(motes.length, Math.round(CONFIG.darkroom.dustCount));
         for (let i = 0; i < dustN; i++) {
           const m = motes[i];
-          const mx = (m.x + t * 14 * m.vx) % w;
-          const my = (m.y + Math.sin(t * 1.3 + m.ph) * 8 + h) % h;
-          p.fill('rgba(255, 240, 220, 0.28)');
+          const mx = (m.x + t * 12 * m.vx) % w;
+          const my = (m.y + Math.sin(t + m.ph) * 6 + h) % h;
+          p.fill(light.dustColor);
           p.circle(mx, my, m.r);
         }
       };
@@ -185,30 +175,33 @@
   }
 
   // ---------------------------------------------------------------------
-  // 2. DARKROOM LAMP, FILM ROLLS, TRAY DEVELOPMENT & CLOTHESLINE
+  // 2. ROOM LIGHTING, TRAY EXPOSURE & CHEMICAL TEMPORALITY
   // ---------------------------------------------------------------------
-  function setLightMode(mode, animate = true) {
+  function recordInteraction(objectKey) {
+    STATE.totalInteractions += 1;
+    if (objectKey) {
+      STATE.objectCounts[objectKey] = (STATE.objectCounts[objectKey] || 0) + 1;
+    }
+    updateReciprocityUI();
+  }
+
+  function setLightMode(mode, withSound = true) {
     if (!CONFIG.lights[mode]) return;
     STATE.lightMode = mode;
-    document.body.setAttribute('data-light', mode);
     const info = CONFIG.lights[mode];
 
+    if ($('room-backdrop')) $('room-backdrop').style.filter = info.roomFilter;
     if ($('header-lamp-label')) $('header-lamp-label').textContent = info.name;
-    const headerBtn = $('header-lamp-btn');
-    if (headerBtn && headerBtn.firstElementChild) {
-      headerBtn.firstElementChild.textContent = LIGHT_ICONS[mode] || '🔴';
-    }
-    if ($('lamp-mode-tag')) $('lamp-mode-tag').textContent = info.short;
-
-    if (animate) {
-      playPullChainClick();
-      if ($('lamp-assembly') && window.gsap) {
-        window.gsap.fromTo($('lamp-assembly'), { rotation: -7 }, { rotation: 0, duration: 0.7 });
-      }
+    const btn = $('header-lamp-btn');
+    if (btn && btn.childNodes[0]) {
+      btn.childNodes[0].textContent = `${LIGHT_ICONS[mode] || '🟡'} `;
     }
 
+    if (withSound) {
+      playClick(1250, 320);
+      recordInteraction(null);
+    }
     updateTrayVisuals();
-    updateReciprocityUI();
   }
 
   function cycleLightMode() {
@@ -216,127 +209,50 @@
     setLightMode(LIGHT_ORDER[(idx + 1) % LIGHT_ORDER.length], true);
   }
 
-  function selectRoll(idx, autoDip = true) {
-    const n = CONFIG.rolls.length;
-    STATE.activeRollIdx = ((idx % n) + n) % n;
-    const roll = CONFIG.rolls[STATE.activeRollIdx];
-
-    document.querySelectorAll('[data-roll]').forEach((btn) => {
-      const on = Number(btn.dataset.roll) === STATE.activeRollIdx;
-      btn.classList.toggle('active', on);
-      btn.setAttribute('aria-selected', String(on));
-    });
-
-    if ($('enlarger-camera')) $('enlarger-camera').textContent = `CAMERA: ${roll.camera}`;
-    if ($('tray-sheet-img')) {
-      $('tray-sheet-img').src = roll.img;
-      $('tray-sheet-img').alt = roll.title;
-    }
-    if ($('sheet-title')) $('sheet-title').textContent = roll.title;
-    if ($('sheet-note')) $('sheet-note').textContent = roll.caption;
-    if ($('inspect-roll-btn')) $('inspect-roll-btn').textContent = `📌 ${roll.actionLabel}`;
-
-    if (autoDip) dipCurrentRoll(false);
-  }
-
-  function dipCurrentRoll(silent = false) {
+  function exposeRoll(idx, silent = false) {
     const now = performance.now();
     if (!silent) {
       const check = RULES.canDipPrint(now, STATE.lastDipMs);
       if (!check.ok) {
         const wait = (check.waitMs / 1000).toFixed(1);
-        if ($('timer-status-text')) $('timer-status-text').textContent = `Replenishing bath… wait ${wait}s before next dip.`;
+        if ($('bench-roll-text')) $('bench-roll-text').innerHTML = `Replenishing developer bath… wait <strong>${wait}s</strong> before next exposure.`;
         return;
       }
       STATE.lastDipMs = now;
-      playLiquidSplash();
+      playClick(920, 200);
+      playSplash();
     }
 
+    const n = CONFIG.rolls.length;
+    STATE.activeRollIdx = ((idx % n) + n) % n;
     const roll = CONFIG.rolls[STATE.activeRollIdx];
     STATE.trayAgeSec = silent ? CONFIG.temporality.developSeconds * 0.35 : 0;
-    STATE.trayClipped = false;
+
+    if ($('tray-wet-img')) {
+      $('tray-wet-img').src = roll.img;
+      $('tray-wet-img').alt = roll.title;
+    }
 
     if (!silent) {
-      STATE.rollCounts[roll.id] = (STATE.rollCounts[roll.id] || 0) + 1;
-      STATE.developedCount += 1;
-      if ($('developed-total')) $('developed-total').textContent = `${STATE.developedCount} Prints`;
-      if ($('exposure-flash') && window.gsap) {
-        window.gsap.fromTo($('exposure-flash'), { opacity: 0.85 }, { opacity: 0, duration: CONFIG.darkroom.enlargerExposureMs / 1000 });
-      }
-      if ($('submerged-sheet') && window.gsap) {
-        window.gsap.fromTo($('submerged-sheet'), { scale: 0.9, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.4 });
+      recordInteraction(roll.id);
+      if ($('enlarger-flash') && window.gsap) {
+        window.gsap.fromTo($('enlarger-flash'), { opacity: 0.9 }, { opacity: 0, duration: CONFIG.darkroom.enlargerExposureMs / 1000 });
       }
     }
 
-    window.spawnDarkroomRipple(0.5, 0.5, 1.35);
-    window.spawnDarkroomRipple(0.32, 0.42, 0.95);
-    window.spawnDarkroomRipple(0.68, 0.58, 0.95);
+    window.spawnTrayRipple(0.563, 0.772, 1.35);
+    window.spawnTrayRipple(0.53, 0.765, 0.9);
+    window.spawnTrayRipple(0.59, 0.778, 0.9);
     updateTrayVisuals();
-    updateReciprocityUI();
   }
 
-  function agitateTray(nx = 0.5, ny = 0.5) {
+  function agitateTray() {
     STATE.trayAgeSec = clamp(STATE.trayAgeSec + CONFIG.temporality.agitateBoostSec, 0, CONFIG.temporality.developSeconds);
-    window.spawnDarkroomRipple(nx, ny, 1.25);
-    playLiquidSplash();
-    if ($('submerged-sheet') && window.gsap) {
-      window.gsap.fromTo($('submerged-sheet'), { rotation: -3.5 }, { rotation: -1.2, duration: 0.35 });
-    }
+    playSplash();
+    window.spawnTrayRipple(0.563, 0.772, 1.45);
+    window.spawnTrayRipple(0.52, 0.77, 1.0);
+    window.spawnTrayRipple(0.60, 0.774, 1.0);
     updateTrayVisuals();
-  }
-
-  function clipRollToClothesline(roll) {
-    if (STATE.hangingPrints.some((p) => p.id === roll.id)) return;
-    STATE.hangingPrints.unshift({
-      id: roll.id,
-      title: roll.title,
-      img: roll.img,
-      actionType: roll.actionType,
-      actionTarget: roll.actionTarget,
-      tilt: ((STATE.hangingPrints.length % 2 === 0 ? -1 : 1) * (1.2 + (STATE.hangingPrints.length % 3) * 0.7)).toFixed(1),
-    });
-    if (STATE.hangingPrints.length > CONFIG.darkroom.maxHangingPrints) {
-      STATE.hangingPrints.pop();
-    }
-    renderClothesline(roll.id);
-  }
-
-  function renderClothesline(newestId) {
-    const track = $('clothesline-track');
-    if (!track) return;
-    if (STATE.hangingPrints.length === 0) {
-      track.innerHTML = '<span class="clothesline-empty">Developed prints clip onto this drying line automatically…</span>';
-      return;
-    }
-    track.innerHTML = '';
-    STATE.hangingPrints.forEach((pr) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'hanging-print';
-      btn.style.setProperty('--hang-tilt', `${pr.tilt}deg`);
-      btn.title = `Open ${pr.title}`;
-      btn.innerHTML = `
-        <span class="clothespin" aria-hidden="true"></span>
-        <img src="${pr.img}" alt="${pr.title}">
-        <span>${pr.title}</span>
-      `;
-      btn.addEventListener('click', () => triggerRollAction(pr));
-      track.appendChild(btn);
-      if (newestId === pr.id && window.gsap) {
-        window.gsap.fromTo(btn, { y: -22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 });
-      }
-    });
-  }
-
-  function triggerRollAction(roll) {
-    if (roll.actionType === 'gallery') {
-      openLightbox(0, roll.actionTarget);
-    } else if (roll.actionType === 'external') {
-      window.open(roll.actionTarget, '_blank', 'noopener');
-    } else if (roll.actionType === 'section') {
-      const el = document.querySelector(roll.actionTarget);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
   }
 
   function updateTrayVisuals() {
@@ -346,38 +262,27 @@
     const rem = Math.max(0, Math.ceil(CONFIG.temporality.developSeconds - STATE.trayAgeSec));
     const roll = CONFIG.rolls[STATE.activeRollIdx];
 
-    if ($('tray-sheet-img')) {
-      $('tray-sheet-img').style.filter = RULES.printCssFilter(ratio, STATE.lightMode);
+    if ($('tray-wet-img')) {
+      $('tray-wet-img').style.filter = RULES.printCssFilter(ratio, STATE.lightMode);
     }
-    if ($('sheet-dev-pill')) {
-      $('sheet-dev-pill').textContent = ready ? 'DEVELOPED' : `${pct}%`;
-      $('sheet-dev-pill').classList.toggle('ready', ready);
+    if ($('clock-readout')) {
+      $('clock-readout').textContent = ready ? 'READY · 100%' : `00:${String(rem).padStart(2, '0')} · ${pct}%`;
     }
-    if ($('tray-percent-badge')) {
-      $('tray-percent-badge').textContent = ready ? 'PRINT READY · 100%' : `DEVELOPING ${pct}%`;
+    if ($('bench-dev-pill')) {
+      $('bench-dev-pill').textContent = ready ? 'PRINT READY · 100%' : `DEVELOPING ${pct}%`;
+      $('bench-dev-pill').classList.toggle('ready', ready);
     }
-    if ($('sheet-note')) {
-      $('sheet-note').style.opacity = String(RULES.captionOpacity(ratio));
+    if ($('tray-hs-tag')) {
+      $('tray-hs-tag').textContent = ready ? 'Print Ready · Click to Inspect' : `Developer Tray (${pct}%) · Agitate [A]`;
     }
-    if ($('timer-digits')) {
-      $('timer-digits').textContent = `00:${String(rem).padStart(2, '0')}`;
-    }
-    if ($('timer-clock-face')) {
-      $('timer-clock-face').style.setProperty('--timer-deg', `${Math.round(ratio * 360)}deg`);
-    }
-    if ($('timer-status-text')) {
-      $('timer-status-text').textContent = ready
-        ? 'Print developed! Clipped to the drying line above.'
-        : 'Bath active — click or agitate tray [A] to speed up.';
-    }
-
-    if (ready && !STATE.trayClipped) {
-      STATE.trayClipped = true;
-      clipRollToClothesline(roll);
+    if ($('bench-roll-text')) {
+      $('bench-roll-text').innerHTML = ready
+        ? `Developed in my tray: <strong>${roll.title}</strong> (${roll.camera}) — click <em>Inspect Print</em> to open.`
+        : `Developing in my tray: <strong>${roll.title}</strong> (${roll.camera}) — click the ceramic tray to agitate.`;
     }
   }
 
-  // Chemical development timer tick (Premise 04 · Temporality)
+  // Chemical bath timer tick (Premise 04 · Temporality)
   setInterval(() => {
     if (STATE.trayAgeSec < CONFIG.temporality.developSeconds) {
       STATE.trayAgeSec = clamp(
@@ -390,13 +295,94 @@
   }, 350);
 
   // ---------------------------------------------------------------------
-  // 3. RECIPROCITY (CONTACT LAB ENVELOPE) & PORTFOLIO FILTER
+  // 3. OBJECT INSPECTOR DRAWERS (OPENING REAL ROOM OBJECTS!)
+  // ---------------------------------------------------------------------
+  const ROOM_DRAWERS = {
+    about: {
+      tag: 'Vintage Polaroid · About Me',
+      title: 'Hi, I’m Şimal Altındağ',
+      html: `
+        <p>I’m originally from <strong>Düzce</strong>. In the 2023 YKS exam, I ranked <strong>4,185th</strong> in the verbal track (<em>Sözel</em>) and entered <strong>İzmir Yaşar University’s New Media and Communication Department</strong>, where I am now a <strong>3rd-year student</strong>.</p>
+        <p>I have completed <strong>two internships</strong>—one via the <strong>National Internship Program (<em>Ulusal Staj Programı</em>)</strong> and a second through an independent channel—and created multiple <strong>freelance visual design and campaign projects</strong>.</p>
+        <p>I love <strong>taking photographs, watching films, and traveling</strong>. I built this vintage darkroom as my personal space so getting to know me feels like picking up my cameras and developing my prints.</p>
+      `,
+      actions: [
+        { label: 'View My Photography (7)', type: 'gallery', target: 'photos', primary: true },
+        { label: 'Read Full Bio Below ↓', type: 'scroll', target: '#about' },
+      ],
+    },
+    spatial: {
+      tag: 'Rolleiflex Twin-Lens · Assignment 1',
+      title: 'Spatial Resonator (Context × Feedback)',
+      html: `
+        <img src="assets/slide-spatial-resonator.svg" alt="Spatial Resonator preview" style="width:100%; border-radius:10px; margin-bottom:14px; border:1px solid #CFC0A8;">
+        <p>My NMED 3203 Assignment 1 interactive instrument: an 8×8 step sequencer where resizing the browser window reshapes pitch and echo while room light controls tempo and which visual feedback signals stay visible.</p>
+      `,
+      actions: [
+        { label: 'Launch Spatial Resonator ↗', type: 'external', target: 'https://altindagsimal.github.io/premise-remix/', primary: true },
+      ],
+    },
+    process: {
+      tag: 'Open Sketchbook · My Process',
+      title: 'How I Designed My Darkroom',
+      html: `
+        <p>Early prototypes still looked like ordinary boxed webpages. I wanted visitors to feel like they actually stepped inside my vintage analog darkroom—with real cameras on the shelf, hanging prints on the wall, and a glowing chemical tray on my desk.</p>
+        <img src="process/01-wireframe-camera-flow.svg" alt="Darkroom architecture wireframe" style="width:100%; border-radius:8px; margin:10px 0; border:1px solid #CFC0A8;">
+        <img src="process/02-prototype-evolution.svg" alt="Prototype evolution" style="width:100%; border-radius:8px; border:1px solid #CFC0A8;">
+      `,
+      actions: [
+        { label: 'Open /process/ Folder ↗', type: 'external', target: './process/README.md', primary: true },
+      ],
+    },
+  };
+
+  function openRoomDrawer(key) {
+    const info = ROOM_DRAWERS[key];
+    const modal = $('room-drawer');
+    if (!info || !modal) return;
+    if ($('rd-tag')) $('rd-tag').textContent = info.tag;
+    if ($('rd-title')) $('rd-title').textContent = info.title;
+    if ($('rd-body')) $('rd-body').innerHTML = info.html;
+
+    const actionsEl = $('rd-actions');
+    if (actionsEl) {
+      actionsEl.innerHTML = '';
+      info.actions.forEach((act) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `btn ${act.primary ? 'btn-primary' : 'btn-paper'}`;
+        btn.textContent = act.label;
+        btn.addEventListener('click', () => {
+          closeRoomDrawer();
+          if (act.type === 'gallery') openLightbox(0, act.target);
+          else if (act.type === 'external') window.open(act.target, '_blank', 'noopener');
+          else if (act.type === 'scroll') {
+            const el = document.querySelector(act.target);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+        actionsEl.appendChild(btn);
+      });
+    }
+    modal.hidden = false;
+  }
+
+  function closeRoomDrawer() {
+    if ($('room-drawer')) $('room-drawer').hidden = true;
+  }
+
+  function openRollAction(roll) {
+    if (roll.actionType === 'gallery') openLightbox(0, roll.actionTarget);
+    else if (roll.actionType === 'drawer') openRoomDrawer(roll.actionTarget);
+    else if (roll.actionType === 'external') window.open(roll.actionTarget, '_blank', 'noopener');
+  }
+
+  // ---------------------------------------------------------------------
+  // 4. RECIPROCITY & PORTFOLIO FILTER
   // ---------------------------------------------------------------------
   function updateReciprocityUI() {
     setTimeout(() => {
       const env = RULES.reciprocityEnvelope(STATE);
-      if ($('log-stamp')) $('log-stamp').textContent = env.stamp;
-      if ($('log-headline')) $('log-headline').textContent = env.headline;
       if ($('reciprocity-stamp')) $('reciprocity-stamp').textContent = env.stamp;
       if ($('envelope-headline')) $('envelope-headline').textContent = env.headline;
       const msgEl = $('c-msg');
@@ -423,7 +409,7 @@
   }
 
   // ---------------------------------------------------------------------
-  // 4. MULTI-COLLECTION DARKROOM LIGHTBOX (9 FREELANCE + 7 PHOTOGRAPHS)
+  // 5. FULLSCREEN LIGHTBOX (9 FREELANCE WORKS + 7 ORIGINAL PHOTOS)
   // ---------------------------------------------------------------------
   const GALLERIES = {
     freelance: [
@@ -461,18 +447,15 @@
     ],
   };
 
-  let activeGalleryKey = 'freelance';
+  let activeGalleryKey = 'photos';
   let lightboxIdx = 0;
 
   function renderLightbox(index, rebuildThumbs = false) {
-    const list = GALLERIES[activeGalleryKey] || GALLERIES.freelance;
+    const list = GALLERIES[activeGalleryKey] || GALLERIES.photos;
     const n = list.length;
     lightboxIdx = ((index % n) + n) % n;
     const item = list[lightboxIdx];
-    if ($('lb-img')) {
-      $('lb-img').src = item.src;
-      $('lb-img').alt = item.title;
-    }
+    if ($('lb-img')) { $('lb-img').src = item.src; $('lb-img').alt = item.title; }
     if ($('lb-title')) $('lb-title').textContent = item.title;
     if ($('lb-counter')) $('lb-counter').textContent = `${lightboxIdx + 1} / ${n} · ${item.desc}`;
 
@@ -493,17 +476,16 @@
     }
   }
 
-  function openLightbox(index = 0, group = 'freelance') {
+  function openLightbox(index = 0, group = 'photos') {
     const lb = $('photo-lightbox');
     if (!lb) return;
-    activeGalleryKey = GALLERIES[group] ? group : 'freelance';
+    activeGalleryKey = GALLERIES[group] ? group : 'photos';
     renderLightbox(index, true);
     lb.hidden = false;
   }
 
   function closeLightbox() {
-    const lb = $('photo-lightbox');
-    if (lb) lb.hidden = true;
+    if ($('photo-lightbox')) $('photo-lightbox').hidden = true;
   }
 
   function switchArchiveTab(tabKey) {
@@ -518,7 +500,7 @@
   }
 
   // ---------------------------------------------------------------------
-  // 5. LIVE CODE EDITOR (FOR PRESENTATION LIVE CHANGE)
+  // 6. LIVE CODE EDITOR (FOR PRESENTATION LIVE CHANGE)
   // ---------------------------------------------------------------------
   const DEFAULT_CONFIG = JSON.parse(JSON.stringify(CONFIG));
   const DEFAULT_RULES = Object.assign({}, RULES);
@@ -585,7 +567,7 @@
           STATE.trayAgeSec = CONFIG.temporality.developSeconds;
         } else if (name === 'strongRipples') {
           CONFIG.darkroom.rippleIntensity = 2.0;
-          window.spawnDarkroomRipple(0.5, 0.5, 1.6);
+          window.spawnTrayRipple(0.563, 0.772, 1.6);
         }
         syncCodeKnobs();
         updateTrayVisuals();
@@ -604,53 +586,92 @@
   }
   window.toggleCodeWin = toggleCodeWin;
 
-  // ---------------------------------------------------------------------
-  // 6. WIRE EVENTS & KEYBOARD ACCESSIBILITY
-  // ---------------------------------------------------------------------
-  function wireEvents() {
-    if ($('pull-chain-btn')) $('pull-chain-btn').addEventListener('click', cycleLightMode);
-    if ($('header-lamp-btn')) $('header-lamp-btn').addEventListener('click', cycleLightMode);
+  function toggleHints() {
+    const on = document.body.classList.toggle('show-hints');
+    if ($('hints-toggle-btn')) $('hints-toggle-btn').classList.toggle('active', on);
+  }
 
-    document.querySelectorAll('[data-roll]').forEach((btn) => {
-      btn.addEventListener('click', () => selectRoll(Number(btn.dataset.roll), true));
+  // ---------------------------------------------------------------------
+  // 7. WIRE ALL ROOM HOTSPOTS, BENCH CONTROLS & KEYBOARD ACCESSIBILITY
+  // ---------------------------------------------------------------------
+  function handleRoomAction(action) {
+    if (action === 'lamp') {
+      cycleLightMode();
+    } else if (action === 'photos') {
+      playClick(980, 220);
+      recordInteraction('photos');
+      openLightbox(0, 'photos');
+    } else if (action === 'about') {
+      playClick(920, 240);
+      recordInteraction('bio');
+      openRoomDrawer('about');
+    } else if (action === 'spatial') {
+      playClick(880, 200);
+      recordInteraction('spatial');
+      openRoomDrawer('spatial');
+    } else if (action === 'freelance') {
+      playClick(820, 300);
+      recordInteraction('freelance');
+      openLightbox(0, 'freelance');
+    } else if (action === 'expose') {
+      exposeRoll(STATE.activeRollIdx + 1, false);
+    } else if (action === 'agitate') {
+      if (RULES.developmentRatio(STATE.trayAgeSec) >= 1) {
+        openRollAction(CONFIG.rolls[STATE.activeRollIdx]);
+      } else {
+        agitateTray();
+      }
+    } else if (action === 'process') {
+      playClick(760, 280);
+      recordInteraction('process');
+      openRoomDrawer('process');
+    } else if (action === 'contact') {
+      playClick(700, 260);
+      const el = $('contact');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  function wireEvents() {
+    document.querySelectorAll('[data-room-action]').forEach((btn) => {
+      btn.addEventListener('click', () => handleRoomAction(btn.dataset.roomAction));
     });
 
-    if ($('dip-btn')) $('dip-btn').addEventListener('click', () => dipCurrentRoll(false));
-    if ($('agitate-btn')) $('agitate-btn').addEventListener('click', () => agitateTray(0.5, 0.5));
-    if ($('inspect-roll-btn')) {
-      $('inspect-roll-btn').addEventListener('click', () => {
-        const roll = CONFIG.rolls[STATE.activeRollIdx];
+    if ($('header-lamp-btn')) $('header-lamp-btn').addEventListener('click', cycleLightMode);
+    if ($('hints-toggle-btn')) $('hints-toggle-btn').addEventListener('click', toggleHints);
+    if ($('bench-expose-btn')) $('bench-expose-btn').addEventListener('click', () => exposeRoll(STATE.activeRollIdx + 1, false));
+    if ($('bench-agitate-btn')) $('bench-agitate-btn').addEventListener('click', agitateTray);
+    if ($('bench-inspect-btn')) {
+      $('bench-inspect-btn').addEventListener('click', () => {
         STATE.trayAgeSec = CONFIG.temporality.developSeconds;
         updateTrayVisuals();
-        clipRollToClothesline(roll);
-        triggerRollAction(roll);
+        openRollAction(CONFIG.rolls[STATE.activeRollIdx]);
       });
     }
 
-    const tray = $('chemical-tray');
-    if (tray) {
+    // Subtle ripples when cursor glides over the ceramic tray zone of the room
+    const stage = $('room-stage');
+    if (stage) {
       let lastMove = 0;
-      tray.addEventListener('pointermove', (e) => {
+      stage.addEventListener('pointermove', (e) => {
         const now = performance.now();
-        if (now - lastMove < 140) return;
-        lastMove = now;
-        const r = tray.getBoundingClientRect();
-        window.spawnDarkroomRipple((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, 0.7);
-      });
-      tray.addEventListener('click', (e) => {
-        const r = tray.getBoundingClientRect();
-        agitateTray((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+        if (now - lastMove < 160) return;
+        const r = stage.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width;
+        const ny = (e.clientY - r.top) / r.height;
+        if (nx > 0.45 && nx < 0.68 && ny > 0.70 && ny < 0.84) {
+          lastMove = now;
+          window.spawnTrayRipple(nx, ny, 0.75);
+        }
       });
     }
 
     document.querySelectorAll('[data-filter]').forEach((btn) => {
       btn.addEventListener('click', () => applyProjectFilter(btn.dataset.filter));
     });
-
     document.querySelectorAll('[data-archive-tab]').forEach((btn) => {
       btn.addEventListener('click', () => switchArchiveTab(btn.dataset.archiveTab));
     });
-
     document.querySelectorAll('[data-open-gallery]').forEach((el) => {
       if (el.classList.contains('project-card')) return;
       el.addEventListener('click', (e) => {
@@ -658,37 +679,30 @@
         openLightbox(Number(el.dataset.openGallery) || 0, el.dataset.galleryGroup || 'freelance');
       });
     });
-
     document.querySelectorAll('.project-card').forEach((card) => {
       card.addEventListener('click', (e) => {
         if (e.target.closest('a, button')) return;
-        if (card.dataset.href) {
-          window.open(card.dataset.href, '_blank', 'noopener');
-        } else if (card.dataset.openGallery !== undefined) {
-          openLightbox(Number(card.dataset.openGallery) || 0, card.dataset.galleryGroup || 'freelance');
-        }
+        if (card.dataset.href) window.open(card.dataset.href, '_blank', 'noopener');
+        else if (card.dataset.openGallery !== undefined) openLightbox(Number(card.dataset.openGallery) || 0, card.dataset.galleryGroup || 'freelance');
       });
     });
 
     if ($('lb-close')) $('lb-close').addEventListener('click', closeLightbox);
     if ($('lb-prev')) $('lb-prev').addEventListener('click', () => renderLightbox(lightboxIdx - 1));
     if ($('lb-next')) $('lb-next').addEventListener('click', () => renderLightbox(lightboxIdx + 1));
-    if ($('photo-lightbox')) {
-      $('photo-lightbox').addEventListener('click', (e) => {
-        if (e.target === $('photo-lightbox')) closeLightbox();
-      });
-    }
+    if ($('photo-lightbox')) $('photo-lightbox').addEventListener('click', (e) => { if (e.target === $('photo-lightbox')) closeLightbox(); });
 
-    if ($('c-msg')) {
-      $('c-msg').addEventListener('input', () => { $('c-msg').dataset.userEdited = 'true'; });
-    }
+    if ($('rd-close')) $('rd-close').addEventListener('click', closeRoomDrawer);
+    if ($('room-drawer')) $('room-drawer').addEventListener('click', (e) => { if (e.target === $('room-drawer')) closeRoomDrawer(); });
+
+    if ($('c-msg')) $('c-msg').addEventListener('input', () => { $('c-msg').dataset.userEdited = 'true'; });
     if ($('contact-form')) {
       $('contact-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const name = ($('c-name') && $('c-name').value.trim()) || 'Friend';
         const mail = ($('c-mail') && $('c-mail').value.trim()) || '';
         const msg = ($('c-msg') && $('c-msg').value.trim()) || '';
-        const subject = encodeURIComponent(`Darkroom Lab Note from ${name} (via Şimal's Portfolio)`);
+        const subject = encodeURIComponent(`Darkroom Note from ${name}`);
         const body = encodeURIComponent(`${msg}\n\n— ${name} (${mail})`);
         if ($('c-feedback')) $('c-feedback').textContent = `Opening your email app, ${name}…`;
         window.location.href = `mailto:altindagsimal@gmail.com?subject=${subject}&body=${body}`;
@@ -705,24 +719,27 @@
         if (e.key === 'ArrowRight') { e.preventDefault(); renderLightbox(lightboxIdx + 1); return; }
         return;
       }
+      if ($('room-drawer') && !$('room-drawer').hidden) {
+        if (e.key === 'Escape') { closeRoomDrawer(); return; }
+        return;
+      }
       if (e.key === 'Escape' && $('code-win') && !$('code-win').hidden) { toggleCodeWin(false); return; }
       if (e.target.closest && e.target.closest('input, textarea, select, button, a')) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key.toLowerCase();
       if (k === 'e') { e.preventDefault(); toggleCodeWin(); }
       else if (k === 'l') { e.preventDefault(); cycleLightMode(); }
-      else if (k === ' ') { e.preventDefault(); dipCurrentRoll(false); }
-      else if (k === 'a') { e.preventDefault(); agitateTray(0.5, 0.5); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); selectRoll(STATE.activeRollIdx - 1, true); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); selectRoll(STATE.activeRollIdx + 1, true); }
+      else if (k === 'h') { e.preventDefault(); toggleHints(); }
+      else if (k === ' ') { e.preventDefault(); exposeRoll(STATE.activeRollIdx + 1, false); }
+      else if (k === 'a') { e.preventDefault(); agitateTray(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); exposeRoll(STATE.activeRollIdx - 1, false); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); exposeRoll(STATE.activeRollIdx + 1, false); }
     });
   }
 
-  initDarkroomCanvas();
+  initRoomCanvas();
   initCodePanel();
   wireEvents();
   setLightMode(CONFIG.darkroom.defaultLightMode, false);
-  selectRoll(CONFIG.darkroom.defaultRollIndex, false);
-  dipCurrentRoll(true);
-  clipRollToClothesline(CONFIG.rolls[1]); // Pre-hang 1 warm photography print on the line so the room feels alive!
+  exposeRoll(CONFIG.darkroom.defaultRollIndex, true);
 })();
