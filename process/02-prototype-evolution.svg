@@ -1,37 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 460" width="1040" height="460" font-family="'Plus Jakarta Sans', system-ui, sans-serif">
-  <rect width="1040" height="460" fill="#FCFAF6"/>
-  <rect x="20" y="20" width="1000" height="420" rx="20" fill="#FFFFFF" stroke="#E5DFD3" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#180E0C"/>
+  <rect x="24" y="24" width="912" height="492" rx="18" fill="#231411" stroke="#4D3329" stroke-width="2"/>
+  <text x="52" y="64" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#F4EBDC">02 · Prototype Evolution: From Flat Webpage to 1960s Darkroom</text>
+  <text x="52" y="88" font-family="Menlo, monospace" font-size="12" fill="#D9A441">Design refinement based on peer testing &amp; spatial interaction critique</text>
 
-  <text x="48" y="64" font-size="21" font-weight="800" fill="#1E1B18">Design Refinement · From Cluttered Camera HUD to Clean Editorial Studio</text>
-  <text x="48" y="88" font-size="13.5" font-weight="600" fill="#6B655E">How user feedback simplified the layout so every section is immediately clear</text>
+  <!-- Left: Early Flat Website Draft -->
+  <rect x="52" y="118" width="405" height="365" rx="14" fill="#2D1C18" stroke="#6E473B" stroke-width="1.5"/>
+  <text x="74" y="152" font-family="Menlo, monospace" font-size="12" font-weight="700" fill="#E07A6B">EARLY DRAFTS (REJECTED)</text>
+  <text x="74" y="180" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#F4EBDC">Standard Scrolling Card Site</text>
+  <rect x="74" y="200" width="360" height="125" rx="8" fill="#F2EDE4" stroke="#998A7A" stroke-width="1.5"/>
+  <rect x="90" y="216" width="140" height="90" rx="6" fill="#E4DCCE"/>
+  <rect x="246" y="216" width="172" height="90" rx="6" fill="#2E2A38"/>
+  <text x="102" y="254" font-family="Helvetica, sans-serif" font-size="11" fill="#5A524B">Text + small box</text>
+  <text x="268" y="264" font-family="Menlo, monospace" font-size="11" fill="#F4EBDC">Small hero widget</text>
 
-  <!-- V1 -->
-  <g transform="translate(48, 114)">
-    <rect width="440" height="296" rx="16" fill="#F7F3EC" stroke="#DFD8CC" stroke-width="2"/>
-    <text x="24" y="36" font-size="14" font-weight="800" fill="#E64956">EARLY PROTOTYPE (V1) · TOO BUSY</text>
-    <text x="24" y="68" font-size="12.5" fill="#4A443F">• Heavy 4px black borders &amp; hard drop shadows everywhere.</text>
-    <text x="24" y="94" font-size="12.5" fill="#4A443F">• Double sticky headers with a dark HUD ticker bar.</text>
-    <text x="24" y="120" font-size="12.5" fill="#4A443F">• Too many overlapping pills, tags &amp; reticle labels.</text>
-    <rect x="24" y="150" width="392" height="120" rx="12" fill="#FFFFFF" stroke="#E5DFD3"/>
-    <text x="40" y="178" font-size="13" font-weight="800" fill="#1E1B18">What Testing Showed:</text>
-    <text x="40" y="202" font-size="12" fill="#4A443F">A first-time visitor felt overwhelmed by competing boxes</text>
-    <text x="40" y="222" font-size="12" fill="#4A443F">and couldn’t immediately tell where to click first or how</text>
-    <text x="40" y="242" font-size="12" fill="#4A443F">the Polaroids developed over time.</text>
-  </g>
+  <text x="74" y="356" font-family="Helvetica, sans-serif" font-size="13" fill="#E5CFC3">✕ Felt like a generic template webpage</text>
+  <text x="74" y="382" font-family="Helvetica, sans-serif" font-size="13" fill="#E5CFC3">✕ Cluttered borders / competing labels in V1</text>
+  <text x="74" y="408" font-family="Helvetica, sans-serif" font-size="13" fill="#E5CFC3">✕ Classmate missed that blank prints develop</text>
+  <text x="74" y="434" font-family="Helvetica, sans-serif" font-size="13" fill="#E5CFC3">✕ Placeholder project slots lacked real works</text>
 
-  <text x="506" y="268" font-size="30" font-weight="800" fill="#E64956">→</text>
+  <!-- Arrow -->
+  <text x="470" y="308" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#D9A441">→</text>
 
-  <!-- V2 -->
-  <g transform="translate(552, 114)">
-    <rect width="440" height="296" rx="16" fill="#F0FDF7" stroke="#BCEBD6" stroke-width="2"/>
-    <text x="24" y="36" font-size="14" font-weight="800" fill="#059669">FINAL DESIGN (V2) · CLEAR &amp; COLORFUL</text>
-    <text x="24" y="68" font-size="12.5" fill="#1E293B">✓ Single airy header with 4 clean navigation links.</text>
-    <text x="24" y="94" font-size="12.5" fill="#1E293B">✓ One clear Hero camera with 4 color-gel dots &amp; 1 Shutter.</text>
-    <text x="24" y="120" font-size="12.5" fill="#1E293B">✓ Clean Polaroids slide out below with a clear % timer.</text>
-    <text x="24" y="146" font-size="12.5" fill="#1E293B">✓ Generous whitespace &amp; soft colorful editorial cards.</text>
-    <rect x="24" y="174" width="392" height="96" rx="12" fill="#FFFFFF" stroke="#BCEBD6"/>
-    <text x="40" y="202" font-size="13" font-weight="800" fill="#059669">Result:</text>
-    <text x="40" y="226" font-size="12" fill="#1E293B">Visitors spot the Shutter button in under 2 seconds, watch</text>
-    <text x="40" y="246" font-size="12" fill="#1E293B">their Polaroid develop, and scan every section effortlessly.</text>
-  </g>
+  <!-- Right: Final 1960s Darkroom World -->
+  <rect x="503" y="118" width="405" height="365" rx="14" fill="#140B0A" stroke="#E04F3E" stroke-width="2"/>
+  <text x="525" y="152" font-family="Menlo, monospace" font-size="12" font-weight="700" fill="#6EE7B7">FINAL VERSION (LIVE)</text>
+  <text x="525" y="180" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#F4EBDC">Immersive 1960s Darkroom Lab</text>
+  <rect x="525" y="200" width="360" height="125" rx="8" fill="#241210" stroke="#D9A441" stroke-width="1.5"/>
+  <circle cx="705" cy="218" r="10" fill="#E04F3E"/>
+  <line x1="540" y1="238" x2="870" y2="238" stroke="#D9A441" stroke-width="1.5"/>
+  <rect x="542" y="250" width="84" height="60" rx="5" fill="#F4EBDC"/>
+  <rect x="640" y="250" width="130" height="60" rx="5" fill="#100908" stroke="#E04F3E" stroke-width="1.5"/>
+  <rect x="784" y="250" width="84" height="60" rx="5" fill="#F4EBDC"/>
+  <text x="554" y="284" font-family="Menlo, monospace" font-size="10" fill="#1F1814">5 Rolls</text>
+  <text x="656" y="284" font-family="Menlo, monospace" font-size="10" fill="#FF9282">p5.js Bath</text>
+  <text x="802" y="284" font-family="Menlo, monospace" font-size="10" fill="#1F1814">Timer</text>
+
+  <text x="525" y="356" font-family="Helvetica, sans-serif" font-size="13" fill="#F4EBDC">✓ Full-screen vintage darkroom room metaphor</text>
+  <text x="525" y="382" font-family="Helvetica, sans-serif" font-size="13" fill="#F4EBDC">✓ Pull-chain lamp + 5 different vintage cameras</text>
+  <text x="525" y="408" font-family="Helvetica, sans-serif" font-size="13" fill="#F4EBDC">✓ Live GraLab timer + liquid agitation boost</text>
+  <text x="525" y="434" font-family="Helvetica, sans-serif" font-size="13" fill="#F4EBDC">✓ 9 real freelance designs + 7 original photos</text>
 </svg>

@@ -1,87 +1,125 @@
 /* =========================================================================
-   ŞİMAL ALTINDAĞ · CLEAN ANALOG CAMERA & POLAROID STUDIO · CONFIG.JS
+   ŞİMAL ALTINDAĞ · 1960s ANALOG DARKROOM LAB · CONFIG.JS
    -------------------------------------------------------------------------
    NMED 3203 – Assignment 2 ("Getting to know you. What does the site promise?")
-   Every tunable speed, time threshold, lens gel, and limit lives here for
-   fast live edits during the presentation.
+   Every tunable timing, chemical rate, safelight mode, camera roll, and limit
+   lives here for fast live edits during the presentation.
    ========================================================================= */
 const CONFIG = {
 
-  // ---------- 1. PREMISE 01 · AGENCY (CAMERA VIEWFINDER & SHUTTER) -------
-  camera: {
-    defaultSceneIndex: 0,     // 0=Düzce→İzmir, 1=Internships, 2=Photo & Film, 3=Spatial Resonator
-    defaultGel: 'coral',      // 'coral' | 'gold' | 'cobalt' | 'mint'
-    panSpeed: 0.14,           // viewfinder transition smoothness
-    zoomScale: 1.0,           // optical lens zoom factor (0.75..1.5)
-    grainAmount: 14,          // floating bokeh light spots inside viewfinder
-    flashDurationMs: 220,     // shutter flash duration
-    maxPolaroids: 4,          // max prints shown cleanly in a single row
+  // ---------- 1. PREMISE 01 · AGENCY (DARKROOM LAMP, ENLARGER & TRAY) -----
+  darkroom: {
+    defaultLightMode: 'red',    // 'red' (Safelight) | 'amber' (Warm Tungsten) | 'white' (Inspection)
+    defaultRollIndex: 0,        // 0..4 (5 different vintage camera film rolls)
+    rippleIntensity: 1.0,       // p5.js chemical bath wave amplitude (0.3..2.5)
+    dustCount: 28,              // floating dust motes in the enlarger light beam
+    maxHangingPrints: 5,        // max developed prints clipped onto the clothesline
+    enlargerExposureMs: 360,    // duration of the enlarger light exposure flash
   },
 
-  // ---------- 2. PREMISE 04 · TEMPORALITY (POLAROID DEVELOPMENT) ---------
+  // ---------- 2. PREMISE 04 · TEMPORALITY (CHEMICAL TRAY DEVELOPMENT) -----
   temporality: {
-    developSeconds: 12,       // seconds for an ejected Polaroid to develop from 0% -> 100%
-    shakeBoostSec: 4,         // +seconds added when visitor clicks/shakes a Polaroid (or presses [S])
-    passiveRateMul: 1.0,      // 1.0 = normal speed, 0.5 = twice as slow, 2.0 = twice as fast
-    captionRevealAt: 0.55,    // 55% development reveals the handwritten note
+    developSeconds: 10,         // seconds for a dipped sheet to emerge 0% -> 100%
+    agitateBoostSec: 3.0,       // +seconds added when visitor rocks/agitates tray ([A] or click)
+    passiveRateMul: 1.0,        // 1.0 = normal chemical speed, 0.5 = 2x slower, 2.0 = 2x faster
+    captionRevealAt: 0.50,      // 50% development reveals the handwritten archive stamp
   },
 
-  // ---------- 3. PREMISE 02 · RECIPROCITY (CONTACT MESSAGE TAILORING) ----
+  // ---------- 3. PREMISE 02 · RECIPROCITY (FILM LAB ORDER ENVELOPE) -------
   reciprocity: {
-    responseDelayMs: 100,     // ms before status & contact message update
-    autoUpdateContact: true,  // true = automatically updates Contact badge & email draft
+    responseDelayMs: 120,       // ms before the Contact lab envelope updates
+    autoUpdateContact: true,    // automatically customizes Contact envelope badge & message
   },
 
-  // ---------- 4. LIMITS / RATE CONTROL (FOR LIVE-CHANGE DEMO) ------------
+  // ---------- 4. LIMITS / RATE CONTROL (FOR LIVE-CHANGE DEMO) -------------
   limits: {
-    shutterCooldownMs: 0,     // minimum ms between shutter clicks (set to 1500 for 1.5s limit)
+    dipCooldownMs: 0,           // minimum ms between dipping new prints (e.g. 2000 for 2s limit)
   },
 
-  // ---------- 5. FOUR COLOR-GEL LENS FILTERS -----------------------------
-  gels: {
-    coral: {
-      name: 'Coral',
-      tint: 'rgba(255, 107, 107, 0.22)',
-      accent: '#FF5E62',
+  // ---------- 5. THREE VINTAGE DARKROOM LIGHTING MODES --------------------
+  lights: {
+    red: {
+      name: 'Red Safelight',
+      short: 'Ruby 640nm',
+      accent: '#E04F3E',
+      beamColor: 'rgba(224, 79, 62, 0.24)',
+      rippleColor: 'rgba(255, 130, 108, 0.55)',
+      trayTint: 'rgba(130, 18, 12, 0.42)',
     },
-    gold: {
-      name: 'Warm Gold',
-      tint: 'rgba(255, 196, 61, 0.22)',
-      accent: '#F59E0B',
+    amber: {
+      name: 'Amber Tungsten',
+      short: 'Warm 2200K',
+      accent: '#E2A336',
+      beamColor: 'rgba(226, 163, 54, 0.24)',
+      rippleColor: 'rgba(255, 214, 130, 0.55)',
+      trayTint: 'rgba(110, 62, 12, 0.34)',
     },
-    cobalt: {
-      name: 'Sky Blue',
-      tint: 'rgba(59, 130, 246, 0.22)',
-      accent: '#2563EB',
-    },
-    mint: {
-      name: 'Fresh Mint',
-      tint: 'rgba(16, 185, 129, 0.20)',
-      accent: '#059669',
+    white: {
+      name: 'Inspection Light',
+      short: 'Daylight 5500K',
+      accent: '#D97742',
+      beamColor: 'rgba(255, 248, 232, 0.22)',
+      rippleColor: 'rgba(255, 245, 224, 0.55)',
+      trayTint: 'rgba(30, 26, 22, 0.16)',
     },
   },
 
-  // ---------- 6. FOUR CLEAN SCENES INSIDE THE VIEWFINDER -----------------
-  scenes: [
+  // ---------- 6. FIVE VINTAGE CAMERA FILM ROLLS (NEGATIVES) ---------------
+  rolls: [
     {
-      id: 'origin',
-      title: 'Düzce → İzmir',
-      note: '2023 YKS Sözel #4,185 · Yaşar University New Media (3rd Year)',
+      id: 'bio',
+      code: 'ROLL 01',
+      camera: 'Polaroid SX-70 (1972)',
+      title: 'Düzce → İzmir Story',
+      caption: '2023 YKS Sözel #4,185 · Yaşar Univ. New Media (3rd Yr) · 2 Internships & Freelance',
+      img: 'assets/photos/photo-04-analog-lightleak.jpg',
+      actionType: 'section',
+      actionTarget: '#about',
+      actionLabel: 'Read Full Biography ↓',
     },
     {
-      id: 'experience',
-      title: 'Internships & Freelance',
-      note: 'National Internship Program, a 2nd internship & freelance projects',
+      id: 'photos',
+      code: 'ROLL 02',
+      camera: '35mm Analog SLR',
+      title: 'My Photography (7 Frames)',
+      caption: 'Original street portraits, 35mm analog light leaks, mirror study & B&W triptych',
+      img: 'assets/photos/photo-07-garden-film.jpg',
+      actionType: 'gallery',
+      actionTarget: 'photos',
+      actionLabel: 'Inspect All 7 Photos ↗',
     },
     {
-      id: 'passions',
-      title: 'Photo, Film & Travel',
-      note: 'Taking photos, watching films, traveling & colorful design',
+      id: 'brand',
+      code: 'ROLL 03',
+      camera: 'Medium Format 120',
+      title: 'Bağlum & UGR Freelance',
+      caption: 'Identity logo, community campaign & Dubai BreakBulk 2026 banners (4 works)',
+      img: 'assets/freelance/01-baglum-campaign.jpg',
+      actionType: 'gallery',
+      actionTarget: 'brand',
+      actionLabel: 'Inspect 4 Freelance Works ↗',
+    },
+    {
+      id: 'campaigns',
+      code: 'ROLL 04',
+      camera: 'Super-8 Poster Press',
+      title: 'Düzce Education Posters',
+      caption: '5 institutional awareness posters for Düzce İl Millî Eğitim Müdürlüğü',
+      img: 'assets/freelance/06-muzeler-haftasi.jpg',
+      actionType: 'gallery',
+      actionTarget: 'campaigns',
+      actionLabel: 'Inspect 5 Campaign Posters ↗',
     },
     {
       id: 'spatial',
-      title: 'Spatial Resonator',
-      note: 'NMED 3203 Assignment 1 · Context × Feedback 8×8 synth',
+      code: 'ROLL 05',
+      camera: 'Rolleiflex Twin-Lens',
+      title: 'Spatial Resonator (A1)',
+      caption: 'NMED 3203 Assignment 1 · Context × Feedback 8×8 interactive synth',
+      img: 'assets/slide-spatial-resonator.svg',
+      actionType: 'external',
+      actionTarget: 'https://altindagsimal.github.io/premise-remix/',
+      actionLabel: 'Launch Live Synth ↗',
     },
   ],
 };

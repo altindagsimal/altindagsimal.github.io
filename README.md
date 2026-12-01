@@ -1,18 +1,18 @@
-# Şimal Altındağ — Colorful Analog Camera & Polaroid Studio
+# Şimal Altındağ — 1960s Analog Darkroom Lab
 
 **Live Personal Website:** `https://altindagsimal.github.io/`  
 **Assignment 1 (Spatial Resonator — Dedicated Repository):** [`https://altindagsimal.github.io/premise-remix/`](https://altindagsimal.github.io/premise-remix/) (`github.com/altindagsimal/premise-remix`)  
 **Short Project Note (300 words):** [`./PROJECT-NOTE.md`](./PROJECT-NOTE.md)  
-**Process Outputs (Wireframe & Simplification):** [`./process/`](./process/README.md)  
+**Process Outputs (Wireframe & Evolution):** [`./process/`](./process/README.md)  
 **Course:** NMED 3203 – Interactive Media Applications (Yaşar University · Instructor: Mert Seven, PhD)
 
-**One-Line Description:** A clean, colorful analog camera viewfinder and developing Polaroid studio that introduces my journey from Düzce to İzmir Yaşar University New Media, my two internships, freelance work, love of photography, film, and travel, and my NMED 3203 projects through **Agency × Temporality × Reciprocity**.
+**One-Line Description:** A full-screen 1960s vintage analog darkroom and red-light enlarger lab that introduces my journey from Düzce to İzmir Yaşar University New Media, my two internships, my 9 freelance graphic designs, my 7 original photographs, and my NMED 3203 course work through **Agency × Temporality × Reciprocity**.
 
 ---
 
 ## 1. Interaction Promise
 
-> *"Because of **Agency**, visitors can step through four illustrated chapters of my life inside my colorful camera viewfinder, switch four color-gel lens filters, press **Snap Photo** to eject live Polaroids, and filter my project cards; because of **Temporality**, each ejected Polaroid starts hazy (`0%`) and develops into vivid full color over `12s` (or faster when clicked/shaken) while revealing a handwritten note; and because of **Reciprocity**, my Contact section tracks which scenes and lens filter they photographed most and updates the badge and email draft to match—showing that I combine photography, cinema, travel, and colorful interactive design."*
+> *"Because of **Agency**, visitors can step inside my 1960s darkroom, pull the hanging safelight chain (`Red / Amber / Inspection White`), pick from five vintage camera film rolls (*Polaroid SX-70, 35mm SLR, Medium Format 120, Super-8 Poster Press, Rolleiflex Twin-Lens*), dip photosensitive sheets into the live **p5.js** chemical bath, agitate the liquid, and inspect my designs and photographs on the light-table; because of **Temporality**, each dipped sheet emerges slowly from sepia negative haze (`0%`) into crisp archival detail over `10s` while a vintage GraLab timer ticks and clips finished prints onto the drying line; and because of **Reciprocity**, the studio logs which camera rolls and safelight they preferred and stamps a personalized Film Lab Order Envelope in Contact."*
 
 ---
 
@@ -20,9 +20,9 @@
 
 | Premise | Behaviour on the Site | Where It Lives in Code | Theory Reading Connected |
 | :--- | :--- | :--- | :--- |
-| **Premise 01 · Agency** | Visitors step between 4 live **p5.js** scenes (`‹`/`›` buttons or `←`/`→` keys), switch 4 color-gel lens filters (*Coral, Warm Gold, Sky Blue, Fresh Mint*), press **`◉ Snap Photo`** (`Space`) to eject live Polaroids, click/shake prints (`S`), and filter project cards. Bounded by `CONFIG.limits.shutterCooldownMs`. | [`js/rules.js`](./js/rules.js) (`RULES.canSnap`, `RULES.slideMatchesFilter`) & [`js/main.js`](./js/main.js) (`initViewfinder`, `setColorGel`, `snapPolaroid`) | **Shneiderman (1983)** — *Direct Manipulation* |
-| **Premise 04 · Temporality** | Every ejected Polaroid emerges hazy (`0%`) and chemically develops into vivid full color over `CONFIG.temporality.developSeconds` (`12s`), revealing its personal caption starting at `55%`. Clicking any Polaroid (or pressing `S`) shakes it and adds `+4s` of development. | [`js/config.js`](./js/config.js) (`CONFIG.temporality`) & [`js/rules.js`](./js/rules.js) (`RULES.developmentRatio`, `RULES.polaroidCssFilter`, `RULES.captionOpacity`) | **Hallnäs & Redström (2001)** — *Slow Technology* |
-| **Premise 02 · Reciprocity** | Across the site, `RULES.reciprocityProfile` tracks which scenes and color-gel filter the visitor photographed most, then updates the status pill and pre-written email draft inside the Contact section. | [`js/config.js`](./js/config.js) (`CONFIG.reciprocity`) & [`js/rules.js`](./js/rules.js) (`RULES.dominantScene`, `RULES.reciprocityProfile`) | **Dubberly, Pangaro & Haque (2009)** — *What is interaction?* |
+| **Premise 01 · Agency** | Pull the brass lamp chain (`L`), switch 5 vintage camera film rolls (`←`/`→`), dip prints (`Space`), agitate the chemical bath (`A` or click tray), filter project cards, and inspect all 9 freelance designs & 7 original photos in the fullscreen lightbox. Bounded by `CONFIG.limits.dipCooldownMs`. | [`js/rules.js`](./js/rules.js) (`RULES.canDipPrint`, `RULES.slideMatchesFilter`) & [`js/main.js`](./js/main.js) (`setLightMode`, `selectRoll`, `dipCurrentRoll`, `agitateTray`) | **Shneiderman (1983)** — *Direct Manipulation* |
+| **Premise 04 · Temporality** | Each dipped sheet starts hazy (`0%`) and emerges into archival contrast over `CONFIG.temporality.developSeconds` (`10s`), revealing its caption at `50%`, ticking down the GraLab dial, and clipping onto the overhead clothesline at `100%`. Agitating adds `+3s`. | [`js/config.js`](./js/config.js) (`CONFIG.temporality`) & [`js/rules.js`](./js/rules.js) (`RULES.developmentRatio`, `RULES.printCssFilter`, `RULES.captionOpacity`) | **Hallnäs & Redström (2001)** — *Slow Technology* |
+| **Premise 02 · Reciprocity** | Tracks which camera rolls and lighting mode the visitor used most, updating the Darkroom Log card and stamping a tailored **Film Lab Order Envelope** & email draft in Contact. | [`js/config.js`](./js/config.js) (`CONFIG.reciprocity`) & [`js/rules.js`](./js/rules.js) (`RULES.dominantRoll`, `RULES.reciprocityEnvelope`) | **Dubberly, Pangaro & Haque (2009)** — *What is interaction?* |
 
 ---
 
@@ -30,10 +30,10 @@
 
 - **Atlas Clusters Explored:** *Creative Coding / 2D Canvas* and *Animation & Motion*.
 - **Libraries Chosen:**
-  1. **p5.js (`1.9.4`)** — Powers the live 4-scene optical viewfinder (`initViewfinder` in [`js/main.js`](./js/main.js)), drawing animated colorful illustrated scenes (*Düzce → İzmir*, *Internships & Freelance*, *Photo, Film & Travel*, *Spatial Resonator*), optical focus corners, soft bokeh light spots, and live color-gel tints—and captures canvas snapshots (`toDataURL`) for every ejected Polaroid.
-  2. **GSAP (`3.12.5`)** — Powers the camera shutter flash, Polaroid ejection entrance into the shelf below, Polaroid shake feedback, and project filter transitions.
+  1. **p5.js (`1.9.4`)** — Powers the live chemical bath surface inside the developer tray (`initDarkroomCanvas` in [`js/main.js`](./js/main.js)), drawing reactive concentric liquid ripples on cursor movement/dips/agitation, translucent safelight bath tint, overhead enlarger light beam, and floating dust motes.
+  2. **GSAP (`3.12.5`)** — Powers the overhead pull-chain lamp swing, warm enlarger exposure flash, submerged sheet rocking when agitated, clothespin entrance on the drying line, and project filter transitions.
 - **Library Considered and Rejected:**
-  - **Three.js** — I compared Three.js against p5.js and GSAP in the Interaction Atlas. I rejected Three.js because heavy 3D WebGL meshes clashed with my flat, playful, colorful illustration aesthetic and added unnecessary complexity for a clean 2D optical viewfinder.
+  - **Three.js** — I compared Three.js against p5.js and GSAP in the Interaction Atlas. I rejected Three.js because heavy 3D WebGL meshes clashed with my warm, tactile 1960s archival print aesthetic and made quick live-code edits harder to inspect.
 
 ---
 
@@ -41,23 +41,20 @@
 
 ```text
 altindagsimal.github.io/
-├── index.html                  # Home page (all 6 required sections + clean Camera Hero + </> Code [E])
-├── style.css                   # Clean, spacious colorful editorial + Polaroid studio styling
+├── index.html                  # Home page (1960s Darkroom Hero + all 6 required sections + </> Code [E])
+├── style.css                   # Vintage darkroom atmosphere (Red/Amber/White lamp modes & archival paper)
 ├── README.md                   # Documentation, Atlas comparison, credits & AI use note
 ├── PROJECT-NOTE.md             # 300-word project note (Promise, Premises & Theory, Libraries, Testing)
 ├── js/
-│   ├── config.js               # All tunable camera, development time, zoom, gel & cooldown constants
+│   ├── config.js               # All tunable darkroom timing, ripple, lamp, roll & cooldown constants
 │   ├── rules.js                # Pure rule functions for Agency, Temporality & Reciprocity
-│   ├── main.js                 # p5.js 4-scene viewfinder, GSAP Polaroid ejection & live code panel
+│   ├── main.js                 # p5.js chemical tray, GSAP darkroom physics, lightbox & live code drawer
 │   └── vendor-fallback.js      # Offline fallback shim when opened without internet
-├── assets/                     # Project covers + original freelance designs & photographs
-│   ├── freelance/              # 9 original freelance, logo, event & campaign poster designs
+├── assets/                     # Original freelance graphic designs, photographs & project covers
+│   ├── freelance/              # 9 original freelance, logo, event & Düzce campaign poster designs
 │   ├── photos/                 # 7 original street, portrait & 35mm analog film photographs
-│   ├── slide-spatial-resonator.svg
-│   ├── slide-freelance.svg
-│   ├── slide-film-photo.svg
-│   └── slide-upcoming.svg
-├── process/                    # Captioned wireframe & prototype simplification diagrams
+│   └── slide-spatial-resonator.svg
+├── process/                    # Captioned wireframe & prototype evolution diagrams
 │   ├── README.md
 │   ├── 01-wireframe-camera-flow.svg
 │   └── 02-prototype-evolution.svg
@@ -68,17 +65,17 @@ altindagsimal.github.io/
 
 ## 5. AI Use Note
 
-I used an AI coding assistant (Google Antigravity) to help implement the p5.js viewfinder scenes, wire the GSAP Polaroid ejection and development timer, and organize the tunable rules inside `js/config.js` and `js/rules.js`.
+I used an AI coding assistant (Google Antigravity) to help build the `p5.js` chemical bath ripple canvas, wire the GSAP lamp/tray/clothesline physics, and structure the tunable rules in `js/config.js` and `js/rules.js`.
 
 **Examples where I rejected or corrected what the AI produced:**
-1. **Stripping out a cluttered first camera layout:** An earlier draft packed thick black borders, double sticky bars, and competing HUD labels across the page, making it confusing to see where each section lived. I rejected that noisy styling and simplified the layout into one calm header, generous whitespace, soft colorful accents, and one clear camera card.
-2. **Updating and editing my personal biography:** I replaced generic placeholder copy with my real current background—from Düzce, 2023 YKS Sözel rank 4,185th, 3rd-year student at İzmir Yaşar University New Media and Communication, two internships (one via *Ulusal Staj Programı*, one via another channel), freelance work, and my love of photography, cinema, travel, and colorful design—and removed details I chose not to publish.
-3. **Making Polaroid development legible after peer testing:** When a classmate snapped a Polaroid and did not immediately realize the pale frame was developing over time, I added a clear `Developing 0% → 100%` label and click-to-shake gesture (`[S]`).
+1. **Rejecting standard scrolling portfolio layouts in favor of a living darkroom world:** Earlier iterations still looked like ordinary white webpages with a small widget on the side. I rejected those layouts and redirected the whole site into a full-screen 1960s vintage analog darkroom featuring five distinct camera film rolls, a pull-chain safelight, a chemical developer tray, and a hanging clothesline.
+2. **Replacing placeholders with my real work and authentic biography:** I replaced all generic copy with my real story (from Düzce, 2023 YKS Sözel rank 4,185th, 3rd-year student at İzmir Yaşar University New Media and Communication, two internships, freelance work, and love of photography, film, and travel), removed personal details I chose not to publish, and populated the portfolio with my 9 real freelance designs and 7 original photographs.
+3. **Making temporal development unmistakable after testing:** When a classmate initially missed that pale prints were developing over time, I added the live circular GraLab countdown timer, chemical bath ripples, and tray agitation (`[A]`).
 
 ---
 
 ## 6. Credits
 
-- **Concept, Personal Story & Creative Direction:** Şimal Altındağ (`@altindagsimal`).
+- **Concept, Personal Story, Photography & Freelance Designs:** Şimal Altındağ (`@altindagsimal`).
 - **Course Framework, Lab Examples & Interaction Atlas:** Mert Seven, PhD — *NMED 3203 Interactive Media Applications* ([IMA Lab](https://mertseven.com/ima/lab/bibliography.html)).
 - **JavaScript Libraries:** [p5.js](https://p5js.org/) (LGPL-2.1) and [GSAP](https://gsap.com/) via cdnjs.

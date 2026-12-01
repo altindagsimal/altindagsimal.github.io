@@ -1,70 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 580" width="1040" height="580" font-family="'Plus Jakarta Sans', system-ui, sans-serif">
-  <rect width="1040" height="580" fill="#FCFAF6"/>
-  <rect x="20" y="20" width="1000" height="540" rx="20" fill="#FFFFFF" stroke="#E5DFD3" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#180E0C"/>
+  <rect x="24" y="24" width="912" height="492" rx="18" fill="#231411" stroke="#4D3329" stroke-width="2"/>
+  <text x="52" y="64" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#F4EBDC">01 · Darkroom Wireframe &amp; Interaction Architecture</text>
+  <text x="52" y="88" font-family="Menlo, monospace" font-size="12" fill="#D9A441">1960s Analog Darkroom Lab · Agency × Temporality × Reciprocity</text>
 
-  <text x="48" y="64" font-size="21" font-weight="800" fill="#1E1B18">Information Architecture, Wireframe &amp; Interaction Flow</text>
-  <text x="48" y="88" font-size="13.5" font-weight="600" fill="#6B655E">Şimal Altındağ (@altindagsimal) · Clean Analog Camera &amp; Developing Polaroid Portfolio</text>
+  <!-- Overhead Lamp & Clothesline -->
+  <rect x="52" y="110" width="856" height="68" rx="12" fill="#140B0A" stroke="#593B31" stroke-width="1.5"/>
+  <circle cx="480" cy="134" r="14" fill="#E04F3E"/>
+  <text x="72" y="140" font-family="Menlo, monospace" font-size="12" font-weight="700" fill="#F4EBDC">CEILING SAFELIGHT LAMP [L]</text>
+  <text x="72" y="162" font-family="Menlo, monospace" font-size="11" fill="#C4ADA0">Pull brass chain → Red Safelight / Amber Tungsten / Inspection White</text>
+  <text x="610" y="146" font-family="Menlo, monospace" font-size="12" fill="#D9A441">OVERHEAD CLOTHESLINE</text>
+  <text x="610" y="164" font-family="Menlo, monospace" font-size="11" fill="#C4ADA0">Developed prints clip on automatically</text>
 
-  <!-- Navigation Wireframe -->
-  <rect x="48" y="112" width="944" height="44" rx="12" fill="#F6F2EA"/>
-  <text x="68" y="139" font-size="14" font-weight="800" fill="#1E1B18">◉ Şimal Altındağ</text>
-  <text x="580" y="139" font-size="13" font-weight="700" fill="#524C46">Camera   ·   About   ·   Projects   ·   Process   ·   Contact</text>
+  <!-- 3 Workbench Stations -->
+  <rect x="52" y="198" width="250" height="170" rx="12" fill="#F4EBDC"/>
+  <text x="70" y="226" font-family="Menlo, monospace" font-size="11" font-weight="700" fill="#B93B2C">STATION 1 · AGENCY</text>
+  <text x="70" y="250" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#1F1814">5 Camera Film Rolls</text>
+  <text x="70" y="276" font-family="Helvetica, sans-serif" font-size="12" fill="#5C4E44">• Polaroid SX-70 (Bio)</text>
+  <text x="70" y="296" font-family="Helvetica, sans-serif" font-size="12" fill="#5C4E44">• 35mm SLR (7 Photos)</text>
+  <text x="70" y="316" font-family="Helvetica, sans-serif" font-size="12" fill="#5C4E44">• Medium Format (Bağlum/UGR)</text>
+  <text x="70" y="336" font-family="Helvetica, sans-serif" font-size="12" fill="#5C4E44">• Super-8 (5 Düzce Posters)</text>
+  <text x="70" y="356" font-family="Helvetica, sans-serif" font-size="12" fill="#5C4E44">• Rolleiflex (Spatial Resonator)</text>
 
-  <!-- Hero Wireframe -->
-  <g transform="translate(48, 174)">
-    <rect width="456" height="196" rx="16" fill="#FFF8F0" stroke="#F4D4BA" stroke-width="2"/>
-    <text x="20" y="30" font-size="13" font-weight="800" fill="#E64956">1. HERO · CLEAN ANALOG CAMERA &amp; POLAROID TRAY</text>
-    <text x="20" y="56" font-size="12" font-weight="600" fill="#3D3833">Left: Warm intro, 4 color-gel dots &amp; 1 Snap Photo button</text>
-    <text x="20" y="76" font-size="12" font-weight="600" fill="#3D3833">Right: Live p5.js viewfinder showing 4 illustrated scenes</text>
-    <rect x="20" y="96" width="195" height="78" rx="10" fill="#FFFFFF" stroke="#E5DFD3"/>
-    <text x="117" y="130" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1E1B18">4 Viewfinder Scenes</text>
-    <text x="117" y="150" font-size="10.5" text-anchor="middle" fill="#6B655E">Düzce→İzmir · Work · Film · Synth</text>
-    <rect x="232" y="96" width="204" height="78" rx="10" fill="#FFFFFF" stroke="#E5DFD3"/>
-    <text x="334" y="130" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1E1B18">Polaroid Tray Below</text>
-    <text x="334" y="150" font-size="10.5" text-anchor="middle" fill="#6B655E">Develops 0% → 100% over 12s</text>
-  </g>
+  <rect x="322" y="198" width="316" height="170" rx="12" fill="#140B0A" stroke="#E04F3E" stroke-width="2"/>
+  <text x="342" y="226" font-family="Menlo, monospace" font-size="11" font-weight="700" fill="#E04F3E">STATION 2 · TEMPORALITY (p5.js)</text>
+  <text x="342" y="252" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#F4EBDC">Chemical Developer Tray</text>
+  <text x="342" y="278" font-family="Helvetica, sans-serif" font-size="12.5" fill="#D2BEB1">Dip sheet [Space] → liquid ripples + flash</text>
+  <text x="342" y="300" font-family="Helvetica, sans-serif" font-size="12.5" fill="#D2BEB1">Emerges 0% → 100% over 10s chemical bath</text>
+  <text x="342" y="322" font-family="Helvetica, sans-serif" font-size="12.5" fill="#D2BEB1">Click / Agitate [A] → +3s chemical boost</text>
+  <text x="342" y="346" font-family="Menlo, monospace" font-size="11" fill="#D9A441">GSAP exposure flash + clothespin swing</text>
 
-  <!-- About & Projects Wireframe -->
-  <g transform="translate(536, 174)">
-    <rect width="456" height="196" rx="16" fill="#F2F7FF" stroke="#C5DCFF" stroke-width="2"/>
-    <text x="20" y="30" font-size="13" font-weight="800" fill="#2563EB">2. ABOUT &amp; PROJECTS · CLEAN EDITORIAL GRIDS</text>
-    <rect x="20" y="50" width="198" height="124" rx="10" fill="#FFFFFF" stroke="#DCE7F9"/>
-    <text x="34" y="76" font-size="12" font-weight="800" fill="#1E1B18">About Me</text>
-    <text x="34" y="98" font-size="10.5" fill="#524C46">• Düzce → YKS Sözel #4,185</text>
-    <text x="34" y="116" font-size="10.5" fill="#524C46">• Yaşar Univ. New Media (3rd Yr)</text>
-    <text x="34" y="134" font-size="10.5" fill="#524C46">• 2 Internships + Freelance</text>
-    <text x="34" y="152" font-size="10.5" fill="#524C46">• Photo, Film, Travel &amp; Color</text>
+  <rect x="658" y="198" width="250" height="170" rx="12" fill="#F4EBDC"/>
+  <text x="676" y="226" font-family="Menlo, monospace" font-size="11" font-weight="700" fill="#B93B2C">STATION 3 · RECIPROCITY</text>
+  <text x="676" y="250" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#1F1814">GraLab Timer &amp; Log</text>
+  <text x="676" y="278" font-family="Helvetica, sans-serif" font-size="12" fill="#5C4E44">• Live 00:10 chemical dial</text>
+  <text x="676" y="300" font-family="Helvetica, sans-serif" font-size="12" fill="#5C4E44">• Tracks developed camera rolls</text>
+  <text x="676" y="322" font-family="Helvetica, sans-serif" font-size="12" fill="#5C4E44">• Stamps Contact Lab Envelope</text>
+  <text x="676" y="344" font-family="Helvetica, sans-serif" font-size="12" fill="#5C4E44">• Auto-tailors email draft</text>
 
-    <rect x="234" y="50" width="202" height="124" rx="10" fill="#FFFFFF" stroke="#DCE7F9"/>
-    <text x="248" y="76" font-size="12" font-weight="800" fill="#1E1B18">Projects (2×2 Grid)</text>
-    <text x="248" y="100" font-size="10.5" font-weight="700" fill="#E64956">• Spatial Resonator (/premise-remix/)</text>
-    <text x="248" y="120" font-size="10.5" fill="#524C46">• Freelance &amp; Visuals (Slot)</text>
-    <text x="248" y="138" font-size="10.5" fill="#524C46">• Photo &amp; Film Series (Slot)</text>
-    <text x="248" y="156" font-size="10.5" fill="#524C46">• Upcoming Course Work (Slot)</text>
-  </g>
-
-  <!-- 3 Premises Flow -->
-  <g transform="translate(48, 392)">
-    <rect width="944" height="142" rx="16" fill="#1E1B18"/>
-    <text x="24" y="30" font-size="13.5" font-weight="800" fill="#FBBF24">HOW THE THREE PREMISES WORK TOGETHER</text>
-
-    <rect x="24" y="46" width="282" height="78" rx="10" fill="#2E2925"/>
-    <text x="38" y="70" font-size="12.5" font-weight="800" fill="#FF6B6B">1. Agency (Premise 01)</text>
-    <text x="38" y="90" font-size="11" fill="#EAE4DC">Choose scenes, swap 4 color gels,</text>
-    <text x="38" y="106" font-size="11" fill="#EAE4DC">snap Polaroids &amp; filter projects.</text>
-
-    <text x="317" y="92" font-size="20" font-weight="800" fill="#FBBF24">→</text>
-
-    <rect x="342" y="46" width="282" height="78" rx="10" fill="#2E2925"/>
-    <text x="356" y="70" font-size="12.5" font-weight="800" fill="#34D399">2. Temporality (Premise 04)</text>
-    <text x="356" y="90" font-size="11" fill="#EAE4DC">Ejected Polaroids develop from hazy</text>
-    <text x="356" y="106" font-size="11" fill="#EAE4DC">to vivid color over 12s (click to shake).</text>
-
-    <text x="635" y="92" font-size="20" font-weight="800" fill="#FBBF24">→</text>
-
-    <rect x="660" y="46" width="260" height="78" rx="10" fill="#2E2925"/>
-    <text x="674" y="70" font-size="12.5" font-weight="800" fill="#60A5FA">3. Reciprocity (Premise 02)</text>
-    <text x="674" y="90" font-size="11" fill="#EAE4DC">Contact card reads your snapped</text>
-    <text x="674" y="106" font-size="11" fill="#EAE4DC">scenes &amp; gel to tailor its greeting.</text>
-  </g>
+  <!-- Below-fold Accessible Contact Sheets -->
+  <rect x="52" y="390" width="856" height="100" rx="12" fill="#2D1B17" stroke="#593B31" stroke-width="1.5"/>
+  <text x="72" y="420" font-family="Menlo, monospace" font-size="11" font-weight="700" fill="#D9A441">ARCHIVAL CONTACT SHEETS BELOW (REACHABLE WITHOUT INTERACTION)</text>
+  <text x="72" y="448" font-family="Helvetica, sans-serif" font-size="13" fill="#F4EBDC">01 About Dossier   →   02 Selected Projects (4 Real Cards)   →   02B Light-Table (9 Designs + 7 Photos)   →   03 Process   →   04 Contact Envelope</text>
+  <text x="72" y="472" font-family="Menlo, monospace" font-size="11" fill="#C4ADA0">Keyboard accessible: [←/→] rolls · [Space] dip · [A] agitate · [L] lamp · [E] Live Code Editor</text>
 </svg>

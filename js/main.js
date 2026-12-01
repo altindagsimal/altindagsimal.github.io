@@ -1,71 +1,111 @@
 /* =========================================================================
-   ŞİMAL ALTINDAĞ · CLEAN COLORFUL ANALOG CAMERA PORTFOLIO · MAIN.JS
+   ŞİMAL ALTINDAĞ · 1960s ANALOG DARKROOM LAB · MAIN.JS
    -------------------------------------------------------------------------
-   Clean, uncluttered implementation of:
-     - p5.js 4-Scene Illustrated Camera Viewfinder (Düzce→İzmir, Internships
-       & Freelance, Photo/Film/Travel, Spatial Resonator)
-     - GSAP Shutter Flash & Polaroid Ejection
-     - Temporality: Chemical Polaroid Development (0% -> 100%) + Click to Shake
-     - Reciprocity: Contact card reflects snapped scenes & lens filter
+   Interactive full-screen vintage darkroom powered by p5.js + GSAP:
+     - Pull-chain safelight lamp (Red Safelight / Amber Tungsten / Inspection)
+     - 5 vintage camera film rolls (Polaroid SX-70, 35mm SLR, Medium Format,
+       Super-8 Poster Press, Rolleiflex Twin-Lens)
+     - Live p5.js chemical bath liquid ripples & floating enlarger dust
+     - Temporality: submerged photographic paper emerges 0% -> 100% + GraLab timer
+     - Overhead clothesline clipping developed prints with wooden clothespins
+     - Reciprocity: Film Lab Order Envelope replies based on developed rolls
+     - Fullscreen Darkroom Lightbox for 9 freelance works & 7 original photos
    ========================================================================= */
 (function () {
   const $ = (id) => document.getElementById(id);
 
+  const LIGHT_ORDER = ['red', 'amber', 'white'];
+  const LIGHT_ICONS = { red: '🔴', amber: '🟡', white: '☀️' };
+
   const STATE = {
-    activeScene: CONFIG.camera.defaultSceneIndex,
-    activeGel: CONFIG.camera.defaultGel,
+    lightMode: CONFIG.darkroom.defaultLightMode,
+    activeRollIdx: CONFIG.darkroom.defaultRollIndex,
     activeFilter: 'all',
-    lastSnapMs: 0,
-    polaroids: [],
-    sceneCounts: {},
-    nextId: 1,
+    lastDipMs: 0,
+    trayAgeSec: 0,
+    trayClipped: false,
+    developedCount: 0,
+    rollCounts: {},
+    hangingPrints: [],
     audioCtx: null,
   };
-  window.CAMERA_STATE = STATE;
+  window.DARKROOM_STATE = STATE;
 
-  let viewfinderCanvas = null;
+  // ---------------------------------------------------------------------
+  // 0. TACTILE VINTAGE DARKROOM AUDIO (WEB AUDIO API)
+  // ---------------------------------------------------------------------
+  function ensureAudio() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!STATE.audioCtx) STATE.audioCtx = new AC();
+    if (STATE.audioCtx.state === 'suspended') STATE.audioCtx.resume();
+    return STATE.audioCtx;
+  }
 
-  function playShutterClick() {
+  function playPullChainClick() {
     try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!STATE.audioCtx) STATE.audioCtx = new AC();
-      if (STATE.audioCtx.state === 'suspended') STATE.audioCtx.resume();
-      const ctx = STATE.audioCtx;
+      const ctx = ensureAudio();
+      if (!ctx) return;
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(860, now);
-      osc.frequency.exponentialRampToValueAtTime(150, now + 0.05);
-      gain.gain.setValueAtTime(0.12, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.06);
+      const g = ctx.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(1150, now);
+      osc.frequency.exponentialRampToValueAtTime(280, now + 0.035);
+      g.gain.setValueAtTime(0.08, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.045);
+    } catch (_) {}
+  }
+
+  function playLiquidSplash() {
+    try {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.exponentialRampToValueAtTime(95, now + 0.16);
+      g.gain.setValueAtTime(0.10, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.19);
     } catch (_) {}
   }
 
   // ---------------------------------------------------------------------
-  // 1. p5.js CLEAN 4-SCENE CAMERA VIEWFINDER
+  // 1. LIVE p5.js CHEMICAL DEVELOPER TRAY & ENLARGER DUST CANVAS
   // ---------------------------------------------------------------------
-  function initViewfinder() {
-    const host = $('viewfinder-canvas-host');
+  const ripples = [];
+  window.spawnDarkroomRipple = function (nx, ny, strength = 1.0) {
+    ripples.push({
+      nx: clamp(nx, 0.05, 0.95),
+      ny: clamp(ny, 0.05, 0.95),
+      r: 8,
+      maxR: 130 * strength * CONFIG.darkroom.rippleIntensity,
+      alpha: 0.75,
+    });
+    if (ripples.length > 26) ripples.shift();
+  };
+
+  function initDarkroomCanvas() {
+    const host = $('darkroom-canvas-host');
     if (!host || !window.p5) return;
 
     new window.p5((p) => {
-      let currentOffset = 0;
-      let bokeh = [];
+      let motes = [];
 
-      function seedBokeh(w, h) {
-        bokeh = [];
-        for (let i = 0; i < 36; i++) {
-          bokeh.push({
+      function seedMotes(w, h) {
+        motes = [];
+        for (let i = 0; i < 42; i++) {
+          motes.push({
             x: Math.random() * w,
             y: Math.random() * h,
-            r: 8 + Math.random() * 18,
-            sp: 0.2 + Math.random() * 0.5,
+            r: 1.5 + Math.random() * 3.5,
+            vx: 0.12 + Math.random() * 0.25,
             ph: Math.random() * Math.PI * 2,
           });
         }
@@ -73,353 +113,295 @@
 
       p.setup = function () {
         const rect = host.getBoundingClientRect();
-        const w = Math.max(300, rect.width || 520);
-        const h = Math.max(260, rect.height || 310);
+        const w = Math.max(300, rect.width || 480);
+        const h = Math.max(260, rect.height || 318);
         const cnv = p.createCanvas(w, h);
         if (cnv && typeof cnv.parent === 'function') cnv.parent(host);
-        viewfinderCanvas = (cnv && cnv.elt) || p.canvas || host.querySelector('canvas');
-        seedBokeh(w, h);
-
-        // Eject one warm welcome Polaroid so the tray feels alive immediately
-        setTimeout(() => {
-          if (STATE.polaroids.length === 0) snapPolaroid(true);
-        }, 450);
+        seedMotes(w, h);
       };
 
       p.windowResized = function () {
         const rect = host.getBoundingClientRect();
-        const w = Math.max(300, rect.width || 520);
-        const h = Math.max(260, rect.height || 310);
+        const w = Math.max(300, rect.width || 480);
+        const h = Math.max(260, rect.height || 318);
         p.resizeCanvas(w, h);
-        seedBokeh(w, h);
+        seedMotes(w, h);
       };
 
       p.draw = function () {
         const w = p.width;
         const h = p.height;
-        const t = p.frameCount * 0.022;
-        const targetOffset = STATE.activeScene * w;
-        currentOffset += (targetOffset - currentOffset) * CONFIG.camera.panSpeed;
+        const t = p.frameCount * 0.02;
+        const light = CONFIG.lights[STATE.lightMode] || CONFIG.lights.red;
 
-        p.background('#1A1822');
+        p.clear();
 
-        p.push();
-        const z = clamp(CONFIG.camera.zoomScale, 0.7, 1.6);
-        p.translate(w / 2, h / 2);
-        p.scale(z);
-        p.translate(-w / 2 - currentOffset, -h / 2);
-
-        drawSceneOrigin(p, 0, w, h, t);
-        drawSceneExperience(p, w, w, h, t);
-        drawScenePassions(p, w * 2, w, h, t);
-        drawSceneSpatial(p, w * 3, w, h, t);
-
-        p.pop();
-
-        // Active Color-Gel Tint
-        const gel = CONFIG.gels[STATE.activeGel] || CONFIG.gels.coral;
+        // Subtle translucent chemical bath tint over the submerged photo
         p.noStroke();
-        p.fill(gel.tint);
+        p.fill(light.trayTint);
         p.rect(0, 0, w, h);
 
-        // Soft floating light bokeh
-        const count = Math.min(bokeh.length, Math.round(CONFIG.camera.grainAmount));
-        for (let i = 0; i < count; i++) {
-          const b = bokeh[i];
-          const bx = (b.x + t * 12 * b.sp) % w;
-          const by = b.y + Math.sin(t + b.ph) * 6;
-          p.fill('rgba(255,255,255,0.14)');
-          p.circle(bx, by, b.r);
+        // Soft overhead enlarger light cone
+        p.fill(light.beamColor);
+        p.triangle(w * 0.36, 0, w * 0.64, 0, w * 0.92, h);
+        p.triangle(w * 0.36, 0, w * 0.64, 0, w * 0.08, h);
+
+        // Gentle horizontal chemical surface shimmer
+        p.noFill();
+        p.stroke(light.rippleColor);
+        p.strokeWeight(1.1);
+        for (let y = 26; y < h; y += 54) {
+          const drift = Math.sin(t + y * 0.04) * 14 * CONFIG.darkroom.rippleIntensity;
+          p.line(24 + drift, y, w - 24 + drift, y);
         }
 
-        // Minimal clean camera focus circle in center
-        p.noFill();
-        p.stroke('rgba(255,255,255,0.75)');
-        p.strokeWeight(1.8);
-        p.circle(w / 2, h / 2, 54);
-        p.line(w / 2 - 7, h / 2, w / 2 + 7, h / 2);
-        p.line(w / 2, h / 2 - 7, w / 2, h / 2 + 7);
+        // Expanding concentric liquid ripples from dips / agitation / cursor
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += 2.3 * CONFIG.darkroom.rippleIntensity;
+          rp.alpha *= 0.955;
+          if (rp.alpha < 0.03 || rp.r > rp.maxR) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          p.noFill();
+          p.stroke(light.rippleColor);
+          p.strokeWeight(1.6);
+          p.ellipse(rp.nx * w, rp.ny * h, rp.r * 1.45, rp.r * 0.9);
+        }
+
+        // Floating dust motes in the enlarger light beam
+        p.noStroke();
+        const dustN = Math.min(motes.length, Math.round(CONFIG.darkroom.dustCount));
+        for (let i = 0; i < dustN; i++) {
+          const m = motes[i];
+          const mx = (m.x + t * 14 * m.vx) % w;
+          const my = (m.y + Math.sin(t * 1.3 + m.ph) * 8 + h) % h;
+          p.fill('rgba(255, 240, 220, 0.28)');
+          p.circle(mx, my, m.r);
+        }
       };
     }, host);
   }
 
-  // Scene 1: Düzce → İzmir (Soft, colorful modern illustration)
-  function drawSceneOrigin(p, ox, w, h, t) {
-    p.push();
-    p.translate(ox, 0);
-    p.noStroke();
-    p.fill('#3B82F6'); p.rect(0, 0, w, h);
-    p.fill('#FDE047'); p.circle(w * 0.78, h * 0.28, 84 + Math.sin(t) * 5);
-    p.fill('#34D399'); p.triangle(-20, h, w * 0.28, h * 0.36, w * 0.62, h);
-    p.fill('#10B981'); p.triangle(w * 0.22, h, w * 0.56, h * 0.44, w + 20, h);
-    p.fill('#1D4ED8');
-    for (let x = 0; x < w + 60; x += 64) {
-      p.circle(x + Math.sin(t + x * 0.04) * 6, h * 0.96, 72);
+  // ---------------------------------------------------------------------
+  // 2. DARKROOM LAMP, FILM ROLLS, TRAY DEVELOPMENT & CLOTHESLINE
+  // ---------------------------------------------------------------------
+  function setLightMode(mode, animate = true) {
+    if (!CONFIG.lights[mode]) return;
+    STATE.lightMode = mode;
+    document.body.setAttribute('data-light', mode);
+    const info = CONFIG.lights[mode];
+
+    if ($('header-lamp-label')) $('header-lamp-label').textContent = info.name;
+    const headerBtn = $('header-lamp-btn');
+    if (headerBtn && headerBtn.firstElementChild) {
+      headerBtn.firstElementChild.textContent = LIGHT_ICONS[mode] || '🔴';
     }
-    p.fill('rgba(255,255,255,0.94)');
-    p.rect(w * 0.10, h * 0.16, 230, 86, 16);
-    p.fill('#FF5E62'); p.textAlign(p.LEFT); p.textSize(12); p.text('DÜZCE → İZMİR', w * 0.10 + 18, h * 0.16 + 26);
-    p.fill('#1F1C19'); p.textSize(18); p.text('YKS Sözel #4,185', w * 0.10 + 18, h * 0.16 + 50);
-    p.fill('#2563EB'); p.textSize(12.5); p.text('Yaşar Univ. New Media · 3rd Yr', w * 0.10 + 18, h * 0.16 + 72);
-    p.pop();
-  }
+    if ($('lamp-mode-tag')) $('lamp-mode-tag').textContent = info.short;
 
-  // Scene 2: Internships & Freelance
-  function drawSceneExperience(p, ox, w, h, t) {
-    p.push();
-    p.translate(ox, 0);
-    p.noStroke();
-    p.fill('#FF6B6B'); p.rect(0, 0, w, h);
-    p.fill('#FDE047'); p.circle(w * 0.18, h * 0.85, 160);
-    p.fill('#A78BFA'); p.circle(w * 0.86, h * 0.20, 145);
-
-    p.push();
-    p.translate(w * 0.30, h * 0.48 + Math.sin(t) * 5);
-    p.rotate(-0.06);
-    p.fill('#FFFFFF'); p.rect(-92, -52, 184, 104, 16);
-    p.fill('#2563EB'); p.textAlign(p.CENTER); p.textSize(11); p.text('INTERNSHIP #1', 0, -22);
-    p.fill('#1F1C19'); p.textSize(16); p.text('Ulusal Staj', 0, 4);
-    p.fill('#665F58'); p.textSize(12); p.text('National Program', 0, 26);
-    p.pop();
-
-    p.push();
-    p.translate(w * 0.70, h * 0.54 + Math.cos(t) * 5);
-    p.rotate(0.05);
-    p.fill('#34D399'); p.rect(-96, -52, 192, 104, 16);
-    p.fill('#064E3B'); p.textAlign(p.CENTER); p.textSize(11); p.text('STUDIO & FREELANCE', 0, -22);
-    p.fill('#1F1C19'); p.textSize(16); p.text('2nd Internship', 0, 4);
-    p.textSize(12); p.text('+ Freelance Projects', 0, 26);
-    p.pop();
-    p.pop();
-  }
-
-  // Scene 3: Photo, Film & Travel
-  function drawScenePassions(p, ox, w, h, t) {
-    p.push();
-    p.translate(ox, 0);
-    p.noStroke();
-    p.fill('#FBBF24'); p.rect(0, 0, w, h);
-    p.fill('rgba(255, 94, 98, 0.32)');
-    p.triangle(w * 0.1, h * 0.5, w, 0, w, h);
-
-    // Two gentle spinning cinema reels
-    for (let i = 0; i < 2; i++) {
-      p.push();
-      p.translate(w * (0.28 + i * 0.44), h * 0.34);
-      p.rotate(t * (i === 0 ? 1 : -1));
-      p.fill('#1F1C19'); p.circle(0, 0, 82);
-      p.fill('#FBBF24');
-      for (let a = 0; a < 5; a++) {
-        const ang = (a / 5) * Math.PI * 2;
-        p.circle(Math.cos(ang) * 22, Math.sin(ang) * 22, 15);
-      }
-      p.circle(0, 0, 14);
-      p.pop();
-    }
-
-    p.fill('#FFFFFF');
-    p.rect(w * 0.5 - 115, h * 0.56, 230, 86, 16);
-    p.fill('#FF5E62'); p.textAlign(p.CENTER); p.textSize(12); p.text('WHAT I LOVE', w * 0.5, h * 0.56 + 24);
-    p.fill('#1F1C19'); p.textSize(17.5); p.text('Photo · Film · Travel', w * 0.5, h * 0.56 + 50);
-    p.fill('#059669'); p.textSize(12); p.text('& Colorful Design', w * 0.5, h * 0.56 + 70);
-    p.pop();
-  }
-
-  // Scene 4: Spatial Resonator
-  function drawSceneSpatial(p, ox, w, h, t) {
-    p.push();
-    p.translate(ox, 0);
-    p.noStroke();
-    p.fill('#1E1B4B'); p.rect(0, 0, w, h);
-    p.noFill(); p.stroke('#34D399'); p.strokeWeight(2.5);
-    p.circle(w * 0.5, h * 0.48, 150 + Math.sin(t * 2) * 20);
-    p.stroke('#FF5E62');
-    p.circle(w * 0.5, h * 0.48, 210 + Math.cos(t * 2) * 20);
-
-    const cols = ['#FF5E62', '#FBBF24', '#34D399', '#60A5FA', '#A78BFA'];
-    const active = Math.floor(t * 2) % 5;
-    const gx = w * 0.5 - 122, gy = h * 0.25;
-    p.noStroke();
-    for (let c = 0; c < 5; c++) {
-      for (let r = 0; r < 3; r++) {
-        const lit = c === active && (c + r) % 2 === 0;
-        p.fill(lit ? '#FFFFFF' : cols[(c + r) % cols.length]);
-        p.rect(gx + c * 50, gy + r * 44, 42, 36, 8);
+    if (animate) {
+      playPullChainClick();
+      if ($('lamp-assembly') && window.gsap) {
+        window.gsap.fromTo($('lamp-assembly'), { rotation: -7 }, { rotation: 0, duration: 0.7 });
       }
     }
-    p.fill('#FFFFFF'); p.textAlign(p.CENTER); p.textSize(17);
-    p.text('Spatial Resonator', w * 0.5, h * 0.78);
-    p.fill('#FDE047'); p.textSize(12.5);
-    p.text('NMED 3203 · Context × Feedback', w * 0.5, h * 0.87);
-    p.pop();
-  }
 
-  // ---------------------------------------------------------------------
-  // 2. CAMERA CONTROLS & POLAROID EJECTION
-  // ---------------------------------------------------------------------
-  function setScene(idx) {
-    const n = CONFIG.scenes.length;
-    STATE.activeScene = ((idx % n) + n) % n;
-    const sc = CONFIG.scenes[STATE.activeScene];
-    if ($('scene-title')) $('scene-title').textContent = `${STATE.activeScene + 1} / ${n} · ${sc.title}`;
-    if ($('scene-note')) $('scene-note').textContent = sc.note;
-  }
-
-  function setColorGel(gelId) {
-    const gel = CONFIG.gels[gelId];
-    if (!gel) return;
-    STATE.activeGel = gelId;
-    document.documentElement.style.setProperty('--active-gel', gel.accent);
-    document.querySelectorAll('[data-gel]').forEach((btn) => {
-      const on = btn.dataset.gel === gelId;
-      btn.classList.toggle('active', on);
-      btn.setAttribute('aria-pressed', String(on));
-    });
+    updateTrayVisuals();
     updateReciprocityUI();
   }
 
-  function snapPolaroid(silent = false) {
+  function cycleLightMode() {
+    const idx = LIGHT_ORDER.indexOf(STATE.lightMode);
+    setLightMode(LIGHT_ORDER[(idx + 1) % LIGHT_ORDER.length], true);
+  }
+
+  function selectRoll(idx, autoDip = true) {
+    const n = CONFIG.rolls.length;
+    STATE.activeRollIdx = ((idx % n) + n) % n;
+    const roll = CONFIG.rolls[STATE.activeRollIdx];
+
+    document.querySelectorAll('[data-roll]').forEach((btn) => {
+      const on = Number(btn.dataset.roll) === STATE.activeRollIdx;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', String(on));
+    });
+
+    if ($('enlarger-camera')) $('enlarger-camera').textContent = `CAMERA: ${roll.camera}`;
+    if ($('tray-sheet-img')) {
+      $('tray-sheet-img').src = roll.img;
+      $('tray-sheet-img').alt = roll.title;
+    }
+    if ($('sheet-title')) $('sheet-title').textContent = roll.title;
+    if ($('sheet-note')) $('sheet-note').textContent = roll.caption;
+    if ($('inspect-roll-btn')) $('inspect-roll-btn').textContent = `📌 ${roll.actionLabel}`;
+
+    if (autoDip) dipCurrentRoll(false);
+  }
+
+  function dipCurrentRoll(silent = false) {
     const now = performance.now();
     if (!silent) {
-      const check = RULES.canSnap(now, STATE.lastSnapMs);
+      const check = RULES.canDipPrint(now, STATE.lastDipMs);
       if (!check.ok) {
-        const waitSec = (check.waitMs / 1000).toFixed(1);
-        if ($('shelf-status')) $('shelf-status').textContent = `Winding film… wait ${waitSec}s before snapping next photo.`;
+        const wait = (check.waitMs / 1000).toFixed(1);
+        if ($('timer-status-text')) $('timer-status-text').textContent = `Replenishing bath… wait ${wait}s before next dip.`;
         return;
       }
-      STATE.lastSnapMs = now;
-      playShutterClick();
-      const fl = $('shutter-flash');
-      if (fl && window.gsap) {
-        window.gsap.fromTo(fl, { opacity: 0.9 }, { opacity: 0, duration: CONFIG.camera.flashDurationMs / 1000 });
-      }
+      STATE.lastDipMs = now;
+      playLiquidSplash();
     }
 
-    const sc = CONFIG.scenes[STATE.activeScene];
-    const gel = CONFIG.gels[STATE.activeGel] || CONFIG.gels.coral;
+    const roll = CONFIG.rolls[STATE.activeRollIdx];
+    STATE.trayAgeSec = silent ? CONFIG.temporality.developSeconds * 0.35 : 0;
+    STATE.trayClipped = false;
 
-    let imgData = '';
-    try {
-      if (viewfinderCanvas && typeof viewfinderCanvas.toDataURL === 'function') {
-        imgData = viewfinderCanvas.toDataURL('image/png');
-      }
-    } catch (_) {}
-
-    const shot = {
-      id: STATE.nextId++,
-      sceneId: sc.id,
-      title: sc.title,
-      note: sc.note,
-      gelName: gel.name,
-      imgData,
-      ageSec: silent ? CONFIG.temporality.developSeconds * 0.4 : 0,
-      tilt: ((STATE.nextId % 2 === 0 ? 1 : -1) * (1 + (STATE.nextId % 2) * 0.8)).toFixed(1),
-    };
-
-    STATE.polaroids.unshift(shot);
-    if (STATE.polaroids.length > CONFIG.camera.maxPolaroids) STATE.polaroids.pop();
     if (!silent) {
-      STATE.sceneCounts[sc.id] = (STATE.sceneCounts[sc.id] || 0) + 1;
+      STATE.rollCounts[roll.id] = (STATE.rollCounts[roll.id] || 0) + 1;
+      STATE.developedCount += 1;
+      if ($('developed-total')) $('developed-total').textContent = `${STATE.developedCount} Prints`;
+      if ($('exposure-flash') && window.gsap) {
+        window.gsap.fromTo($('exposure-flash'), { opacity: 0.85 }, { opacity: 0, duration: CONFIG.darkroom.enlargerExposureMs / 1000 });
+      }
+      if ($('submerged-sheet') && window.gsap) {
+        window.gsap.fromTo($('submerged-sheet'), { scale: 0.9, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.4 });
+      }
     }
 
-    renderPolaroids(shot.id);
+    window.spawnDarkroomRipple(0.5, 0.5, 1.35);
+    window.spawnDarkroomRipple(0.32, 0.42, 0.95);
+    window.spawnDarkroomRipple(0.68, 0.58, 0.95);
+    updateTrayVisuals();
     updateReciprocityUI();
   }
 
-  function renderPolaroids(animateId) {
-    const tray = $('polaroid-tray');
-    if (!tray) return;
-    tray.innerHTML = '';
-
-    STATE.polaroids.forEach((shot) => {
-      const ratio = RULES.developmentRatio(shot.ageSec);
-      const pct = Math.round(ratio * 100);
-      const ready = pct >= 100;
-
-      const el = document.createElement('article');
-      el.className = 'polaroid-card';
-      el.dataset.pid = String(shot.id);
-      el.style.setProperty('--tilt', `${shot.tilt}deg`);
-      el.tabIndex = 0;
-      el.setAttribute('role', 'button');
-      el.setAttribute('aria-label', `${shot.title} Polaroid, ${pct}% developed. Click to shake.`);
-
-      el.innerHTML = `
-        <div class="polaroid-img-wrap">
-          <img src="${shot.imgData || 'assets/slide-spatial-resonator.svg'}" alt="${shot.title}" style="filter: ${RULES.polaroidCssFilter(ratio)};">
-          <span class="dev-status ${ready ? 'ready' : ''}">${ready ? 'Developed' : `${pct}%`}</span>
-        </div>
-        <div class="polaroid-caption">
-          <strong>${shot.title}</strong>
-          <p style="opacity: ${RULES.captionOpacity(ratio)};">${shot.note}</p>
-        </div>
-      `;
-
-      el.addEventListener('click', () => shakePolaroid(shot.id, el));
-      el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          shakePolaroid(shot.id, el);
-        }
-      });
-
-      tray.appendChild(el);
-      if (animateId === shot.id && window.gsap) {
-        window.gsap.fromTo(el, { y: -28, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.4 });
-      }
-    });
-  }
-
-  function updatePolaroidVisuals() {
-    STATE.polaroids.forEach((shot) => {
-      const card = document.querySelector(`[data-pid="${shot.id}"]`);
-      if (!card) return;
-      const ratio = RULES.developmentRatio(shot.ageSec);
-      const pct = Math.round(ratio * 100);
-      const ready = pct >= 100;
-      const img = card.querySelector('img');
-      const badge = card.querySelector('.dev-status');
-      const note = card.querySelector('.polaroid-caption p');
-      if (img) img.style.filter = RULES.polaroidCssFilter(ratio);
-      if (badge) {
-        badge.textContent = ready ? 'Developed' : `${pct}%`;
-        badge.classList.toggle('ready', ready);
-      }
-      if (note) note.style.opacity = String(RULES.captionOpacity(ratio));
-    });
-  }
-
-  function shakePolaroid(id, el) {
-    const shot = STATE.polaroids.find((p) => p.id === id);
-    if (!shot) return;
-    shot.ageSec = clamp(shot.ageSec + CONFIG.temporality.shakeBoostSec, 0, CONFIG.temporality.developSeconds);
-    if (el && window.gsap) {
-      window.gsap.fromTo(el, { rotation: -5 }, { rotation: Number(shot.tilt), duration: 0.3 });
+  function agitateTray(nx = 0.5, ny = 0.5) {
+    STATE.trayAgeSec = clamp(STATE.trayAgeSec + CONFIG.temporality.agitateBoostSec, 0, CONFIG.temporality.developSeconds);
+    window.spawnDarkroomRipple(nx, ny, 1.25);
+    playLiquidSplash();
+    if ($('submerged-sheet') && window.gsap) {
+      window.gsap.fromTo($('submerged-sheet'), { rotation: -3.5 }, { rotation: -1.2, duration: 0.35 });
     }
-    updatePolaroidVisuals();
+    updateTrayVisuals();
   }
 
-  setInterval(() => {
-    let developing = false;
-    STATE.polaroids.forEach((shot) => {
-      if (shot.ageSec < CONFIG.temporality.developSeconds) {
-        shot.ageSec = clamp(shot.ageSec + 0.4 * CONFIG.temporality.passiveRateMul, 0, CONFIG.temporality.developSeconds);
-        developing = true;
+  function clipRollToClothesline(roll) {
+    if (STATE.hangingPrints.some((p) => p.id === roll.id)) return;
+    STATE.hangingPrints.unshift({
+      id: roll.id,
+      title: roll.title,
+      img: roll.img,
+      actionType: roll.actionType,
+      actionTarget: roll.actionTarget,
+      tilt: ((STATE.hangingPrints.length % 2 === 0 ? -1 : 1) * (1.2 + (STATE.hangingPrints.length % 3) * 0.7)).toFixed(1),
+    });
+    if (STATE.hangingPrints.length > CONFIG.darkroom.maxHangingPrints) {
+      STATE.hangingPrints.pop();
+    }
+    renderClothesline(roll.id);
+  }
+
+  function renderClothesline(newestId) {
+    const track = $('clothesline-track');
+    if (!track) return;
+    if (STATE.hangingPrints.length === 0) {
+      track.innerHTML = '<span class="clothesline-empty">Developed prints clip onto this drying line automatically…</span>';
+      return;
+    }
+    track.innerHTML = '';
+    STATE.hangingPrints.forEach((pr) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hanging-print';
+      btn.style.setProperty('--hang-tilt', `${pr.tilt}deg`);
+      btn.title = `Open ${pr.title}`;
+      btn.innerHTML = `
+        <span class="clothespin" aria-hidden="true"></span>
+        <img src="${pr.img}" alt="${pr.title}">
+        <span>${pr.title}</span>
+      `;
+      btn.addEventListener('click', () => triggerRollAction(pr));
+      track.appendChild(btn);
+      if (newestId === pr.id && window.gsap) {
+        window.gsap.fromTo(btn, { y: -22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 });
       }
     });
-    if (developing) updatePolaroidVisuals();
-  }, 400);
+  }
+
+  function triggerRollAction(roll) {
+    if (roll.actionType === 'gallery') {
+      openLightbox(0, roll.actionTarget);
+    } else if (roll.actionType === 'external') {
+      window.open(roll.actionTarget, '_blank', 'noopener');
+    } else if (roll.actionType === 'section') {
+      const el = document.querySelector(roll.actionTarget);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  function updateTrayVisuals() {
+    const ratio = RULES.developmentRatio(STATE.trayAgeSec);
+    const pct = Math.round(ratio * 100);
+    const ready = pct >= 100;
+    const rem = Math.max(0, Math.ceil(CONFIG.temporality.developSeconds - STATE.trayAgeSec));
+    const roll = CONFIG.rolls[STATE.activeRollIdx];
+
+    if ($('tray-sheet-img')) {
+      $('tray-sheet-img').style.filter = RULES.printCssFilter(ratio, STATE.lightMode);
+    }
+    if ($('sheet-dev-pill')) {
+      $('sheet-dev-pill').textContent = ready ? 'DEVELOPED' : `${pct}%`;
+      $('sheet-dev-pill').classList.toggle('ready', ready);
+    }
+    if ($('tray-percent-badge')) {
+      $('tray-percent-badge').textContent = ready ? 'PRINT READY · 100%' : `DEVELOPING ${pct}%`;
+    }
+    if ($('sheet-note')) {
+      $('sheet-note').style.opacity = String(RULES.captionOpacity(ratio));
+    }
+    if ($('timer-digits')) {
+      $('timer-digits').textContent = `00:${String(rem).padStart(2, '0')}`;
+    }
+    if ($('timer-clock-face')) {
+      $('timer-clock-face').style.setProperty('--timer-deg', `${Math.round(ratio * 360)}deg`);
+    }
+    if ($('timer-status-text')) {
+      $('timer-status-text').textContent = ready
+        ? 'Print developed! Clipped to the drying line above.'
+        : 'Bath active — click or agitate tray [A] to speed up.';
+    }
+
+    if (ready && !STATE.trayClipped) {
+      STATE.trayClipped = true;
+      clipRollToClothesline(roll);
+    }
+  }
+
+  // Chemical development timer tick (Premise 04 · Temporality)
+  setInterval(() => {
+    if (STATE.trayAgeSec < CONFIG.temporality.developSeconds) {
+      STATE.trayAgeSec = clamp(
+        STATE.trayAgeSec + 0.35 * CONFIG.temporality.passiveRateMul,
+        0,
+        CONFIG.temporality.developSeconds
+      );
+      updateTrayVisuals();
+    }
+  }, 350);
 
   // ---------------------------------------------------------------------
-  // 3. RECIPROCITY & PORTFOLIO FILTER
+  // 3. RECIPROCITY (CONTACT LAB ENVELOPE) & PORTFOLIO FILTER
   // ---------------------------------------------------------------------
   function updateReciprocityUI() {
     setTimeout(() => {
-      const profile = RULES.reciprocityProfile(STATE);
-      if ($('reciprocity-pill')) $('reciprocity-pill').textContent = profile.badge;
+      const env = RULES.reciprocityEnvelope(STATE);
+      if ($('log-stamp')) $('log-stamp').textContent = env.stamp;
+      if ($('log-headline')) $('log-headline').textContent = env.headline;
+      if ($('reciprocity-stamp')) $('reciprocity-stamp').textContent = env.stamp;
+      if ($('envelope-headline')) $('envelope-headline').textContent = env.headline;
       const msgEl = $('c-msg');
       if (CONFIG.reciprocity.autoUpdateContact && msgEl && !msgEl.dataset.userEdited) {
-        msgEl.value = profile.emailDraft;
+        msgEl.value = env.emailDraft;
       }
     }, CONFIG.reciprocity.responseDelayMs);
   }
@@ -441,93 +423,7 @@
   }
 
   // ---------------------------------------------------------------------
-  // 4. LIVE CODE DRAWER (FOR LIVE PRESENTATION CHANGE)
-  // ---------------------------------------------------------------------
-  const DEFAULT_CONFIG = JSON.parse(JSON.stringify(CONFIG));
-  const DEFAULT_RULES = Object.assign({}, RULES);
-
-  function getByPath(obj, path) { const [g, k] = path.split('.'); return obj[g][k]; }
-  function setByPath(obj, path, val) { const [g, k] = path.split('.'); obj[g][k] = val; }
-
-  function syncCodeKnobs() {
-    const el = $('code-knobs');
-    if (!el) return;
-    el.querySelectorAll('[data-knob]').forEach((input) => {
-      const path = input.dataset.knob;
-      if (document.activeElement !== input) input.value = getByPath(CONFIG, path);
-    });
-  }
-
-  function initCodePanel() {
-    const el = $('code-knobs');
-    if (!el) return;
-    el.querySelectorAll('[data-knob]').forEach((input) => {
-      input.addEventListener('input', () => {
-        const path = input.dataset.knob;
-        if (input.value === '' || Number.isNaN(Number(input.value))) return;
-        setByPath(CONFIG, path, Number(input.value));
-        updatePolaroidVisuals();
-        if ($('code-status')) $('code-status').textContent = `✓ CONFIG.${path} = ${input.value}`;
-      });
-    });
-
-    if ($('code-run-btn')) {
-      $('code-run-btn').addEventListener('click', () => {
-        const backup = Object.assign({}, RULES);
-        try {
-          new Function('CONFIG', 'RULES', 'STATE', 'clamp', 'lerp', $('rules-editor').value)(CONFIG, RULES, STATE, clamp, lerp);
-          updatePolaroidVisuals();
-          if ($('code-status')) $('code-status').textContent = '✓ Applied rules.js live!';
-        } catch (err) {
-          Object.assign(RULES, backup);
-          if ($('code-status')) $('code-status').textContent = `✕ ${err.message}`;
-        }
-      });
-    }
-
-    if ($('code-reset-btn')) {
-      $('code-reset-btn').addEventListener('click', () => {
-        const fresh = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-        Object.keys(fresh).forEach((k) => { CONFIG[k] = fresh[k]; });
-        Object.assign(RULES, DEFAULT_RULES);
-        syncCodeKnobs();
-        updatePolaroidVisuals();
-        if ($('code-status')) $('code-status').textContent = '↺ Reset to defaults';
-      });
-    }
-
-    document.querySelectorAll('[data-preset]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const name = btn.dataset.preset;
-        if (name === 'slow2x') {
-          CONFIG.temporality.developSeconds = 24;
-          CONFIG.temporality.passiveRateMul = 0.5;
-        } else if (name === 'cooldown1500') {
-          CONFIG.limits.shutterCooldownMs = 1500;
-        } else if (name === 'instantDev') {
-          STATE.polaroids.forEach((p) => { p.ageSec = CONFIG.temporality.developSeconds; });
-        } else if (name === 'zoom135') {
-          CONFIG.camera.zoomScale = 1.35;
-        }
-        syncCodeKnobs();
-        updatePolaroidVisuals();
-        if ($('code-status')) $('code-status').textContent = `✓ Preset applied: ${btn.textContent}`;
-      });
-    });
-  }
-
-  function toggleCodeWin(force) {
-    const win = $('code-win');
-    if (!win) return;
-    const open = typeof force === 'boolean' ? force : win.hidden;
-    win.hidden = !open;
-    if ($('code-top-btn')) $('code-top-btn').setAttribute('aria-pressed', String(open));
-    if (open) syncCodeKnobs();
-  }
-  window.toggleCodeWin = toggleCodeWin;
-
-  // ---------------------------------------------------------------------
-  // 4B. MULTI-COLLECTION LIGHTBOX (FREELANCE + CAMPAIGNS + PHOTOGRAPHY)
+  // 4. MULTI-COLLECTION DARKROOM LIGHTBOX (9 FREELANCE + 7 PHOTOGRAPHS)
   // ---------------------------------------------------------------------
   const GALLERIES = {
     freelance: [
@@ -600,9 +496,8 @@
   function openLightbox(index = 0, group = 'freelance') {
     const lb = $('photo-lightbox');
     if (!lb) return;
-    const changed = activeGalleryKey !== group;
     activeGalleryKey = GALLERIES[group] ? group : 'freelance';
-    renderLightbox(index, changed || true);
+    renderLightbox(index, true);
     lb.hidden = false;
   }
 
@@ -622,23 +517,131 @@
     });
   }
 
-  function closeProjectModal() {
-    const modal = $('project-modal');
-    if (modal) modal.hidden = true;
+  // ---------------------------------------------------------------------
+  // 5. LIVE CODE EDITOR (FOR PRESENTATION LIVE CHANGE)
+  // ---------------------------------------------------------------------
+  const DEFAULT_CONFIG = JSON.parse(JSON.stringify(CONFIG));
+  const DEFAULT_RULES = Object.assign({}, RULES);
+
+  function getByPath(obj, path) { const [g, k] = path.split('.'); return obj[g][k]; }
+  function setByPath(obj, path, val) { const [g, k] = path.split('.'); obj[g][k] = val; }
+
+  function syncCodeKnobs() {
+    const el = $('code-knobs');
+    if (!el) return;
+    el.querySelectorAll('[data-knob]').forEach((input) => {
+      const path = input.dataset.knob;
+      if (document.activeElement !== input) input.value = getByPath(CONFIG, path);
+    });
   }
 
+  function initCodePanel() {
+    const el = $('code-knobs');
+    if (!el) return;
+    el.querySelectorAll('[data-knob]').forEach((input) => {
+      input.addEventListener('input', () => {
+        const path = input.dataset.knob;
+        if (input.value === '' || Number.isNaN(Number(input.value))) return;
+        setByPath(CONFIG, path, Number(input.value));
+        updateTrayVisuals();
+        if ($('code-status')) $('code-status').textContent = `✓ CONFIG.${path} = ${input.value}`;
+      });
+    });
+
+    if ($('code-run-btn')) {
+      $('code-run-btn').addEventListener('click', () => {
+        const backup = Object.assign({}, RULES);
+        try {
+          new Function('CONFIG', 'RULES', 'STATE', 'clamp', 'lerp', $('rules-editor').value)(CONFIG, RULES, STATE, clamp, lerp);
+          updateTrayVisuals();
+          if ($('code-status')) $('code-status').textContent = '✓ Applied rules.js live!';
+        } catch (err) {
+          Object.assign(RULES, backup);
+          if ($('code-status')) $('code-status').textContent = `✕ ${err.message}`;
+        }
+      });
+    }
+
+    if ($('code-reset-btn')) {
+      $('code-reset-btn').addEventListener('click', () => {
+        const fresh = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+        Object.keys(fresh).forEach((k) => { CONFIG[k] = fresh[k]; });
+        Object.assign(RULES, DEFAULT_RULES);
+        syncCodeKnobs();
+        updateTrayVisuals();
+        if ($('code-status')) $('code-status').textContent = '↺ Reset to defaults';
+      });
+    }
+
+    document.querySelectorAll('[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.preset;
+        if (name === 'slow2x') {
+          CONFIG.temporality.developSeconds = 20;
+          CONFIG.temporality.passiveRateMul = 0.5;
+        } else if (name === 'cooldown2000') {
+          CONFIG.limits.dipCooldownMs = 2000;
+        } else if (name === 'instantDev') {
+          STATE.trayAgeSec = CONFIG.temporality.developSeconds;
+        } else if (name === 'strongRipples') {
+          CONFIG.darkroom.rippleIntensity = 2.0;
+          window.spawnDarkroomRipple(0.5, 0.5, 1.6);
+        }
+        syncCodeKnobs();
+        updateTrayVisuals();
+        if ($('code-status')) $('code-status').textContent = `✓ Preset applied: ${btn.textContent}`;
+      });
+    });
+  }
+
+  function toggleCodeWin(force) {
+    const win = $('code-win');
+    if (!win) return;
+    const open = typeof force === 'boolean' ? force : win.hidden;
+    win.hidden = !open;
+    if ($('code-top-btn')) $('code-top-btn').setAttribute('aria-pressed', String(open));
+    if (open) syncCodeKnobs();
+  }
+  window.toggleCodeWin = toggleCodeWin;
+
   // ---------------------------------------------------------------------
-  // 5. WIRE EVENTS & KEYBOARD ACCESSIBILITY
+  // 6. WIRE EVENTS & KEYBOARD ACCESSIBILITY
   // ---------------------------------------------------------------------
   function wireEvents() {
-    if ($('shutter-btn')) $('shutter-btn').addEventListener('click', () => snapPolaroid(false));
-    if ($('viewfinder-window')) $('viewfinder-window').addEventListener('click', () => snapPolaroid(false));
-    if ($('prev-scene-btn')) $('prev-scene-btn').addEventListener('click', () => setScene(STATE.activeScene - 1));
-    if ($('next-scene-btn')) $('next-scene-btn').addEventListener('click', () => setScene(STATE.activeScene + 1));
+    if ($('pull-chain-btn')) $('pull-chain-btn').addEventListener('click', cycleLightMode);
+    if ($('header-lamp-btn')) $('header-lamp-btn').addEventListener('click', cycleLightMode);
 
-    document.querySelectorAll('[data-gel]').forEach((btn) => {
-      btn.addEventListener('click', () => setColorGel(btn.dataset.gel));
+    document.querySelectorAll('[data-roll]').forEach((btn) => {
+      btn.addEventListener('click', () => selectRoll(Number(btn.dataset.roll), true));
     });
+
+    if ($('dip-btn')) $('dip-btn').addEventListener('click', () => dipCurrentRoll(false));
+    if ($('agitate-btn')) $('agitate-btn').addEventListener('click', () => agitateTray(0.5, 0.5));
+    if ($('inspect-roll-btn')) {
+      $('inspect-roll-btn').addEventListener('click', () => {
+        const roll = CONFIG.rolls[STATE.activeRollIdx];
+        STATE.trayAgeSec = CONFIG.temporality.developSeconds;
+        updateTrayVisuals();
+        clipRollToClothesline(roll);
+        triggerRollAction(roll);
+      });
+    }
+
+    const tray = $('chemical-tray');
+    if (tray) {
+      let lastMove = 0;
+      tray.addEventListener('pointermove', (e) => {
+        const now = performance.now();
+        if (now - lastMove < 140) return;
+        lastMove = now;
+        const r = tray.getBoundingClientRect();
+        window.spawnDarkroomRipple((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, 0.7);
+      });
+      tray.addEventListener('click', (e) => {
+        const r = tray.getBoundingClientRect();
+        agitateTray((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+      });
+    }
 
     document.querySelectorAll('[data-filter]').forEach((btn) => {
       btn.addEventListener('click', () => applyProjectFilter(btn.dataset.filter));
@@ -648,7 +651,6 @@
       btn.addEventListener('click', () => switchArchiveTab(btn.dataset.archiveTab));
     });
 
-    // Clickable Gallery Tiles & Buttons
     document.querySelectorAll('[data-open-gallery]').forEach((el) => {
       if (el.classList.contains('project-card')) return;
       el.addEventListener('click', (e) => {
@@ -657,7 +659,6 @@
       });
     });
 
-    // Clickable Project Cards
     document.querySelectorAll('.project-card').forEach((card) => {
       card.addEventListener('click', (e) => {
         if (e.target.closest('a, button')) return;
@@ -669,21 +670,12 @@
       });
     });
 
-    // Lightbox & Project Modal Controls
     if ($('lb-close')) $('lb-close').addEventListener('click', closeLightbox);
     if ($('lb-prev')) $('lb-prev').addEventListener('click', () => renderLightbox(lightboxIdx - 1));
     if ($('lb-next')) $('lb-next').addEventListener('click', () => renderLightbox(lightboxIdx + 1));
     if ($('photo-lightbox')) {
       $('photo-lightbox').addEventListener('click', (e) => {
         if (e.target === $('photo-lightbox')) closeLightbox();
-      });
-    }
-
-    if ($('pm-close')) $('pm-close').addEventListener('click', closeProjectModal);
-    if ($('pm-action')) $('pm-action').addEventListener('click', () => closeProjectModal());
-    if ($('project-modal')) {
-      $('project-modal').addEventListener('click', (e) => {
-        if (e.target === $('project-modal')) closeProjectModal();
       });
     }
 
@@ -696,7 +688,7 @@
         const name = ($('c-name') && $('c-name').value.trim()) || 'Friend';
         const mail = ($('c-mail') && $('c-mail').value.trim()) || '';
         const msg = ($('c-msg') && $('c-msg').value.trim()) || '';
-        const subject = encodeURIComponent(`Hello from ${name} (via Şimal's Portfolio)`);
+        const subject = encodeURIComponent(`Darkroom Lab Note from ${name} (via Şimal's Portfolio)`);
         const body = encodeURIComponent(`${msg}\n\n— ${name} (${mail})`);
         if ($('c-feedback')) $('c-feedback').textContent = `Opening your email app, ${name}…`;
         window.location.href = `mailto:altindagsimal@gmail.com?subject=${subject}&body=${body}`;
@@ -713,25 +705,24 @@
         if (e.key === 'ArrowRight') { e.preventDefault(); renderLightbox(lightboxIdx + 1); return; }
         return;
       }
-      if ($('project-modal') && !$('project-modal').hidden) {
-        if (e.key === 'Escape') { closeProjectModal(); return; }
-        return;
-      }
       if (e.key === 'Escape' && $('code-win') && !$('code-win').hidden) { toggleCodeWin(false); return; }
       if (e.target.closest && e.target.closest('input, textarea, select, button, a')) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key.toLowerCase();
       if (k === 'e') { e.preventDefault(); toggleCodeWin(); }
-      else if (k === ' ') { e.preventDefault(); snapPolaroid(false); }
-      else if (k === 's') { e.preventDefault(); STATE.polaroids.forEach((p) => shakePolaroid(p.id)); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); setScene(STATE.activeScene - 1); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); setScene(STATE.activeScene + 1); }
+      else if (k === 'l') { e.preventDefault(); cycleLightMode(); }
+      else if (k === ' ') { e.preventDefault(); dipCurrentRoll(false); }
+      else if (k === 'a') { e.preventDefault(); agitateTray(0.5, 0.5); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); selectRoll(STATE.activeRollIdx - 1, true); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); selectRoll(STATE.activeRollIdx + 1, true); }
     });
   }
 
-  initViewfinder();
+  initDarkroomCanvas();
   initCodePanel();
   wireEvents();
-  setScene(CONFIG.camera.defaultSceneIndex);
-  setColorGel(CONFIG.camera.defaultGel);
+  setLightMode(CONFIG.darkroom.defaultLightMode, false);
+  selectRoll(CONFIG.darkroom.defaultRollIndex, false);
+  dipCurrentRoll(true);
+  clipRollToClothesline(CONFIG.rolls[1]); // Pre-hang 1 warm photography print on the line so the room feels alive!
 })();
