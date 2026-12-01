@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="'Plus Jakarta Sans', system-ui, sans-serif">
+  <rect width="640" height="400" fill="#EEF4FF"/>
+  <circle cx="530" cy="85" r="110" fill="#FFE082" opacity="0.7"/>
+  <circle cx="110" cy="330" r="115" fill="#A7F3D0" opacity="0.7"/>
+  <rect x="85" y="65" width="470" height="270" rx="22" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="115" y="95" width="410" height="150" rx="14" fill="#1E293B"/>
+  <path d="M 145 185 Q 225 115, 315 170 T 495 145" fill="none" stroke="#FF6B6B" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 145 205 Q 245 145, 335 190 T 495 175" fill="none" stroke="#34D399" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="315" cy="170" r="10" fill="#FBBF24"/>
+  <text x="320" y="282" font-size="18" font-weight="800" text-anchor="middle" fill="#1E293B">Upcoming NMED 3203 Project</text>
+  <text x="320" y="308" font-size="13" font-weight="600" text-anchor="middle" fill="#64748B">Ready slot for future interactive work</text>
+</svg>

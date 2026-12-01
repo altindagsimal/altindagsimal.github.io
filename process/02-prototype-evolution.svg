@@ -1,52 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520" font-family="'Plus Jakarta Sans', system-ui, sans-serif">
-  <rect width="1100" height="520" fill="#FBF7F0"/>
-  <rect x="18" y="18" width="1064" height="484" rx="18" fill="none" stroke="#181414" stroke-width="3.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 460" width="1040" height="460" font-family="'Plus Jakarta Sans', system-ui, sans-serif">
+  <rect width="1040" height="460" fill="#FCFAF6"/>
+  <rect x="20" y="20" width="1000" height="420" rx="20" fill="#FFFFFF" stroke="#E5DFD3" stroke-width="2"/>
 
-  <text x="44" y="56" font-size="22" font-weight="900" fill="#181414">DESIGN EVOLUTION · WHY I REPLACED GENERIC CARDS WITH AN ANALOG CAMERA STUDIO</text>
-  <text x="44" y="80" font-size="14" font-weight="700" fill="#2E6BFF">Early layout sketches vs. Final interactive Camera Viewfinder &amp; Polaroid Ejection system</text>
+  <text x="48" y="64" font-size="21" font-weight="800" fill="#1E1B18">Design Refinement · From Cluttered Camera HUD to Clean Editorial Studio</text>
+  <text x="48" y="88" font-size="13.5" font-weight="600" fill="#6B655E">How user feedback simplified the layout so every section is immediately clear</text>
 
-  <!-- BEFORE -->
-  <g transform="translate(44, 108)">
-    <rect width="475" height="364" rx="16" fill="#EFE9DE" stroke="#181414" stroke-width="3"/>
-    <rect width="475" height="38" rx="16" fill="#181414"/>
-    <text x="18" y="25" font-size="13.5" font-weight="900" fill="#FFBE0B">EARLY ITERATION (V1) · STANDARD BOXED LAYOUT</text>
-
-    <rect x="24" y="56" width="427" height="122" rx="10" fill="#FFFFFF" stroke="#181414" stroke-width="2" stroke-dasharray="6 4"/>
-    <text x="40" y="84" font-size="14" font-weight="800" fill="#181414">Problems With Early Draft:</text>
-    <text x="40" y="108" font-size="12" fill="#333">• Felt like a generic card grid rather than a personal world.</text>
-    <text x="40" y="130" font-size="12" fill="#333">• Did not turn my passion for photography &amp; cinema into a metaphor.</text>
-    <text x="40" y="152" font-size="12" fill="#333">• Interaction felt like decoration instead of an authentic promise.</text>
-
-    <rect x="24" y="196" width="427" height="146" rx="10" fill="#FFFFFF" stroke="#181414" stroke-width="2"/>
-    <text x="40" y="224" font-size="14" font-weight="800" fill="#FF4757">Peer Testing Insight (Refine Phase):</text>
-    <text x="40" y="248" font-size="12" fill="#222">When a classmate tried my camera prototype without instructions,</text>
-    <text x="40" y="268" font-size="12" fill="#222">she snapped a Polaroid right away—but didn't realize at first that</text>
-    <text x="40" y="288" font-size="12" fill="#222">the white print was slowly developing over time. Adding the live</text>
-    <text x="40" y="308" font-size="12" fill="#222">“Developing 0% → 100%” badge and “Shake to Develop” click</text>
-    <text x="40" y="328" font-size="12" fill="#222">gesture made the temporal rule instantly readable and joyful.</text>
+  <!-- V1 -->
+  <g transform="translate(48, 114)">
+    <rect width="440" height="296" rx="16" fill="#F7F3EC" stroke="#DFD8CC" stroke-width="2"/>
+    <text x="24" y="36" font-size="14" font-weight="800" fill="#E64956">EARLY PROTOTYPE (V1) · TOO BUSY</text>
+    <text x="24" y="68" font-size="12.5" fill="#4A443F">• Heavy 4px black borders &amp; hard drop shadows everywhere.</text>
+    <text x="24" y="94" font-size="12.5" fill="#4A443F">• Double sticky headers with a dark HUD ticker bar.</text>
+    <text x="24" y="120" font-size="12.5" fill="#4A443F">• Too many overlapping pills, tags &amp; reticle labels.</text>
+    <rect x="24" y="150" width="392" height="120" rx="12" fill="#FFFFFF" stroke="#E5DFD3"/>
+    <text x="40" y="178" font-size="13" font-weight="800" fill="#1E1B18">What Testing Showed:</text>
+    <text x="40" y="202" font-size="12" fill="#4A443F">A first-time visitor felt overwhelmed by competing boxes</text>
+    <text x="40" y="222" font-size="12" fill="#4A443F">and couldn’t immediately tell where to click first or how</text>
+    <text x="40" y="242" font-size="12" fill="#4A443F">the Polaroids developed over time.</text>
   </g>
 
-  <text x="536" y="295" font-size="34" font-weight="900" fill="#FF4757">⇒</text>
+  <text x="506" y="268" font-size="30" font-weight="800" fill="#E64956">→</text>
 
-  <!-- AFTER -->
-  <g transform="translate(581, 108)">
-    <rect width="475" height="364" rx="16" fill="#FFF7E6" stroke="#181414" stroke-width="3"/>
-    <rect width="475" height="38" rx="16" fill="#06D6A0" stroke="#181414" stroke-width="3"/>
-    <text x="18" y="25" font-size="13.5" font-weight="900" fill="#181414">FINAL VERSION (V2) · COLORFUL ANALOG CAMERA STUDIO</text>
-
-    <rect x="24" y="56" width="427" height="86" rx="10" fill="#FFFFFF" stroke="#181414" stroke-width="2.5"/>
-    <text x="40" y="80" font-size="13.5" font-weight="900" fill="#FF4757">◉ Live p5.js Viewfinder + Real Canvas Polaroid Capture</text>
-    <text x="40" y="102" font-size="12" fill="#222">Pan across 5 illustrated scenes of my life, switch 4 color-gel lenses,</text>
-    <text x="40" y="122" font-size="12" fill="#222">and press Shutter to eject a real Polaroid snapshot via GSAP.</text>
-
-    <rect x="24" y="156" width="427" height="86" rx="10" fill="#FFFFFF" stroke="#181414" stroke-width="2.5"/>
-    <text x="40" y="180" font-size="13.5" font-weight="900" fill="#06D6A0">⏳ Chemical Polaroid Development Over Time</text>
-    <text x="40" y="202" font-size="12" fill="#222">Prints emerge pale/blurred (0%) and sharpen into vivid color over 16s</text>
-    <text x="40" y="222" font-size="12" fill="#222">(or faster when shaken), revealing a handwritten note on the chin.</text>
-
-    <rect x="24" y="256" width="427" height="86" rx="10" fill="#FFFFFF" stroke="#181414" stroke-width="2.5"/>
-    <text x="40" y="280" font-size="13.5" font-weight="900" fill="#2E6BFF">✉ Reciprocity Film Lab Receipt in Contact</text>
-    <text x="40" y="302" font-size="12" fill="#222">The Contact section reads your developed Polaroids &amp; favorite gel</text>
-    <text x="40" y="322" font-size="12" fill="#222">filter, printing a personalized photographer badge and email draft.</text>
+  <!-- V2 -->
+  <g transform="translate(552, 114)">
+    <rect width="440" height="296" rx="16" fill="#F0FDF7" stroke="#BCEBD6" stroke-width="2"/>
+    <text x="24" y="36" font-size="14" font-weight="800" fill="#059669">FINAL DESIGN (V2) · CLEAR &amp; COLORFUL</text>
+    <text x="24" y="68" font-size="12.5" fill="#1E293B">✓ Single airy header with 4 clean navigation links.</text>
+    <text x="24" y="94" font-size="12.5" fill="#1E293B">✓ One clear Hero camera with 4 color-gel dots &amp; 1 Shutter.</text>
+    <text x="24" y="120" font-size="12.5" fill="#1E293B">✓ Clean Polaroids slide out below with a clear % timer.</text>
+    <text x="24" y="146" font-size="12.5" fill="#1E293B">✓ Generous whitespace &amp; soft colorful editorial cards.</text>
+    <rect x="24" y="174" width="392" height="96" rx="12" fill="#FFFFFF" stroke="#BCEBD6"/>
+    <text x="40" y="202" font-size="13" font-weight="800" fill="#059669">Result:</text>
+    <text x="40" y="226" font-size="12" fill="#1E293B">Visitors spot the Shutter button in under 2 seconds, watch</text>
+    <text x="40" y="246" font-size="12" fill="#1E293B">their Polaroid develop, and scan every section effortlessly.</text>
   </g>
 </svg>

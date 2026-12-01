@@ -3,440 +3,321 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Şimal Altındağ · Colorful Analog Camera &amp; Polaroid Portfolio</title>
-  <meta name="description" content="Personal portfolio website of Şimal Altındağ (Yaşar University, New Media &amp; Communication). An interactive colorful analog camera viewfinder &amp; developing Polaroid studio combining Agency × Temporality × Reciprocity.">
-  <link rel="stylesheet" href="style.css?v=4">
+  <title>Şimal Altındağ · Personal Portfolio</title>
+  <meta name="description" content="Personal portfolio website of Şimal Altındağ (İzmir Yaşar University, New Media &amp; Communication). An interactive analog camera &amp; Polaroid experience built with p5.js and GSAP.">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body id="top">
 
   <!-- =====================================================================
-       SECTION 1 · HEADER & NAVIGATION + LIVE FILM COUNTER
+       SECTION 1 · HEADER & NAVIGATION (SINGLE CLEAN ROW)
        ===================================================================== -->
-  <header class="studio-header" aria-label="Site header and navigation">
-    <div class="polaroid-rainbow-bar" aria-hidden="true"></div>
-
+  <header class="site-header" aria-label="Main navigation">
     <div class="header-inner">
-      <a href="#top" class="aperture-brand" aria-label="Şimal Altındağ home">
-        <span class="lens-mark" aria-hidden="true">◉</span>
-        <span class="brand-meta">
-          <strong>Şimal Altındağ</strong>
-          <small>New Media &amp; Communication · 3rd Year</small>
-        </span>
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Şimal Altındağ</span>
       </a>
 
-      <nav class="camera-nav" aria-label="Primary sections">
-        <a href="#hero">Viewfinder</a>
+      <nav class="nav-links" aria-label="Sections">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#process">Process</a>
         <a href="#contact">Contact</a>
       </nav>
-
-      <div class="film-counter-pill" aria-live="polite" title="Live Polaroids snapped &amp; active color gel filter">
-        <span class="film-dot" aria-hidden="true"></span>
-        <span id="nav-shot-count">🎞 0 / 6 Shots · Coral Sunset</span>
-      </div>
-    </div>
-
-    <div class="hud-ticker-strip" role="region" aria-label="Live camera reciprocity status">
-      <div class="hud-ticker-inner">
-        <div>
-          <span class="hud-badge" id="hud-badge">◉ VIEWFINDER READY</span>
-          <span id="hud-line">Aim the colorful camera viewfinder across my 5 life scenes, pick a lens gel, and press [◉ SNAP] to eject a developing Polaroid!</span>
-        </div>
-        <span style="opacity:0.8;">Keys: <strong style="color:var(--gold);">←/→</strong> Aim · <strong style="color:var(--gold);">Space</strong> Snap · <strong style="color:var(--gold);">S</strong> Shake Polaroids</span>
-      </div>
     </div>
   </header>
 
   <main>
     <!-- ===================================================================
-         SECTION 2 · HERO — COLORFUL ANALOG CAMERA & DEVELOPING POLAROIDS
+         SECTION 2 · HERO — CLEAN ANALOG CAMERA & DEVELOPING POLAROIDS
          =================================================================== -->
-    <section id="hero" class="camera-hero-section" aria-labelledby="hero-heading">
-      <div class="hero-intro-banner">
-        <span class="hero-kicker">◉ NMED 3203 · LOOK THROUGH MY VIEWFINDER</span>
-        <h1 id="hero-heading" class="hero-headline">
-          Hi! I’m <em>Şimal Altındağ</em>.
-        </h1>
-        <p class="hero-promise-line">
-          Getting to know me is like shooting with my colorful analog camera: <strong>aim the viewfinder, swap color-gel lenses, and press the shutter</strong> (<em>Agency</em>); <strong>watch every ejected Polaroid chemically develop into vivid color over time</strong> (<em>Temporality</em>); and <strong>see my Film Lab Receipt in Contact reply to the scenes you chose to photograph</strong> (<em>Reciprocity</em>).
-        </p>
-      </div>
-
-      <!-- PHYSICAL COLORFUL RETRO CAMERA CHASSIS -->
-      <div class="analog-camera-body" aria-label="Interactive colorful analog Polaroid camera">
-        <!-- Top Camera Deck Plate + Color-Gel Lens Filter Selector -->
-        <div class="camera-top-deck">
-          <div class="camera-model-stamp">
-            <span class="camera-model-name">ŞİMAL-35 COLOR INSTANT</span>
-            <span class="camera-spec-tag" id="iso-readout">ISO 400 · WARM</span>
-          </div>
-
-          <div class="gel-selector-group" role="group" aria-label="Choose color-gel lens filter">
-            <button type="button" class="gel-btn active" data-gel="coral" aria-pressed="true">
-              <span class="gel-swatch" style="background:#FF4757;"></span> Coral Sunset
-            </button>
-            <button type="button" class="gel-btn" data-gel="gold" aria-pressed="false">
-              <span class="gel-swatch" style="background:#FFBE0B;"></span> Kodak Gold
-            </button>
-            <button type="button" class="gel-btn" data-gel="cobalt" aria-pressed="false">
-              <span class="gel-swatch" style="background:#2E6BFF;"></span> Aegean Cobalt
-            </button>
-            <button type="button" class="gel-btn" data-gel="mint" aria-pressed="false">
-              <span class="gel-swatch" style="background:#06D6A0;"></span> Mint Retro
-            </button>
-          </div>
-        </div>
-
-        <!-- Center Chassis: Live p5.js Viewfinder + Red Shutter Grip -->
-        <div class="camera-chassis-grid">
-          <div class="viewfinder-bezel">
-            <div class="viewfinder-glass" id="viewfinder-glass" title="Move cursor or use arrow keys to pan across Şimal's world; click to snap a Polaroid!">
-              <!-- Live p5.js Panoramic World Canvas -->
-              <div id="viewfinder-canvas-host" aria-hidden="true"></div>
-
-              <!-- Optical Reticle Markings -->
-              <div class="viewfinder-reticle" aria-hidden="true">
-                <div class="reticle-row">
-                  <span class="reticle-chip" id="vf-scene-tag">SCENE 01 · ORIGIN &amp; UNI</span>
-                  <span class="reticle-chip" id="vf-gel-tag">GEL-01 CORAL · f/2.8</span>
-                </div>
-                <div class="reticle-row">
-                  <span class="reticle-chip">PAN: MOVE CURSOR OR ← / →</span>
-                  <span class="reticle-chip">1/125s · CLICK OR [SPACE] TO SNAP</span>
-                </div>
-              </div>
-
-              <!-- White Shutter Flash Layer -->
-              <div class="shutter-flash-layer" id="shutter-flash" aria-hidden="true"></div>
-            </div>
-
-            <!-- Accessible Scene Dial Buttons -->
-            <div class="scene-dial-strip" role="group" aria-label="Aim camera directly at a scene">
-              <button type="button" class="scene-pill active" data-scene-idx="0">01 · Düzce → İzmir</button>
-              <button type="button" class="scene-pill" data-scene-idx="1">02 · 2 Internships &amp; Freelance</button>
-              <button type="button" class="scene-pill" data-scene-idx="2">03 · Photo &amp; Cinema</button>
-              <button type="button" class="scene-pill" data-scene-idx="3">04 · Spatial Resonator</button>
-              <button type="button" class="scene-pill" data-scene-idx="4">05 · Erasmus Dream</button>
-            </div>
-          </div>
-
-          <!-- Right Camera Grip: Active Scene Card & Giant Red Shutter Button -->
-          <div class="camera-grip-panel">
-            <div class="grip-rainbow-vertical" aria-hidden="true"></div>
-
-            <div class="active-scene-readout">
-              <small id="grip-scene-tag">SCENE 01 · ORIGIN &amp; UNI</small>
-              <strong id="grip-scene-title">Düzce → İzmir</strong>
-              <p id="grip-scene-caption">Düzce to İzmir · 2023 YKS Sözel #4,185 · Yaşar Univ. New Media (3rd Year)</p>
-            </div>
-
-            <button type="button" id="shutter-btn" class="shutter-button" aria-label="Press camera shutter to snap and eject a Polaroid">
-              ◉ SNAP
-              <span>[SPACE]</span>
-            </button>
-
-            <div class="grip-actions-row">
-              <button type="button" id="shake-all-btn" class="tactile-btn gold" title="Shake your ejected Polaroids to develop them faster (Key: S)">
-                👋 Shake Prints [S]
-              </button>
-              <button type="button" id="clear-tray-btn" class="tactile-btn" title="Clear Polaroid developing tray">
-                ↺ New Film Roll
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bottom Film Ejection Slot -->
-        <div class="camera-ejection-slot">
-          <span>↓ INSTANT FILM EJECTION SLOT</span>
-          <div class="film-slot-slit" aria-hidden="true"></div>
-          <span id="slot-status">READY TO EJECT POLAROID</span>
-        </div>
-      </div>
-
-      <!-- DEVELOPING POLAROID PHOTO TRAY (TEMPORALITY: 0% -> 100%) -->
-      <div class="polaroid-tray-wrap" aria-label="Developing Polaroid prints tray">
-        <div class="tray-header">
+    <section id="hero" class="hero-section" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left: Clear Personal Intro, Color-Gel Dots & 1 Shutter Button -->
           <div>
-            <h2>🎞 Your Developing Polaroid Tray</h2>
-            <span style="font-size:13.5px; color:#4A3F3F;">
-              Every shot emerges pale &amp; hazy (<strong>0%</strong>) and chemically develops into full color over <strong>16 seconds</strong>—click any Polaroid (or press <strong>S</strong>) to shake &amp; develop it faster!
-            </span>
-          </div>
-          <a href="#contact" class="tactile-btn cobalt">See Your Film Lab Receipt ↓</a>
-        </div>
+            <span class="eyebrow">New Media &amp; Communication · İzmir</span>
+            <h1 id="hero-heading" class="hero-title">
+              Hi, I’m <em>Şimal Altındağ</em>.
+            </h1>
+            <p class="hero-lead">
+              Choose a scene and a colorful lens filter on my camera, then press <strong>Snap Photo</strong>. Each Polaroid develops slowly in real time—and my Contact card responds to what you shoot.
+            </p>
 
-        <div class="polaroid-gallery-row" id="polaroid-tray">
-          <!-- Polaroids are dynamically ejected here by GSAP + p5.js canvas snapshot! -->
-        </div>
-      </div>
-    </section>
+            <div class="gel-row" role="group" aria-label="Choose color-gel lens filter">
+              <span class="gel-label">Lens Filter:</span>
+              <div class="gel-dots">
+                <button type="button" class="gel-dot-btn active" data-gel="coral" style="background:#FF5E62;" title="Coral filter" aria-label="Coral lens filter" aria-pressed="true"></button>
+                <button type="button" class="gel-dot-btn" data-gel="gold" style="background:#F59E0B;" title="Warm Gold filter" aria-label="Warm Gold lens filter" aria-pressed="false"></button>
+                <button type="button" class="gel-dot-btn" data-gel="cobalt" style="background:#2563EB;" title="Sky Blue filter" aria-label="Sky Blue lens filter" aria-pressed="false"></button>
+                <button type="button" class="gel-dot-btn" data-gel="mint" style="background:#059669;" title="Fresh Mint filter" aria-label="Fresh Mint lens filter" aria-pressed="false"></button>
+              </div>
+            </div>
 
-    <!-- ===================================================================
-         SECTION 3 · ABOUT ME (AUTHENTIC STORY + PHOTOGRAPHER CONTACT SHEET)
-         =================================================================== -->
-    <section id="about" class="studio-section" aria-labelledby="about-heading">
-      <div class="section-header">
-        <div>
-          <span class="hero-kicker">01 · BEHIND THE VIEWFINDER</span>
-          <h2 id="about-heading" class="section-heading"><span class="pill-hl">About Me</span> &amp; My Story</h2>
-        </div>
-      </div>
-
-      <div class="about-spread-grid">
-        <div class="bio-card">
-          <p>
-            Hi, I’m <strong>Şimal Altındağ</strong>, originally from <strong>Düzce</strong>. In 2023, I ranked <strong>4,185th</strong> in the verbal track (<em>Sözel</em>) of the Turkish university entrance exam (YKS) and earned admission to <strong>İzmir Yaşar University’s New Media and Communication Department</strong>. I am currently a <strong>3rd-year student</strong>.
-          </p>
-          <p>
-            Alongside my classes, I have gained hands-on experience through <strong>two internships</strong>—one via Turkey’s <strong>National Internship Program (<em>Ulusal Staj Programı</em>)</strong> and a second through my own network—as well as several <strong>freelance visual and media projects</strong>.
-          </p>
-          <p>
-            Outside of work, I love <strong>taking photographs, watching films, and traveling</strong>—and I am always drawn to <strong>bold, colorful design</strong>. My nearest big dream is to go on <strong>Erasmus</strong>, experience new cultures across Europe, and capture every city I visit through my camera lens.
-          </p>
-
-          <div class="bio-tags-row" aria-label="Key highlights">
-            <span class="bio-tag" style="background:#FFF0C2;">📍 Düzce → İzmir</span>
-            <span class="bio-tag" style="background:#FFD6DA;">🎓 2023 YKS Sözel #4,185</span>
-            <span class="bio-tag" style="background:#D4F8EC;">💼 2 Internships + Freelance</span>
-            <span class="bio-tag" style="background:#DBE8FF;">📷 Photo · 🎬 Cinema · ✈ Erasmus</span>
-          </div>
-        </div>
-
-        <!-- Interactive 4-Frame Contact Sheet (Keeps Camera Promise Alive in About) -->
-        <div class="contact-sheet-panel" aria-label="Interactive film contact sheet chapters">
-          <div class="contact-sheet-head">
-            <span>KODAK CONTACT SHEET · ROLL #01</span>
-            <span>CLICK ANY FRAME TO SNAP IT ↑</span>
+            <div class="hero-actions">
+              <button type="button" id="shutter-btn" class="btn btn-shutter">
+                ◉ Snap Photo
+              </button>
+              <a href="#projects" class="btn btn-soft">View Projects ↓</a>
+            </div>
           </div>
 
-          <div class="contact-sheet-grid">
-            <button type="button" class="cs-frame-btn active" data-focus-scene="0">
-              <span class="cs-frame-num">FRAME 01A · EDUCATION</span>
-              <strong>Düzce → Yaşar Univ.</strong>
-              <span>YKS Sözel #4,185 (2023) · 3rd-year New Media &amp; Communication in İzmir.</span>
-            </button>
+          <!-- Right: Sleek Minimal Camera Viewfinder Card (p5.js) -->
+          <div class="camera-card" aria-label="Interactive analog camera viewfinder">
+            <div class="camera-rainbow" aria-hidden="true"></div>
 
-            <button type="button" class="cs-frame-btn" data-focus-scene="1">
-              <span class="cs-frame-num">FRAME 02A · EXPERIENCE</span>
-              <strong>2 Internships + Freelance</strong>
-              <span>Ulusal Staj Programı + second industry internship + freelance design work.</span>
-            </button>
+            <div class="viewfinder-window" id="viewfinder-window" title="Click viewfinder to snap a Polaroid">
+              <div id="viewfinder-canvas-host" aria-hidden="true"></div>
+              <div class="shutter-flash" id="shutter-flash" aria-hidden="true"></div>
+            </div>
 
-            <button type="button" class="cs-frame-btn" data-focus-scene="2">
-              <span class="cs-frame-num">FRAME 03A · PASSIONS</span>
-              <strong>Photography &amp; Cinema</strong>
-              <span>Taking photos, watching films, exploring colorful visual design &amp; travel.</span>
-            </button>
-
-            <button type="button" class="cs-frame-btn" data-focus-scene="4">
-              <span class="cs-frame-num">FRAME 04A · NEXT DREAM</span>
-              <strong>Going on Erasmus ✈</strong>
-              <span>My nearest dream: studying abroad in Europe and shooting new stories.</span>
-            </button>
+            <div class="camera-footer-bar">
+              <button type="button" id="prev-scene-btn" class="scene-nav-btn" aria-label="Previous camera scene">‹</button>
+              <div class="scene-indicator">
+                <strong id="scene-title">1 / 4 · Düzce → İzmir</strong>
+                <small id="scene-note">2023 YKS Sözel #4,185 · Yaşar University New Media (3rd Year)</small>
+              </div>
+              <button type="button" id="next-scene-btn" class="scene-nav-btn" aria-label="Next camera scene">›</button>
+            </div>
           </div>
+        </div>
+
+        <!-- Clean Developing Polaroid Row -->
+        <div class="polaroid-shelf" aria-label="Developing Polaroid photos">
+          <div class="shelf-top">
+            <h2>Your Polaroids</h2>
+            <span class="shelf-hint" id="shelf-status">Each print develops over 12 seconds — click any Polaroid to shake &amp; develop it faster.</span>
+          </div>
+          <div class="polaroid-row" id="polaroid-tray"></div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         SECTION 4 · PORTFOLIO / PROJECTS — 35MM SLIDE LIGHT-TABLE
+         SECTION 3 · ABOUT ME
          =================================================================== -->
-    <section id="projects" class="studio-section" aria-labelledby="projects-heading">
-      <div class="section-header">
-        <div>
-          <span class="hero-kicker">02 · 35MM SLIDE LIGHT-TABLE</span>
-          <h2 id="projects-heading" class="section-heading"><span class="pill-hl" style="background:var(--mint);">Portfolio</span> &amp; Projects</h2>
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">01 · About Me</span>
+            <h2 id="about-heading" class="section-title">A little bit about me</h2>
+          </div>
         </div>
-        <p style="margin:0; max-width:450px; font-weight:600;">
-          Featuring my NMED 3203 course application (<strong>Spatial Resonator</strong>) alongside clean, colorful 35mm slide slots ready for my upcoming freelance, photography, and course projects.
-        </p>
-      </div>
 
-      <!-- Light-Table Filter & Reorder Controls (Agency) -->
-      <div class="light-table-toolbar" role="region" aria-label="Filter and reorder portfolio slides">
-        <div class="filter-group" role="group" aria-label="Filter slides by category">
-          <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All Slides (4)</button>
-          <button type="button" class="filter-pill" data-filter="interactive" aria-pressed="false">★ NMED 3203 Interactive</button>
-          <button type="button" class="filter-pill" data-filter="freelance" aria-pressed="false">Freelance &amp; Design</button>
-          <button type="button" class="filter-pill" data-filter="photo" aria-pressed="false">Photography &amp; Film</button>
+        <div class="about-grid">
+          <div class="about-prose">
+            <p>
+              I’m <strong>Şimal Altındağ</strong>, originally from <strong>Düzce</strong>. In the 2023 university entrance exam (YKS), I ranked <strong>4,185th</strong> in the verbal track (<em>Sözel</em>) and got accepted into <strong>İzmir Yaşar University’s New Media and Communication Department</strong>. I am currently a <strong>3rd-year student</strong>.
+            </p>
+            <p>
+              During my studies, I have completed <strong>two internships</strong>—one through the <strong>National Internship Program (<em>Ulusal Staj Programı</em>)</strong> and another through an independent channel—and I have also worked on several <strong>freelance projects</strong>.
+            </p>
+            <p>
+              I love <strong>taking photographs, watching films, and traveling</strong>, and I’m naturally drawn to <strong>colorful, playful design</strong>. Exploring different sides of visual media and interactive web tools helps me bring warmth and personality into every project I build.
+            </p>
+          </div>
+
+          <div class="about-highlights">
+            <div class="highlight-tile tile-coral">
+              <strong>Education</strong>
+              <p>İzmir Yaşar University · New Media &amp; Communication (3rd Year) · 2023 YKS Sözel #4,185.</p>
+            </div>
+            <div class="highlight-tile tile-gold">
+              <strong>Internships</strong>
+              <p>Completed two internships: one via Ulusal Staj Programı and a second through another channel.</p>
+            </div>
+            <div class="highlight-tile tile-blue">
+              <strong>Freelance Work</strong>
+              <p>Experience delivering visual communication and digital media projects independently.</p>
+            </div>
+            <div class="highlight-tile tile-mint">
+              <strong>What I Love</strong>
+              <p>Photography, watching films, traveling to new places, and vibrant colorful design.</p>
+            </div>
+          </div>
         </div>
-        <button type="button" id="flip-slides-btn" class="tactile-btn gold">⇄ Reorder Slides</button>
-      </div>
-
-      <div class="slides-grid" id="slides-grid">
-        <!-- SLIDE 01: NMED 3203 ASSIGNMENT 1 — SPATIAL RESONATOR (/premise-remix/) -->
-        <article class="slide-card" data-category="interactive">
-          <div class="slide-media">
-            <img src="assets/slide-spatial-resonator.svg" alt="Spatial Resonator 35mm slide illustration">
-          </div>
-          <div class="slide-body">
-            <div>
-              <h3>Spatial Resonator (Assignment 1)</h3>
-              <p>An interactive 8×8 musical sequencer where your browser window size acts as an acoustic room (pitch &amp; hall echo) and real room light controls tempo and visual feedback layers.</p>
-            </div>
-            <div class="slide-actions">
-              <a class="tactile-btn coral" href="./premise-remix/index.html" target="_blank" rel="noopener">
-                ▶ Launch App (/premise-remix/) ↗
-              </a>
-              <button type="button" class="tactile-btn" data-snap-scene="3">◉ Snap Polaroid</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- SLIDE 02: FREELANCE & INTERNSHIP SHOWCASE SLOT -->
-        <article class="slide-card" data-category="freelance">
-          <div class="slide-media">
-            <img src="assets/slide-freelance.svg" alt="Freelance and Internship Design Showcase 35mm slide">
-          </div>
-          <div class="slide-body">
-            <div>
-              <h3>Freelance &amp; Internship Visuals</h3>
-              <p>A curated showcase slot prepared for my freelance design pieces and visual communication work from my two internships (ready to upload).</p>
-            </div>
-            <div class="slide-actions">
-              <button type="button" class="tactile-btn gold" data-snap-scene="1">◉ Snap Experience Polaroid</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- SLIDE 03: PHOTOGRAPHY & CINEMA DIARY SLOT -->
-        <article class="slide-card" data-category="photo">
-          <div class="slide-media">
-            <img src="assets/slide-film-photo.svg" alt="35mm Photography and Cinema Journal slide">
-          </div>
-          <div class="slide-body">
-            <div>
-              <h3>Photography &amp; Cinema Series</h3>
-              <p>A dedicated 35mm slide slot reserved for my personal photography frames, street snapshots, and cinema-inspired visual studies.</p>
-            </div>
-            <div class="slide-actions">
-              <button type="button" class="tactile-btn mint" data-snap-scene="2">◉ Snap Cinema Polaroid</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- SLIDE 04: ERASMUS & TRAVEL ARCHIVE SLOT -->
-        <article class="slide-card" data-category="photo">
-          <div class="slide-media">
-            <img src="assets/slide-erasmus-lab.svg" alt="Erasmus and Travel Visual Stories slide">
-          </div>
-          <div class="slide-body">
-            <div>
-              <h3>Erasmus &amp; Travel Stories (Slot 04)</h3>
-              <p>My upcoming travel journal slot dedicated to my nearest dream—documenting new cities, streets, and cultures on Erasmus.</p>
-            </div>
-            <div class="slide-actions">
-              <button type="button" class="tactile-btn cobalt" data-snap-scene="4">◉ Snap Erasmus Polaroid</button>
-            </div>
-          </div>
-        </article>
       </div>
     </section>
 
     <!-- ===================================================================
-         SECTION 5 · PROCESS OUTPUTS (WIREFRAME & PROTOTYPE EVOLUTION)
+         SECTION 4 · PORTFOLIO / PROJECTS
          =================================================================== -->
-    <section id="process" class="studio-section" aria-labelledby="process-heading">
-      <div class="section-header">
-        <div>
-          <span class="hero-kicker">03 · DISCOVER, DESIGN, DEVELOP, REFINE</span>
-          <h2 id="process-heading" class="section-heading"><span class="pill-hl" style="background:var(--coral); color:#fff;">Process</span> &amp; Wireframes</h2>
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">02 · Portfolio</span>
+            <h2 id="projects-heading" class="section-title">Selected Projects</h2>
+          </div>
+
+          <div class="filter-row" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-tab" data-filter="interactive" aria-pressed="false">Interactive</button>
+            <button type="button" class="filter-tab" data-filter="design" aria-pressed="false">Design</button>
+            <button type="button" class="filter-tab" data-filter="photo" aria-pressed="false">Photo &amp; Film</button>
+          </div>
         </div>
-        <p style="margin:0; max-width:440px; font-weight:600;">
-          Wireframe, information architecture, and how peer testing shaped the final Analog Camera &amp; Polaroid experience (<a href="./process/README.md" style="color:var(--cobalt);"><code>./process/</code></a>).
-        </p>
-      </div>
 
-      <div class="process-grid">
-        <figure class="process-card">
-          <img src="process/01-wireframe-camera-flow.svg" alt="Camera Viewfinder Wireframe and Interaction Flow">
-          <figcaption>
-            <strong>1 · Wireframe &amp; Camera Interaction Architecture</strong>
-            Mapping the six required sections around one continuous metaphor: aiming &amp; snapping inside the viewfinder (<em>Agency</em>) ejects Polaroids that chemically develop over time (<em>Temporality</em>) and generate a custom Film Lab Receipt in Contact (<em>Reciprocity</em>).
-          </figcaption>
-        </figure>
+        <div class="projects-grid" id="projects-grid">
+          <!-- CARD 1: SPATIAL RESONATOR (LIVE WORKING ASSIGNMENT 1) -->
+          <article class="project-card" data-category="interactive">
+            <div class="project-cover">
+              <img src="assets/slide-spatial-resonator.svg" alt="Spatial Resonator interactive 8x8 musical grid">
+            </div>
+            <div class="project-body">
+              <div>
+                <span class="project-tag">NMED 3203 · Assignment 1</span>
+                <h3>Spatial Resonator</h3>
+                <p>An 8×8 interactive step sequencer where browser window size reshapes pitch and echo while room light controls tempo and visual feedback layers.</p>
+              </div>
+              <div>
+                <a class="btn btn-shutter" href="./premise-remix/index.html" target="_blank" rel="noopener">Open Live App ↗</a>
+              </div>
+            </div>
+          </article>
 
-        <figure class="process-card">
-          <img src="process/02-prototype-evolution.svg" alt="Prototype Evolution from generic cards to Analog Camera Studio">
-          <figcaption>
-            <strong>2 · Prototype Evolution &amp; Peer Testing Insight</strong>
-            Rejecting a generic card layout in favour of an authentic photography &amp; cinema metaphor, then adding the live <code>Developing 0% → 100%</code> badge and <strong>Shake to Develop</strong> click gesture after watching a classmate test the shutter without explanation.
-          </figcaption>
-        </figure>
+          <!-- CARD 2: FREELANCE & DESIGN SLOT -->
+          <article class="project-card" data-category="design">
+            <div class="project-cover">
+              <img src="assets/slide-freelance.svg" alt="Freelance and Visual Design showcase placeholder">
+            </div>
+            <div class="project-body">
+              <div>
+                <span class="project-tag">Visual &amp; Freelance · Ready Slot</span>
+                <h3>Freelance &amp; Visual Design</h3>
+                <p>Space reserved for my freelance design projects and internship visuals—ready to add links and case studies next.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3: PHOTOGRAPHY & FILM SLOT -->
+          <article class="project-card" data-category="photo">
+            <div class="project-cover">
+              <img src="assets/slide-film-photo.svg" alt="Photography and Film Archive placeholder">
+            </div>
+            <div class="project-body">
+              <div>
+                <span class="project-tag">Photography &amp; Cinema · Ready Slot</span>
+                <h3>Photography &amp; Film Archive</h3>
+                <p>Space reserved for my personal photography frames, travel snapshots, and cinema-inspired visual collections.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 4: UPCOMING COURSE PROJECT SLOT -->
+          <article class="project-card" data-category="interactive">
+            <div class="project-cover">
+              <img src="assets/slide-upcoming.svg" alt="Upcoming NMED 3203 project placeholder">
+            </div>
+            <div class="project-body">
+              <div>
+                <span class="project-tag">NMED 3203 · Ready Slot</span>
+                <h3>Upcoming Interactive Project</h3>
+                <p>A clean project card slot ready for my next interactive media application and creative coding experiments.</p>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         SECTION 6 · CONTACT — RECIPROCITY FILM LAB RECEIPT
+         SECTION 5 · PROCESS OUTPUTS (WIREFRAME & REFINEMENT)
          =================================================================== -->
-    <section id="contact" class="studio-section" aria-labelledby="contact-heading">
-      <div class="section-header">
-        <div>
-          <span class="hero-kicker">04 · FILM LAB &amp; EXCHANGE</span>
-          <h2 id="contact-heading" class="section-heading"><span class="pill-hl" style="background:var(--cobalt); color:#fff;">Contact</span> &amp; Film Lab Receipt</h2>
+    <section id="process" class="section" aria-labelledby="process-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">03 · Process</span>
+            <h2 id="process-heading" class="section-title">How I Designed This Site</h2>
+          </div>
+          <a href="./process/README.md" class="btn btn-soft">Open /process/ Folder ↗</a>
+        </div>
+
+        <div class="process-grid">
+          <figure class="process-figure">
+            <img src="process/01-wireframe-camera-flow.svg" alt="Information Architecture, Wireframe and Interaction Flow">
+            <figcaption>
+              <strong>1 · Wireframe &amp; Interaction Flow</strong>
+              Structuring all six required sections around one clear camera metaphor: aiming &amp; snapping (Agency), developing Polaroids over time (Temporality), and tailoring the Contact card (Reciprocity).
+            </figcaption>
+          </figure>
+
+          <figure class="process-figure">
+            <img src="process/02-prototype-evolution.svg" alt="Refinement from cluttered early draft to clean colorful layout">
+            <figcaption>
+              <strong>2 · Simplifying After Testing</strong>
+              My first version had heavy borders, double bars, and too many competing labels. Stripping away visual clutter made the camera, Polaroid timer, and every section effortless to read.
+            </figcaption>
+          </figure>
         </div>
       </div>
+    </section>
 
-      <div class="contact-lab-grid">
-        <div class="contact-card">
-          <h3 style="margin:0 0 10px; font:900 24px/1.2 var(--display);">Let’s Connect!</h3>
-          <p style="margin:0; font-size:15.5px;">
-            Reach out anytime for freelance collaborations, internships, photography &amp; cinema chats, or Erasmus tips:
-          </p>
-
-          <ul class="contact-links" aria-label="Direct contact links">
-            <li>
-              <a href="mailto:altindagsimal@gmail.com">
-                <span>✉ Email</span>
-                <strong>altindagsimal@gmail.com ↗</strong>
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/altindagsimal" target="_blank" rel="noopener noreferrer">
-                <span>⌘ GitHub</span>
-                <strong>github.com/altindagsimal ↗</strong>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.instagram.com/simaltndag_/" target="_blank" rel="noopener noreferrer">
-                <span>◎ Instagram</span>
-                <strong>@simaltndag_ ↗</strong>
-              </a>
-            </li>
-          </ul>
+    <!-- ===================================================================
+         SECTION 6 · CONTACT (RECIPROCITY MESSAGE CARD)
+         =================================================================== -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">04 · Contact</span>
+            <h2 id="contact-heading" class="section-title">Get in Touch</h2>
+          </div>
         </div>
 
-        <!-- Reciprocity Film Lab Receipt Card -->
-        <div class="film-lab-receipt">
-          <div class="receipt-header">
-            <div>
-              <strong style="font:900 20px/1.2 var(--display); display:block;">🧾 Your Custom Film Lab Receipt</strong>
-              <span style="font-size:13px; color:#4A3F3F;">Printed from the scenes &amp; color-gel filter you photographed above (<em>Reciprocity</em>)</span>
-            </div>
-            <span class="receipt-stamp" id="receipt-stamp">FIRST-TIME VISITOR</span>
+        <div class="contact-grid">
+          <div>
+            <p style="margin:0; font-size:16px; color:var(--muted);">
+              Feel free to reach out for collaborations, freelance inquiries, or just to chat about photography, film, and design.
+            </p>
+
+            <ul class="contact-links-list" aria-label="Contact links">
+              <li>
+                <a href="mailto:altindagsimal@gmail.com">
+                  <span>Email</span>
+                  <span>altindagsimal@gmail.com ↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/altindagsimal" target="_blank" rel="noopener noreferrer">
+                  <span>GitHub</span>
+                  <span>github.com/altindagsimal ↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/simaltndag_/" target="_blank" rel="noopener noreferrer">
+                  <span>Instagram</span>
+                  <span>@simaltndag_ ↗</span>
+                </a>
+              </li>
+            </ul>
           </div>
 
-          <form id="lab-contact-form">
-            <div class="lab-form-field">
-              <label for="lab-name">YOUR NAME</label>
-              <input id="lab-name" type="text" placeholder="Your name" required>
-            </div>
-            <div class="lab-form-field">
-              <label for="lab-mail">YOUR EMAIL</label>
-              <input id="lab-mail" type="email" placeholder="your@email.com" required>
-            </div>
-            <div class="lab-form-field">
-              <label for="lab-msg">MESSAGE (AUTO-TUNED BY YOUR POLAROID ROLL)</label>
-              <textarea id="lab-msg" required>Hi Şimal! I just visited your Colorful Analog Camera &amp; Polaroid portfolio and wanted to say hello.</textarea>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-              <button type="submit" class="tactile-btn coral">▶ Send Note via Email</button>
-              <span id="lab-feedback" style="font-weight:700; font-size:13px; color:#0B8A68;" role="status"></span>
-            </div>
-          </form>
+          <div class="message-card">
+            <span class="reciprocity-pill" id="reciprocity-pill">Ready · Coral Lens Selected</span>
+
+            <form id="contact-form">
+              <div class="field">
+                <label for="c-name">Name</label>
+                <input id="c-name" type="text" placeholder="Your name" required>
+              </div>
+              <div class="field">
+                <label for="c-mail">Email</label>
+                <input id="c-mail" type="email" placeholder="your@email.com" required>
+              </div>
+              <div class="field">
+                <label for="c-msg">Message</label>
+                <textarea id="c-msg" required>Hi Şimal! I visited your Analog Camera &amp; Polaroid portfolio and wanted to say hello.</textarea>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-shutter">Send Message</button>
+                <span id="c-feedback" style="font-size:13.5px; font-weight:600; color:var(--mint);" role="status"></span>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </section>
@@ -445,69 +326,57 @@
   <!-- =====================================================================
        SECTION 7 · FOOTER
        ===================================================================== -->
-  <footer class="studio-footer">
-    <div class="footer-inner">
-      <div>
-        <strong>© 2026 Şimal Altındağ (`@altindagsimal`)</strong> · NMED 3203 Interactive Media Applications (Assignment 2).
-        <div style="font-size:13px; margin-top:3px;">
-          Built with <strong>p5.js</strong> &amp; <strong>GSAP</strong> (chosen via the NMED 3203 Interaction Atlas) · Premises: <em>Agency × Temporality × Reciprocity</em>.
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <span>© 2026 Şimal Altındağ · Built with p5.js &amp; GSAP for NMED 3203</span>
+        <div class="footer-nav">
+          <a href="./premise-remix/index.html">Spatial Resonator</a>
+          <a href="./PROJECT-NOTE.md">Project Note</a>
+          <a href="./process/README.md">Process</a>
+          <a href="#top">Back to top ↑</a>
         </div>
-      </div>
-      <div class="footer-links">
-        <a href="./premise-remix/index.html">Assignment 1: Spatial Resonator (/premise-remix/)</a>
-        <a href="./PROJECT-NOTE.md">PROJECT-NOTE.md (300w)</a>
-        <a href="./process/README.md">Process (/process/)</a>
-        <a href="#top">↑ Back to Top</a>
       </div>
     </div>
   </footer>
 
   <!-- =====================================================================
-       FLOATING LIVE CODE INSPECTOR (FOR PRESENTATION LIVE CHANGE)
+       SUBTLE LIVE CODE DRAWER (FOR LIVE PRESENTATION CHANGE)
        ===================================================================== -->
-  <button id="code-top-btn" class="tactile-btn gold floating-code-btn" type="button" aria-pressed="false" onclick="var w=document.getElementById('code-win');if(w)w.hidden=!w.hidden;" title="Open Live Code Inspector for live presentation changes (Key: E)">
-    &lt;/&gt; Live Code [E]
+  <button id="code-top-btn" class="code-fab" type="button" aria-pressed="false" onclick="var w=document.getElementById('code-win');if(w)w.hidden=!w.hidden;" title="Open Live Code Editor (Key: E)">
+    &lt;/&gt; Code [E]
   </button>
 
   <section class="code-win" id="code-win" hidden aria-label="Live Code Editor — config.js and rules.js">
-    <div class="code-titlebar">
-      <span>&lt;/&gt; config.js + rules.js — Camera Studio Live Editor</span>
-      <button type="button" id="code-close-btn" class="preset-btn" onclick="var w=document.getElementById('code-win');if(w)w.hidden=true;" aria-label="Close code editor">×</button>
+    <div class="code-head">
+      <span>config.js + rules.js · Live Presentation Editor</span>
+      <button type="button" id="code-close-btn" class="preset-btn" onclick="var w=document.getElementById('code-win');if(w)w.hidden=true;">×</button>
     </div>
 
-    <div class="code-presets" role="group" aria-label="Quick live-change presets for presentation">
+    <div class="code-presets">
       <button type="button" class="preset-btn" data-preset="slow2x">2× Slower Develop</button>
-      <button type="button" class="preset-btn" data-preset="cooldown1500">1.5s Shutter Wind Limit</button>
-      <button type="button" class="preset-btn" data-preset="instantDev">Instant Develop (100%)</button>
-      <button type="button" class="preset-btn" data-preset="zoom14">1.4× Telephoto Zoom</button>
+      <button type="button" class="preset-btn" data-preset="cooldown1500">1.5s Shutter Limit</button>
+      <button type="button" class="preset-btn" data-preset="instantDev">Instant 100%</button>
+      <button type="button" class="preset-btn" data-preset="zoom135">1.35× Zoom</button>
     </div>
 
     <div class="code-body">
-      <pre id="code-knobs" class="code-pre" aria-label="Interactive CONFIG parameters"><span class="ln"><i>1</i><span><span class="c">// 1) CAMERA &amp; POLAROID PARAMETERS (js/config.js) · edit any value live</span></span></span><span class="ln"><i>2</i><span><span class="k">const</span> CONFIG = {</span></span><span class="ln"><i>3</i><span>  temporality.developSeconds: <input type="number" data-knob="temporality.developSeconds" step="2" min="2" max="90" value="16">, <span class="c">// s for Polaroid 0%→100%</span></span></span><span class="ln"><i>4</i><span>  temporality.passiveRateMul: <input type="number" data-knob="temporality.passiveRateMul" step="0.25" min="0.1" max="5" value="1">, <span class="c">// 0.5 = 2× slower, 2 = 2× faster</span></span></span><span class="ln"><i>5</i><span>  temporality.shakeBoostSec: <input type="number" data-knob="temporality.shakeBoostSec" step="1" min="1" max="16" value="4">, <span class="c">// +seconds per Polaroid shake</span></span></span><span class="ln"><i>6</i><span>  camera.panSpeed: <input type="number" data-knob="camera.panSpeed" step="0.02" min="0.02" max="0.5" value="0.12">, <span class="c">// viewfinder pan smoothness</span></span></span><span class="ln"><i>7</i><span>  camera.zoomScale: <input type="number" data-knob="camera.zoomScale" step="0.1" min="0.7" max="1.6" value="1">, <span class="c">// optical lens zoom factor</span></span></span><span class="ln"><i>8</i><span>  camera.grainAmount: <input type="number" data-knob="camera.grainAmount" step="4" min="0" max="60" value="18">, <span class="c">// floating bokeh/film grain</span></span></span><span class="ln"><i>9</i><span>  limits.shutterCooldownMs: <input type="number" data-knob="limits.shutterCooldownMs" step="250" min="0" max="5000" value="0">, <span class="c">// ms shutter wind cooldown</span></span></span><span class="ln"><i>10</i><span>  reciprocity.responseDelayMs: <input type="number" data-knob="reciprocity.responseDelayMs" step="50" min="0" max="2000" value="120">, <span class="c">// ms before HUD &amp; lab reply</span></span></span><span class="ln"><i>11</i><span>};</span></span></pre>
+      <pre id="code-knobs" class="code-pre"><span class="ln"><i>1</i><span><span class="c">// 1) CAMERA PARAMETERS (js/config.js)</span></span></span><span class="ln"><i>2</i><span><span class="k">const</span> CONFIG = {</span></span><span class="ln"><i>3</i><span>  temporality.developSeconds: <input type="number" data-knob="temporality.developSeconds" step="2" min="2" max="60" value="12">, <span class="c">// s for 0%→100%</span></span></span><span class="ln"><i>4</i><span>  temporality.passiveRateMul: <input type="number" data-knob="temporality.passiveRateMul" step="0.25" min="0.1" max="5" value="1">, <span class="c">// 0.5 = 2× slower</span></span></span><span class="ln"><i>5</i><span>  temporality.shakeBoostSec: <input type="number" data-knob="temporality.shakeBoostSec" step="1" min="1" max="12" value="4">, <span class="c">// +s per click</span></span></span><span class="ln"><i>6</i><span>  camera.zoomScale: <input type="number" data-knob="camera.zoomScale" step="0.1" min="0.7" max="1.6" value="1">, <span class="c">// lens zoom</span></span></span><span class="ln"><i>7</i><span>  limits.shutterCooldownMs: <input type="number" data-knob="limits.shutterCooldownMs" step="250" min="0" max="5000" value="0">, <span class="c">// ms cooldown</span></span></span><span class="ln"><i>8</i><span>};</span></span></pre>
 
-      <div class="code-rules-header">
-        // 2) LIVE RULES (<code>js/rules.js</code>) · edit JS functions &amp; click <b>▶ Apply Code</b>
-      </div>
-      <textarea id="rules-editor" class="rules-textarea" spellcheck="false" aria-label="Editable rules.js code">// Edit any rule function below &amp; click [▶ Apply Code]:
-RULES.developmentRatio = function (ageSec) {
-  const total = Math.max(1, CONFIG.temporality.developSeconds);
-  return clamp(ageSec / total, 0, 1);
-};
-
-RULES.polaroidCssFilter = function (devRatio) {
-  // 0% = hazy washed-out instant film; 100% = sharp vibrant color
-  const blurPx = lerp(7.5, 0, devRatio).toFixed(1);
-  const brightPct = Math.round(lerp(172, 102, devRatio));
-  const satPct = Math.round(lerp(22, 118, devRatio));
+      <div class="code-rules-header">// 2) LIVE RULES (<code>js/rules.js</code>)</div>
+      <textarea id="rules-editor" class="rules-textarea" spellcheck="false">RULES.polaroidCssFilter = function (devRatio) {
+  const blurPx = lerp(6.5, 0, devRatio).toFixed(1);
+  const brightPct = Math.round(lerp(160, 102, devRatio));
+  const satPct = Math.round(lerp(28, 115, devRatio));
   return `blur(${blurPx}px) brightness(${brightPct}%) saturate(${satPct}%)`;
 };</textarea>
     </div>
 
     <div class="code-foot">
-      <span id="code-status" class="code-status" role="status">Ready — Edit any number above or edit JS &amp; click ▶ Apply Code</span>
+      <span id="code-status" role="status">Ready — edit any value live</span>
       <div style="display:flex; gap:6px;">
-        <button type="button" id="code-run-btn" class="preset-btn" style="background:var(--mint);">▶ Apply Code</button>
-        <button type="button" id="code-reset-btn" class="preset-btn">↺ Reset</button>
+        <button type="button" id="code-run-btn" class="preset-btn" style="background:var(--mint); color:#fff; border-color:var(--mint);">Apply</button>
+        <button type="button" id="code-reset-btn" class="preset-btn">Reset</button>
       </div>
     </div>
   </section>
@@ -516,9 +385,9 @@ RULES.polaroidCssFilter = function (devRatio) {
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="js/vendor-fallback.js?v=4"></script>
-  <script src="js/config.js?v=4"></script>
-  <script src="js/rules.js?v=4"></script>
-  <script src="js/main.js?v=4"></script>
+  <script src="js/vendor-fallback.js?v=5"></script>
+  <script src="js/config.js?v=5"></script>
+  <script src="js/rules.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>
