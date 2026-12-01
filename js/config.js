@@ -1,91 +1,130 @@
 /* =========================================================================
-   ESMA ŞİMAL ALTINDAĞ · LIVING COLLAGE STUDIO · CONFIG.JS
+   ŞİMAL ALTINDAĞ · COLORFUL ANALOG CAMERA & POLAROID STUDIO · CONFIG.JS
    -------------------------------------------------------------------------
    NMED 3203 – Assignment 2 ("Getting to know you. What does the site promise?")
-   Every number, speed, limit, threshold, and colour palette lives in CONFIG
-   so any rule can be modified on the spot during the live presentation.
+   Every tunable speed, time threshold, lens gel, and limit lives here so
+   any rule can be changed live during the presentation (in this file or
+   via the in-app </> Live Code [E] panel).
    ========================================================================= */
 const CONFIG = {
 
-  // ---------- 1. PREMISE 01 · AGENCY (COLLAGE CANVAS & PARTICIPATION) ----
-  agency: {
-    initialCutouts: 14,       // number of paper cutouts on the p5.js collage canvas at start
-    maxCutouts: 36,           // maximum paper cutouts on the canvas
-    cutoutDriftSpeed: 0.75,   // base floating speed of p5.js collage cutouts
-    cursorMagnetPx: 140,      // how far the cursor gently attracts/rotates nearby cutouts
-    cardTiltDeg: 4,           // 3D tilt angle when hovering project & story cards
-    defaultPalette: 'risograph', // 'risograph' | 'forest' | 'sunset' | 'midnight'
-    defaultFilter: 'all',     // 'all' | 'interactive' | 'visual' | 'photo'
+  // ---------- 1. PREMISE 01 · AGENCY (CAMERA VIEWFINDER & SHUTTER) -------
+  camera: {
+    defaultSceneIndex: 0,     // 0=Düzce→İzmir, 1=Internships, 2=Cinema/Photo, 3=Spatial, 4=Erasmus
+    defaultGel: 'coral',      // 'coral' | 'gold' | 'cobalt' | 'mint'
+    panSpeed: 0.12,           // smoothness of viewfinder panning (0.04 = slow, 0.35 = snappy)
+    zoomScale: 1.0,           // lens zoom multiplier inside p5.js viewfinder (0.75..1.5)
+    grainAmount: 18,          // floating film-dust/bokeh particles inside viewfinder
+    flashDurationMs: 260,     // duration of the white camera shutter flash
+    maxPolaroids: 6,          // max prints on the Polaroid developing tray
   },
 
-  // ---------- 2. PREMISE 04 · TEMPORALITY (FOREST & TRAVEL BLOOM) --------
+  // ---------- 2. PREMISE 04 · TEMPORALITY (POLAROID CHEMICAL DEVELOPMENT) -
   temporality: {
-    fullBloomSeconds: 28,     // seconds of visit time needed for 0% -> 100% Forest Journal Bloom
-    bloomBoostSec: 5,         // +seconds added each time visitor clicks [🌱 Bloom +5s / T]
+    developSeconds: 16,       // seconds for an ejected Polaroid to develop from 0% -> 100%
+    shakeBoostSec: 4,         // +seconds added when visitor clicks/shakes a Polaroid (or presses [S])
     passiveRateMul: 1.0,      // 1.0 = normal speed, 0.5 = twice as slow, 2.0 = twice as fast
-    activeMakerMul: 1.8,      // blooms faster while visitor actively stamps or drags stickers
-    stage1Threshold: 0.34,    // 0..34%  = Stage 1: First Paper Sketch
-    stage2Threshold: 0.85,    // 34..85% = Stage 2: Sprouting Forest Collage
-    // >= 85%                 = Stage 3: Full Forest Studio Bloom (Secret Note Unlocked!)
+    captionRevealAt: 0.65,    // 65% development reveals the handwritten story note on the Polaroid
   },
 
-  // ---------- 3. PREMISE 02 · RECIPROCITY (DIALOGUE & POSTCARD STAMP) ----
+  // ---------- 3. PREMISE 02 · RECIPROCITY (FILM LAB RECEIPT & DIALOGUE) --
   reciprocity: {
-    responseDelayMs: 100,     // ms delay before studio dialogue & postcard respond
-    memoryThreshold: 2,       // interactions needed before site names visitor's explorer style
-    autoStampPostcard: true,  // true = automatically updates Contact Postcard stamp & message
+    responseDelayMs: 120,     // delay before viewfinder HUD & Contact Film Lab reply
+    autoUpdateReceipt: true,  // true = automatically updates Contact Film Lab Receipt & email draft
   },
 
-  // ---------- 4. LIMITS / COOLDOWNS (FOR LIVE-CHANGE DEMO) ---------------
+  // ---------- 4. LIMITS / RATE CONTROL (FOR LIVE-CHANGE DEMO) ------------
   limits: {
-    actionCooldownMs: 0,      // minimum ms between actions (set to 1000 for 1s rate limit)
+    shutterCooldownMs: 0,     // minimum ms between shutter clicks (set to 1500 for 1.5s film wind delay)
   },
 
-  // ---------- 5. RISOGRAPH COLLAGE MOOD PALETTES -------------------------
-  palettes: {
-    risograph: {
-      name: 'Pop Risograph',
-      bg: '#FAF6EE',
-      card: '#FFFFFF',
-      ink: '#141210',
-      accent1: '#FF4D2E', // Poppy Red-Orange
-      accent2: '#FFB800', // Sunny Yellow
-      accent3: '#2454FF', // Cobalt Blue
-      accent4: '#14B866', // Emerald Mint
-      accent5: '#FF85A2', // Bubblegum Pink
+  // ---------- 5. FOUR COLOR-GEL LENS FILTERS -----------------------------
+  gels: {
+    coral: {
+      name: 'Coral Sunset',
+      code: 'GEL-01 CORAL',
+      tint: 'rgba(255, 71, 87, 0.24)',
+      accent: '#FF4757',
+      leak: '#FFBE0B',
+      iso: 'ISO 400 · WARM',
     },
-    forest: {
-      name: 'Forest Studio',
-      bg: '#F2F7F1',
-      card: '#FFFFFF',
-      ink: '#102015',
-      accent1: '#14B866',
-      accent2: '#FFB800',
-      accent3: '#1F6E43',
-      accent4: '#FF6B4A',
-      accent5: '#84D9A0',
+    gold: {
+      name: 'Kodak Gold',
+      code: 'GEL-02 GOLD',
+      tint: 'rgba(255, 190, 11, 0.24)',
+      accent: '#FFBE0B',
+      leak: '#FF4757',
+      iso: 'ISO 200 · SUNNY',
     },
-    sunset: {
-      name: 'Backpack Sunset',
-      bg: '#FFF4EC',
-      card: '#FFFFFF',
-      ink: '#1E1114',
-      accent1: '#FF4D2E',
-      accent2: '#FF85A2',
-      accent3: '#FFB800',
-      accent4: '#7A28FF',
-      accent5: '#14B866',
+    cobalt: {
+      name: 'Aegean Cobalt',
+      code: 'GEL-03 COBALT',
+      tint: 'rgba(46, 107, 255, 0.24)',
+      accent: '#2E6BFF',
+      leak: '#06D6A0',
+      iso: 'ISO 800 · CINEMA',
     },
-    midnight: {
-      name: 'Night Zine',
-      bg: '#161426',
-      card: '#221F38',
-      ink: '#FAF6EE',
-      accent1: '#FFB800',
-      accent2: '#FF85A2',
-      accent3: '#14B866',
-      accent4: '#5278FF',
-      accent5: '#FF4D2E',
+    mint: {
+      name: 'Mint Retro',
+      code: 'GEL-04 MINT',
+      tint: 'rgba(6, 214, 160, 0.22)',
+      accent: '#06D6A0',
+      leak: '#A855F7',
+      iso: 'ISO 400 · FRESH',
     },
   },
+
+  // ---------- 6. FIVE AIMABLE SCENES INSIDE THE VIEWFINDER ---------------
+  scenes: [
+    {
+      id: 'origin',
+      shortTitle: 'Düzce → İzmir',
+      tag: 'SCENE 01 · ORIGIN & UNI',
+      caption: 'Düzce to İzmir · 2023 YKS Sözel #4,185 · Yaşar Univ. New Media (3rd Year)',
+      secretNote: 'Started in Düzce, ranked 4,185th in YKS Sözel (2023), now a 3rd-year New Media & Communication student in İzmir!',
+      bgA: '#1B4332',
+      bgB: '#2E6BFF',
+      accent: '#FFBE0B',
+    },
+    {
+      id: 'experience',
+      shortTitle: '2 Internships + Freelance',
+      tag: 'SCENE 02 · EXPERIENCE',
+      caption: 'National Internship Program + 2nd Internship & Freelance Design Projects',
+      secretNote: 'Completed one internship via Ulusal Staj Programı, a second through my own network, plus freelance creative works!',
+      bgA: '#3A0CA3',
+      bgB: '#FF4757',
+      accent: '#06D6A0',
+    },
+    {
+      id: 'cinema',
+      shortTitle: 'Photography & Cinema',
+      tag: 'SCENE 03 · PASSIONS',
+      caption: 'Capturing everyday moments on camera, watching films & colorful design',
+      secretNote: 'Photography, watching films, and bold colorful visual storytelling are what energize every project I make.',
+      bgA: '#B5174E',
+      bgB: '#FFBE0B',
+      accent: '#FBF7F0',
+    },
+    {
+      id: 'spatial',
+      shortTitle: 'Spatial Resonator',
+      tag: 'SCENE 04 · NMED 3203',
+      caption: 'Assignment 1 · 8×8 Musical Sequencer shaped by window size & room light',
+      secretNote: 'My NMED 3203 interactive sound app (/premise-remix/) combines Context × Feedback in an 8×8 grid!',
+      bgA: '#141B41',
+      bgB: '#06D6A0',
+      accent: '#FF4757',
+    },
+    {
+      id: 'erasmus',
+      shortTitle: 'Erasmus Dream',
+      tag: 'SCENE 05 · NEXT STOP',
+      caption: 'My nearest dream: Travelling Europe on Erasmus with my camera in hand!',
+      secretNote: 'Next chapter on my film roll: going on Erasmus, exploring new cities, and shooting every street in vibrant color!',
+      bgA: '#004E89',
+      bgB: '#FF6B6B',
+      accent: '#FFBE0B',
+    },
+  ],
 };

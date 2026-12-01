@@ -1,14 +1,14 @@
 /* =========================================================================
-   ESMA ŞİMAL ALTINDAĞ · LIVING COLLAGE STUDIO · RULES.JS
+   ŞİMAL ALTINDAĞ · COLORFUL ANALOG CAMERA & POLAROID STUDIO · RULES.JS
    -------------------------------------------------------------------------
    NMED 3203 – Assignment 2: Premise Synthesis
    Combines three premises from the IMA Lab into one interdependent promise:
-     1) AGENCY (Premise 01)      → visitor stamps cutouts, drags stickers,
-                                   switches palettes, & filters/reorders cards
-     2) TEMPORALITY (Premise 04) → dwell time & bloom actions grow the
-                                   Forest & Travel Collage Journal (0%→100%)
-     3) RECIPROCITY (Premise 02) → studio observes how visitor interacts &
-                                   stamps a personalized Contact Postcard
+     1) AGENCY (Premise 01)      → aim viewfinder, switch color-gel filters,
+                                   press shutter to eject Polaroids, filter slides
+     2) TEMPORALITY (Premise 04) → each Polaroid chemically develops from pale
+                                   film (0%) to vivid full color (100%) over time
+     3) RECIPROCITY (Premise 02) → camera reads which scenes & gels you shot
+                                   and prints a custom Film Lab Receipt in Contact
    ========================================================================= */
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -16,107 +16,116 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const RULES = {
 
   // -----------------------------------------------------------------------
-  // PREMISE 01 · AGENCY — Rate-limit check, cutout motion & portfolio filter
+  // PREMISE 01 · AGENCY — Shutter rate-limit, active scene & slide filter
   // -----------------------------------------------------------------------
-  canPerformAction(nowMs, lastActionMs) {
-    const cd = CONFIG.limits.actionCooldownMs;
+  canSnap(nowMs, lastSnapMs) {
+    const cd = CONFIG.limits.shutterCooldownMs;
     if (cd <= 0) return { ok: true, waitMs: 0 };
-    const elapsed = nowMs - lastActionMs;
+    const elapsed = nowMs - lastSnapMs;
     if (elapsed >= cd) return { ok: true, waitMs: 0 };
     return { ok: false, waitMs: cd - elapsed };
   },
 
-  cutoutVelocityMultiplier(bloomRatio) {
-    // Cutouts drift gently at start and gain lively energy as the collage blooms
-    return CONFIG.agency.cutoutDriftSpeed * lerp(0.8, 1.35, bloomRatio);
+  sceneIndexAtPan(panNorm) {
+    const count = CONFIG.scenes.length;
+    return clamp(Math.floor(clamp(panNorm, 0, 0.9999) * count), 0, count - 1);
   },
 
-  filterMatchesCard(activeFilter, cardCategory) {
+  slideMatchesFilter(activeFilter, cardCategory) {
     if (!activeFilter || activeFilter === 'all') return true;
     return cardCategory === activeFilter;
   },
 
   // -----------------------------------------------------------------------
-  // PREMISE 04 · TEMPORALITY — Forest & Travel Journal Bloom Over Time
+  // PREMISE 04 · TEMPORALITY — Polaroid Chemical Development (0% -> 100%)
   // -----------------------------------------------------------------------
-  bloomRatio(elapsedSec) {
-    const full = Math.max(1, CONFIG.temporality.fullBloomSeconds);
-    return clamp(elapsedSec / full, 0, 1);
+  developmentRatio(ageSec) {
+    const total = Math.max(1, CONFIG.temporality.developSeconds);
+    return clamp(ageSec / total, 0, 1);
   },
 
-  bloomStage(ratio) {
-    const t = CONFIG.temporality;
-    if (ratio < t.stage1Threshold) {
+  polaroidCssFilter(devRatio) {
+    // 0% = freshly ejected pale/hazy film; 100% = crisp, vibrant full color!
+    const blurPx = lerp(7.5, 0, devRatio).toFixed(1);
+    const brightPct = Math.round(lerp(172, 102, devRatio));
+    const contrastPct = Math.round(lerp(48, 108, devRatio));
+    const satPct = Math.round(lerp(22, 118, devRatio));
+    const sepiaPct = Math.round(lerp(55, 0, devRatio));
+    return `blur(${blurPx}px) brightness(${brightPct}%) contrast(${contrastPct}%) saturate(${satPct}%) sepia(${sepiaPct}%)`;
+  },
+
+  captionOpacity(devRatio) {
+    const start = CONFIG.temporality.captionRevealAt;
+    if (devRatio < start) return 0.15;
+    return clamp((devRatio - start) / Math.max(0.05, 1 - start), 0.15, 1);
+  },
+
+  // -----------------------------------------------------------------------
+  // PREMISE 02 · RECIPROCITY — Custom Film Lab Receipt & Studio Dialogue
+  // -----------------------------------------------------------------------
+  dominantScene(sceneCounts) {
+    let bestId = null;
+    let bestCount = 0;
+    Object.keys(sceneCounts).forEach((id) => {
+      if (sceneCounts[id] > bestCount) {
+        bestCount = sceneCounts[id];
+        bestId = id;
+      }
+    });
+    return bestCount > 0 ? bestId : null;
+  },
+
+  reciprocityProfile(state) {
+    const totalShots = state.polaroids.length;
+    const developedCount = state.polaroids.filter((p) => RULES.developmentRatio(p.ageSec) >= 0.95).length;
+    const gel = CONFIG.gels[state.activeGel] || CONFIG.gels.coral;
+    const fav = RULES.dominantScene(state.sceneCounts);
+
+    if (fav === 'erasmus') {
       return {
-        index: 1,
-        badge: 'STAGE 1/3 · PAPER SEED',
-        title: 'First Encounter · Fresh Paper Cutouts',
-        note: 'Stay a little longer—or click [🌱 Bloom Time +5s]—to watch my forest studio journal sprout new botanical layers.',
+        badge: '✈ ERASMUS & TRAVEL EXPLORER',
+        hudLine: `You snapped my Erasmus Dream with ${gel.name} (${totalShots} shots, ${developedCount} developed). Your Film Lab Receipt in Contact is ready!`,
+        receiptTitle: 'FILM LAB PROFILE: ERASMUS DREAMER',
+        emailDraft: `Hi Şimal! I snapped a Polaroid of your Erasmus Dream with the ${gel.name} lens filter on your camera portfolio. Let’s talk travel, photography & creative projects!`,
       };
     }
-    if (ratio < t.stage2Threshold) {
+    if (fav === 'spatial') {
       return {
-        index: 2,
-        badge: 'STAGE 2/3 · SPROUTING ZINE',
-        title: 'Growing Collage · Travel & Studio Layers Active',
-        note: 'The collage is blooming! Keep exploring or stamp more cutouts to reach 85% and unlock my secret Forest Studio note.',
+        badge: '♪ INTERACTIVE CODE SHOOTER',
+        hudLine: `You photographed Spatial Resonator with ${gel.name} (${totalShots} shots). I printed an Interactive Media Film Lab Receipt in Contact!`,
+        receiptTitle: 'FILM LAB PROFILE: INTERACTIVE MEDIA HUNTER',
+        emailDraft: `Hi Şimal! I snapped your Spatial Resonator scene with the ${gel.name} filter and explored your NMED 3203 work. I’d love to connect!`,
+      };
+    }
+    if (fav === 'cinema') {
+      return {
+        badge: '🎬 CINEMA & 35MM LOVER',
+        hudLine: `You framed my Photography & Cinema world using ${gel.name} (${totalShots} shots). Check your custom Film Lab Receipt below!`,
+        receiptTitle: 'FILM LAB PROFILE: CINEMA & 35MM KINDRED SPIRIT',
+        emailDraft: `Hi Şimal! I loved photographing your Cinema & 35mm scene using the ${gel.name} gel filter. Let’s trade film recommendations and photography stories!`,
+      };
+    }
+    if (fav === 'experience') {
+      return {
+        badge: '★ INTERNSHIP & FREELANCE SCOUT',
+        hudLine: `You focused on my 2 Internships & Freelance journey with ${gel.name} (${totalShots} shots). Your Film Lab Receipt in Contact is customized!`,
+        receiptTitle: 'FILM LAB PROFILE: CREATIVE COLLABORATOR',
+        emailDraft: `Hi Şimal! I explored your internships (Ulusal Staj Programı + studio work) and freelance path through your camera viewfinder and would love to reach out.`,
+      };
+    }
+    if (fav === 'origin') {
+      return {
+        badge: '◉ DÜZCE → İZMİR STORYTELLER',
+        hudLine: `You captured my Düzce → Yaşar University (#4,185 YKS) story with ${gel.name} (${totalShots} shots)!`,
+        receiptTitle: 'FILM LAB PROFILE: STORY COLLECTOR',
+        emailDraft: `Hi Şimal! I loved snapping your Düzce to İzmir Yaşar University story through your colorful camera viewfinder.`,
       };
     }
     return {
-      index: 3,
-      badge: 'STAGE 3/3 · FULL FOREST BLOOM',
-      title: '100% Forest Studio Unlocked!',
-      note: '🌲 Secret Note Unlocked: “My biggest dream is to travel the world with one backpack and run my own communication studio from a house in the middle of a forest—thank you for spending time in my world!”',
-    };
-  },
-
-  // -----------------------------------------------------------------------
-  // PREMISE 02 · RECIPROCITY — Studio notices visitor style & replies
-  // -----------------------------------------------------------------------
-  visitorArchetype(counts) {
-    const entries = [
-      ['maker', counts.maker || 0],
-      ['explorer', counts.explorer || 0],
-      ['story', counts.story || 0],
-    ];
-    entries.sort((a, b) => b[1] - a[1]);
-    if (entries[0][1] < CONFIG.reciprocity.memoryThreshold) return 'newcomer';
-    return entries[0][0];
-  },
-
-  dialogueReply(state) {
-    const pct = Math.round(RULES.bloomRatio(state.bloomSec) * 100);
-    const kind = RULES.visitorArchetype(state.counts);
-
-    if (kind === 'maker') {
-      return {
-        tag: 'RECIPROCITY · CO-COLLAGE ARTIST',
-        whisper: `You stamped & rearranged ${state.counts.maker} collage pieces on my wall (${pct}% bloomed)! I stamped your Contact Postcard below as a Co-Collage Artist.`,
-        stampTitle: '★ STAMPED: CO-COLLAGE MAKER',
-        postcardText: 'Hi Şimal! I had fun stamping paper cutouts and remixing stickers on your Living Collage Wall. Let’s create something together!',
-      };
-    }
-    if (kind === 'explorer') {
-      return {
-        tag: 'RECIPROCITY · PROJECT & CODE EXPLORER',
-        whisper: `You explored my NMED 3203 projects & Spatial Resonator (${pct}% bloomed)! I stamped your Contact Postcard below for Interactive Media.`,
-        stampTitle: '★ STAMPED: INTERACTIVE MEDIA EXPLORER',
-        postcardText: 'Hi Şimal! I explored Spatial Resonator (/premise-remix/) and your portfolio cards. I’d love to talk about interactive media and design!',
-      };
-    }
-    if (kind === 'story') {
-      return {
-        tag: 'RECIPROCITY · STORY & FOREST FRIEND',
-        whisper: `You explored my journey from Düzce to Yaşar University (YKS #4,185) and my forest-house dream (${pct}% bloomed)! Check your custom Postcard below.`,
-        stampTitle: '★ STAMPED: FOREST & BACKPACK FRIEND',
-        postcardText: 'Hi Şimal! Reading your story from Düzce to Yaşar University New Media and your one-backpack forest studio dream really resonated with me!',
-      };
-    }
-    return {
-      tag: 'PROMISE · AGENCY × TEMPORALITY × RECIPROCITY',
-      whisper: `Welcome! Stamp cutouts on my collage canvas, drag paper stickers, or switch mood palettes (${pct}% bloomed)—this studio remembers what you touch.`,
-      stampTitle: '★ STAMPED: FIRST ENCOUNTER VISITOR',
-      postcardText: 'Hi Şimal! I just visited your interactive risograph collage portfolio and wanted to say hello.',
+      badge: '◉ VIEWFINDER READY · AIM & SNAP',
+      hudLine: `Aim the colorful camera viewfinder across my 5 life scenes, pick a lens gel (${gel.name}), and press [◉ SNAP] to eject a developing Polaroid!`,
+      receiptTitle: 'FILM LAB PROFILE: FIRST-TIME VISITOR',
+      emailDraft: 'Hi Şimal! I just visited your Colorful Analog Camera & Polaroid portfolio and wanted to say hello.',
     };
   },
 };

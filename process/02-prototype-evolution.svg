@@ -1,53 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 540" width="1100" height="540" font-family="'Plus Jakarta Sans', system-ui, sans-serif">
-  <rect width="1100" height="540" fill="#FAF6EE"/>
-  <rect x="18" y="18" width="1064" height="504" rx="16" fill="none" stroke="#141210" stroke-width="3.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520" font-family="'Plus Jakarta Sans', system-ui, sans-serif">
+  <rect width="1100" height="520" fill="#FBF7F0"/>
+  <rect x="18" y="18" width="1064" height="484" rx="18" fill="none" stroke="#181414" stroke-width="3.5"/>
 
-  <text x="44" y="56" font-size="22" font-weight="900" fill="#141210">PROTOTYPE EVOLUTION · FROM STATIC COLLAGE SKETCH TO LIVING INTERACTIVE WALL</text>
-  <text x="44" y="80" font-size="14" font-weight="700" fill="#2454FF">Comparing my early static portfolio layout (Before) with the rule-driven Assignment 2 system (After)</text>
+  <text x="44" y="56" font-size="22" font-weight="900" fill="#181414">DESIGN EVOLUTION · WHY I REPLACED GENERIC CARDS WITH AN ANALOG CAMERA STUDIO</text>
+  <text x="44" y="80" font-size="14" font-weight="700" fill="#2E6BFF">Early layout sketches vs. Final interactive Camera Viewfinder &amp; Polaroid Ejection system</text>
 
-  <!-- BEFORE: EARLY STATIC SKETCH -->
+  <!-- BEFORE -->
   <g transform="translate(44, 108)">
-    <rect x="0" y="0" width="475" height="384" rx="14" fill="#EFE9DC" stroke="#141210" stroke-width="3"/>
-    <rect x="0" y="0" width="475" height="38" rx="14" fill="#141210"/>
-    <text x="18" y="25" font-size="13.5" font-weight="900" fill="#FFB800">EARLY PROTOTYPE (V1) · STATIC COLLAGE SLIDES</text>
+    <rect width="475" height="364" rx="16" fill="#EFE9DE" stroke="#181414" stroke-width="3"/>
+    <rect width="475" height="38" rx="16" fill="#181414"/>
+    <text x="18" y="25" font-size="13.5" font-weight="900" fill="#FFBE0B">EARLY ITERATION (V1) · STANDARD BOXED LAYOUT</text>
 
-    <rect x="24" y="58" width="427" height="125" rx="10" fill="#fff" stroke="#141210" stroke-width="2" stroke-dasharray="6 4"/>
-    <text x="42" y="86" font-size="14" font-weight="800" fill="#141210">1. Static Hero &amp; Fixed Cards</text>
-    <text x="42" y="110" font-size="12" fill="#444">• Collage shapes and stickers could only be looked at, not moved.</text>
-    <text x="42" y="132" font-size="12" fill="#444">• No change over visit duration (0s and 60s looked identical).</text>
-    <text x="42" y="154" font-size="12" fill="#444">• Contact section was a silent form that ignored visitor behaviour.</text>
+    <rect x="24" y="56" width="427" height="122" rx="10" fill="#FFFFFF" stroke="#181414" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="40" y="84" font-size="14" font-weight="800" fill="#181414">Problems With Early Draft:</text>
+    <text x="40" y="108" font-size="12" fill="#333">• Felt like a generic card grid rather than a personal world.</text>
+    <text x="40" y="130" font-size="12" fill="#333">• Did not turn my passion for photography &amp; cinema into a metaphor.</text>
+    <text x="40" y="152" font-size="12" fill="#333">• Interaction felt like decoration instead of an authentic promise.</text>
 
-    <rect x="24" y="202" width="427" height="156" rx="10" fill="#fff" stroke="#141210" stroke-width="2"/>
-    <text x="42" y="230" font-size="14" font-weight="800" fill="#FF4D2E">What Peer Testing Revealed:</text>
-    <text x="42" y="254" font-size="12" fill="#222">When a friend tested the early version without explanation, she tried</text>
-    <text x="42" y="274" font-size="12" fill="#222">to drag the collage stickers and click the background cutouts, then</text>
-    <text x="42" y="294" font-size="12" fill="#222">asked: “Does the page notice what I click?” That observation led me</text>
-    <text x="42" y="314" font-size="12" fill="#222">to connect p5.js stamping, the Forest Bloom timer, and the Reciprocity</text>
-    <text x="42" y="334" font-size="12" fill="#222">Postcard into one continuous loop.</text>
+    <rect x="24" y="196" width="427" height="146" rx="10" fill="#FFFFFF" stroke="#181414" stroke-width="2"/>
+    <text x="40" y="224" font-size="14" font-weight="800" fill="#FF4757">Peer Testing Insight (Refine Phase):</text>
+    <text x="40" y="248" font-size="12" fill="#222">When a classmate tried my camera prototype without instructions,</text>
+    <text x="40" y="268" font-size="12" fill="#222">she snapped a Polaroid right away—but didn't realize at first that</text>
+    <text x="40" y="288" font-size="12" fill="#222">the white print was slowly developing over time. Adding the live</text>
+    <text x="40" y="308" font-size="12" fill="#222">“Developing 0% → 100%” badge and “Shake to Develop” click</text>
+    <text x="40" y="328" font-size="12" fill="#222">gesture made the temporal rule instantly readable and joyful.</text>
   </g>
 
-  <!-- ARROW -->
-  <text x="536" y="305" font-size="34" font-weight="900" fill="#FF4D2E">⇒</text>
+  <text x="536" y="295" font-size="34" font-weight="900" fill="#FF4757">⇒</text>
 
-  <!-- AFTER: FINAL INTERACTIVE SYSTEM -->
+  <!-- AFTER -->
   <g transform="translate(581, 108)">
-    <rect x="0" y="0" width="475" height="384" rx="14" fill="#FFF8E8" stroke="#141210" stroke-width="3"/>
-    <rect x="0" y="0" width="475" height="38" rx="14" fill="#14B866" stroke="#141210" stroke-width="3"/>
-    <text x="18" y="25" font-size="13.5" font-weight="900" fill="#141210">FINAL SYSTEM (V2) · LIVING RISOGRAPH COLLAGE STUDIO</text>
+    <rect width="475" height="364" rx="16" fill="#FFF7E6" stroke="#181414" stroke-width="3"/>
+    <rect width="475" height="38" rx="16" fill="#06D6A0" stroke="#181414" stroke-width="3"/>
+    <text x="18" y="25" font-size="13.5" font-weight="900" fill="#181414">FINAL VERSION (V2) · COLORFUL ANALOG CAMERA STUDIO</text>
 
-    <rect x="24" y="58" width="427" height="92" rx="10" fill="#fff" stroke="#141210" stroke-width="2.5"/>
-    <text x="40" y="82" font-size="13.5" font-weight="900" fill="#FF4D2E">✦ Agency (p5.js + GSAP + Keyboard Alternatives)</text>
-    <text x="40" y="104" font-size="12" fill="#222">Click canvas or press [Space] to stamp cutouts, drag 6 paper stickers,</text>
-    <text x="40" y="124" font-size="12" fill="#222">switch 4 risograph palettes, and filter/reorder project cards.</text>
+    <rect x="24" y="56" width="427" height="86" rx="10" fill="#FFFFFF" stroke="#181414" stroke-width="2.5"/>
+    <text x="40" y="80" font-size="13.5" font-weight="900" fill="#FF4757">◉ Live p5.js Viewfinder + Real Canvas Polaroid Capture</text>
+    <text x="40" y="102" font-size="12" fill="#222">Pan across 5 illustrated scenes of my life, switch 4 color-gel lenses,</text>
+    <text x="40" y="122" font-size="12" fill="#222">and press Shutter to eject a real Polaroid snapshot via GSAP.</text>
 
-    <rect x="24" y="164" width="427" height="92" rx="10" fill="#fff" stroke="#141210" stroke-width="2.5"/>
-    <text x="40" y="188" font-size="13.5" font-weight="900" fill="#14B866">✦ Temporality (Forest &amp; Backpack Bloom Timer)</text>
-    <text x="40" y="210" font-size="12" fill="#222">As visit time passes (or via [🌱 Bloom +5s / T]), botanical collage leaves</text>
-    <text x="40" y="230" font-size="12" fill="#222">grow across 3 stages and unlock my secret forest-house studio note.</text>
+    <rect x="24" y="156" width="427" height="86" rx="10" fill="#FFFFFF" stroke="#181414" stroke-width="2.5"/>
+    <text x="40" y="180" font-size="13.5" font-weight="900" fill="#06D6A0">⏳ Chemical Polaroid Development Over Time</text>
+    <text x="40" y="202" font-size="12" fill="#222">Prints emerge pale/blurred (0%) and sharpen into vivid color over 16s</text>
+    <text x="40" y="222" font-size="12" fill="#222">(or faster when shaken), revealing a handwritten note on the chin.</text>
 
-    <rect x="24" y="270" width="427" height="92" rx="10" fill="#fff" stroke="#141210" stroke-width="2.5"/>
-    <text x="40" y="294" font-size="13.5" font-weight="900" fill="#2454FF">✦ Reciprocity (Studio Dialogue &amp; Custom Postcard Stamp)</text>
-    <text x="40" y="316" font-size="12" fill="#222">RULES.dialogueReply tracks visitor style (Maker, Explorer, Storyteller)</text>
-    <text x="40" y="336" font-size="12" fill="#222">and stamps the Contact Postcard with a matching badge &amp; message.</text>
+    <rect x="24" y="256" width="427" height="86" rx="10" fill="#FFFFFF" stroke="#181414" stroke-width="2.5"/>
+    <text x="40" y="280" font-size="13.5" font-weight="900" fill="#2E6BFF">✉ Reciprocity Film Lab Receipt in Contact</text>
+    <text x="40" y="302" font-size="12" fill="#222">The Contact section reads your developed Polaroids &amp; favorite gel</text>
+    <text x="40" y="322" font-size="12" fill="#222">filter, printing a personalized photographer badge and email draft.</text>
   </g>
 </svg>

@@ -1,22 +1,22 @@
-# Process Outputs — Designing the Living Risograph Collage Studio
+# Process Outputs — Designing Şimal’s Colorful Analog Camera & Polaroid Studio
 
-**Student:** Esma Şimal Altındağ (`@altindagsimal`)  
+**Student:** Şimal Altındağ (`@altindagsimal`)  
 **Course:** NMED 3203 – Interactive Media Applications (Assignment 2)
 
-This folder documents the information architecture, wireframes, and prototype evolution of my personal website (`altindagsimal.github.io`).
+This folder documents the wireframe, information architecture, and iterative prototype decisions behind my personal website (`altindagsimal.github.io`).
 
 ---
 
 ## 1. Information Architecture, Wireframe & Interaction Flow
 
-![Wireframe and Information Architecture](./01-wireframe-architecture.svg)
+![Wireframe and Camera Interaction Architecture](./01-wireframe-camera-flow.svg)
 
-**Caption:** I created this wireframe and flow diagram to plan how all six required sections (*Header & Navigation, Hero, About, Portfolio / Projects, Contact, Footer*) connect through one shared interaction promise. Rather than isolating an effect inside the hero, I designed a dependency chain across three premises: visitor actions on the collage board and project cards (**Agency**) combine with visit duration in the Forest & Travel Bloom timer (**Temporality**) to drive the live Studio Dialogue bar and custom Contact Postcard stamp (**Reciprocity**).
+**Caption:** I created this wireframe and flow diagram to design a single world metaphor—a colorful analog camera and Polaroid studio—that unites all six required sections (*Header & Navigation, Hero Viewfinder, About Contact Sheet, Portfolio Light-Table, Contact Film Lab, Footer*). Visitor actions inside the viewfinder and shutter (**Agency**) produce physical Polaroid prints that chemically develop over time (**Temporality**), which in turn generate a personalized Film Lab Receipt and conversation prompt in the Contact section (**Reciprocity**).
 
 ---
 
-## 2. Prototype Evolution — From Static Collage to Interactive System
+## 2. Prototype Evolution & Peer Testing Findings
 
 ![Prototype Evolution Diagram](./02-prototype-evolution.svg)
 
-**Caption:** My early layout treated collage stickers, botanical cutouts, and project cards as static illustrations. When I tested the early prototype with a friend without explanation, she immediately tried to drag the paper stickers and click the canvas shapes, then asked whether the page remembered what she clicked. Based on this observation, I added the **p5.js** interactive collage stamping canvas, **GSAP** draggable stickers and mood-palette switcher, the visible **Forest Bloom Timer** (`0% → 100%`) with a manual `[🌱 Bloom +5s]` button, and the **Reciprocity Postcard** that dynamically stamps a custom badge onto the Contact section based on what the visitor explored most.
+**Caption:** My first draft used a standard boxed card layout that felt disconnected from my real interests in photography, cinema, travel, and colorful design. I rebuilt the entire site around a live **p5.js** camera viewfinder and **GSAP** Polaroid ejection slot. When a classmate tested the new prototype without explanation, she snapped a Polaroid right away but did not immediately notice that the hazy print was developing over time. Adding the live `Developing 0% → 100%` badge and the **Shake to Develop (`[S]`)** gesture made the temporal rule intuitive and rewarding.
