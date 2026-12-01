@@ -527,44 +527,52 @@
   window.toggleCodeWin = toggleCodeWin;
 
   // ---------------------------------------------------------------------
-  // 4B. PHOTO GALLERY LIGHTBOX & CLICKABLE PROJECT MODALS
+  // 4B. MULTI-COLLECTION LIGHTBOX (FREELANCE + CAMPAIGNS + PHOTOGRAPHY)
   // ---------------------------------------------------------------------
-  const PHOTO_GALLERY = [
-    { src: 'assets/photos/photo-01-street-portrait.jpg', title: '01 · Street Portrait (B&W)', desc: 'Black-and-white candid street portrait' },
-    { src: 'assets/photos/photo-02-canon-graffiti.jpg', title: '02 · Behind the Lens', desc: 'Portrait with DSLR camera & street graffiti' },
-    { src: 'assets/photos/photo-03-flower-market.jpg', title: '03 · Street Florist Diptych', desc: 'Colorful flower buckets & sunlit white daisies' },
-    { src: 'assets/photos/photo-04-analog-lightleak.jpg', title: '04 · 35mm Light Leak', desc: 'Analog film frame with warm light leak' },
-    { src: 'assets/photos/photo-05-mirror-film.jpg', title: '05 · Mirror Film Study', desc: 'Soft-focus 35mm analog mirror portrait' },
-    { src: 'assets/photos/photo-06-eye-triptych.jpg', title: '06 · Eye Triptych (B&W)', desc: 'Three-frame black-and-white close-up sequence' },
-    { src: 'assets/photos/photo-07-garden-film.jpg', title: '07 · Garden in 35mm', desc: 'Warm analog film photograph in the garden' },
-  ];
-
-  const PROJECT_DETAILS = {
-    freelance: {
-      img: 'assets/slide-freelance.svg',
-      tag: 'Internships & Freelance',
-      title: 'Freelance & Visual Design',
-      desc: 'This section showcases my experience from two internships—one through the National Internship Program (Ulusal Staj Programı) and another via an independent channel—alongside freelance visual communication work. Detailed case studies and links can be added here anytime.',
-      actionText: 'Ask About Collaborations',
-      actionHref: '#contact',
-    },
-    upcoming: {
-      img: 'assets/slide-upcoming.svg',
-      tag: 'NMED 3203 · Coming Soon',
-      title: 'Upcoming Interactive Project',
-      desc: 'This card is reserved for my next NMED 3203 interactive media application and creative coding experiments at İzmir Yaşar University. Stay tuned or explore Spatial Resonator live right now!',
-      actionText: 'Open Spatial Resonator ↗',
-      actionHref: './premise-remix/index.html',
-      external: true,
-    },
+  const GALLERIES = {
+    freelance: [
+      { src: 'assets/freelance/01-baglum-campaign.jpg', title: 'Bağlum Öğretmenleri · Yeni Okullar, Yeni Bağlar', desc: 'Social media community campaign poster' },
+      { src: 'assets/freelance/02-baglum-logo.jpg', title: 'Bağlum Öğretmenleri · Logo Design', desc: 'Geometric brand identity emblem' },
+      { src: 'assets/freelance/03-ugr-breakbulk-post.jpg', title: 'UGR · BreakBulk Middle East 2026 (Post)', desc: 'Dubai World Trade Center event announcement' },
+      { src: 'assets/freelance/04-ugr-breakbulk-banner.jpg', title: 'UGR · BreakBulk Middle East 2026 (Banner)', desc: 'Wide web & social banner adaptation' },
+      { src: 'assets/freelance/05-bilisim-haftasi.jpg', title: '1–7 Mayıs Bilişim Haftası', desc: 'Düzce İl Millî Eğitim Müdürlüğü · Campaign visual' },
+      { src: 'assets/freelance/06-muzeler-haftasi.jpg', title: '18–24 Mayıs Müzeler Haftası', desc: 'Düzce İl Millî Eğitim Müdürlüğü · Collage poster' },
+      { src: 'assets/freelance/07-enerji-tasarrufu.jpg', title: '12–18 Ocak Enerji Tasarrufu Haftası', desc: 'Düzce İl Millî Eğitim Müdürlüğü · Temiz Şehir Düzce' },
+      { src: 'assets/freelance/08-istiklal-marsi.jpg', title: '12 Mart İstiklal Marşı’nın Kabulü', desc: 'Düzce İl Millî Eğitim Müdürlüğü · Commemorative poster' },
+      { src: 'assets/freelance/09-afet-riskleri.jpg', title: '13 Ekim Dünya Afet Riskleri Azaltma Günü', desc: 'Düzce İl Millî Eğitim Müdürlüğü · Awareness poster' },
+    ],
+    brand: [
+      { src: 'assets/freelance/01-baglum-campaign.jpg', title: 'Bağlum Öğretmenleri · Yeni Okullar, Yeni Bağlar', desc: 'Social media community campaign poster' },
+      { src: 'assets/freelance/02-baglum-logo.jpg', title: 'Bağlum Öğretmenleri · Logo Design', desc: 'Geometric brand identity emblem' },
+      { src: 'assets/freelance/03-ugr-breakbulk-post.jpg', title: 'UGR · BreakBulk Middle East 2026 (Post)', desc: 'Dubai World Trade Center event announcement' },
+      { src: 'assets/freelance/04-ugr-breakbulk-banner.jpg', title: 'UGR · BreakBulk Middle East 2026 (Banner)', desc: 'Wide web & social banner adaptation' },
+    ],
+    campaigns: [
+      { src: 'assets/freelance/05-bilisim-haftasi.jpg', title: '1–7 Mayıs Bilişim Haftası', desc: 'Düzce İl Millî Eğitim Müdürlüğü · Campaign visual' },
+      { src: 'assets/freelance/06-muzeler-haftasi.jpg', title: '18–24 Mayıs Müzeler Haftası', desc: 'Düzce İl Millî Eğitim Müdürlüğü · Collage poster' },
+      { src: 'assets/freelance/07-enerji-tasarrufu.jpg', title: '12–18 Ocak Enerji Tasarrufu Haftası', desc: 'Düzce İl Millî Eğitim Müdürlüğü · Temiz Şehir Düzce' },
+      { src: 'assets/freelance/08-istiklal-marsi.jpg', title: '12 Mart İstiklal Marşı’nın Kabulü', desc: 'Düzce İl Millî Eğitim Müdürlüğü · Commemorative poster' },
+      { src: 'assets/freelance/09-afet-riskleri.jpg', title: '13 Ekim Dünya Afet Riskleri Azaltma Günü', desc: 'Düzce İl Millî Eğitim Müdürlüğü · Awareness poster' },
+    ],
+    photos: [
+      { src: 'assets/photos/photo-01-street-portrait.jpg', title: '01 · Street Portrait (B&W)', desc: 'Black-and-white candid street portrait' },
+      { src: 'assets/photos/photo-02-canon-graffiti.jpg', title: '02 · Behind the Lens', desc: 'Portrait with DSLR camera & street graffiti' },
+      { src: 'assets/photos/photo-03-flower-market.jpg', title: '03 · Street Florist Diptych', desc: 'Colorful flower buckets & sunlit white daisies' },
+      { src: 'assets/photos/photo-04-analog-lightleak.jpg', title: '04 · 35mm Light Leak', desc: 'Analog film frame with warm light leak' },
+      { src: 'assets/photos/photo-05-mirror-film.jpg', title: '05 · Mirror Film Study', desc: 'Soft-focus 35mm analog mirror portrait' },
+      { src: 'assets/photos/photo-06-eye-triptych.jpg', title: '06 · Eye Triptych (B&W)', desc: 'Three-frame black-and-white close-up sequence' },
+      { src: 'assets/photos/photo-07-garden-film.jpg', title: '07 · Garden in 35mm', desc: 'Warm analog film photograph in the garden' },
+    ],
   };
 
+  let activeGalleryKey = 'freelance';
   let lightboxIdx = 0;
 
-  function renderLightbox(index) {
-    const n = PHOTO_GALLERY.length;
+  function renderLightbox(index, rebuildThumbs = false) {
+    const list = GALLERIES[activeGalleryKey] || GALLERIES.freelance;
+    const n = list.length;
     lightboxIdx = ((index % n) + n) % n;
-    const item = PHOTO_GALLERY[lightboxIdx];
+    const item = list[lightboxIdx];
     if ($('lb-img')) {
       $('lb-img').src = item.src;
       $('lb-img').alt = item.title;
@@ -574,8 +582,9 @@
 
     const thumbs = $('lb-thumbs');
     if (thumbs) {
-      if (thumbs.children.length === 0) {
-        PHOTO_GALLERY.forEach((ph, i) => {
+      if (rebuildThumbs || thumbs.children.length !== n) {
+        thumbs.innerHTML = '';
+        list.forEach((ph, i) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'lb-thumb';
@@ -588,10 +597,12 @@
     }
   }
 
-  function openLightbox(index = 0) {
+  function openLightbox(index = 0, group = 'freelance') {
     const lb = $('photo-lightbox');
     if (!lb) return;
-    renderLightbox(index);
+    const changed = activeGalleryKey !== group;
+    activeGalleryKey = GALLERIES[group] ? group : 'freelance';
+    renderLightbox(index, changed || true);
     lb.hidden = false;
   }
 
@@ -600,27 +611,15 @@
     if (lb) lb.hidden = true;
   }
 
-  function openProjectModal(key) {
-    const info = PROJECT_DETAILS[key];
-    const modal = $('project-modal');
-    if (!info || !modal) return;
-    if ($('pm-img')) { $('pm-img').src = info.img; $('pm-img').alt = info.title; }
-    if ($('pm-tag')) $('pm-tag').textContent = info.tag;
-    if ($('pm-title')) $('pm-title').textContent = info.title;
-    if ($('pm-desc')) $('pm-desc').textContent = info.desc;
-    const act = $('pm-action');
-    if (act) {
-      act.textContent = info.actionText;
-      act.href = info.actionHref;
-      if (info.external) {
-        act.target = '_blank';
-        act.rel = 'noopener';
-      } else {
-        act.removeAttribute('target');
-        act.removeAttribute('rel');
-      }
-    }
-    modal.hidden = false;
+  function switchArchiveTab(tabKey) {
+    const isPhotos = tabKey === 'photos';
+    if ($('archive-freelance')) $('archive-freelance').hidden = isPhotos;
+    if ($('archive-photos')) $('archive-photos').hidden = !isPhotos;
+    document.querySelectorAll('[data-archive-tab]').forEach((btn) => {
+      const on = btn.dataset.archiveTab === tabKey;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
   }
 
   function closeProjectModal() {
@@ -645,32 +644,28 @@
       btn.addEventListener('click', () => applyProjectFilter(btn.dataset.filter));
     });
 
-    // Clickable Photo Tiles & Gallery buttons
+    document.querySelectorAll('[data-archive-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => switchArchiveTab(btn.dataset.archiveTab));
+    });
+
+    // Clickable Gallery Tiles & Buttons
     document.querySelectorAll('[data-open-gallery]').forEach((el) => {
+      if (el.classList.contains('project-card')) return;
       el.addEventListener('click', (e) => {
         e.stopPropagation();
-        openLightbox(Number(el.dataset.openGallery) || 0);
+        openLightbox(Number(el.dataset.openGallery) || 0, el.dataset.galleryGroup || 'freelance');
       });
     });
 
-    // Clickable Project Cards & Detail buttons
+    // Clickable Project Cards
     document.querySelectorAll('.project-card').forEach((card) => {
       card.addEventListener('click', (e) => {
         if (e.target.closest('a, button')) return;
         if (card.dataset.href) {
           window.open(card.dataset.href, '_blank', 'noopener');
         } else if (card.dataset.openGallery !== undefined) {
-          openLightbox(Number(card.dataset.openGallery) || 0);
-        } else if (card.dataset.modal) {
-          openProjectModal(card.dataset.modal);
+          openLightbox(Number(card.dataset.openGallery) || 0, card.dataset.galleryGroup || 'freelance');
         }
-      });
-    });
-
-    document.querySelectorAll('button[data-modal]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openProjectModal(btn.dataset.modal);
       });
     });
 

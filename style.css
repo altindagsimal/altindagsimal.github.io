@@ -927,6 +927,15 @@ body {
   transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
+#archive-freelance .photo-tile {
+  aspect-ratio: 1 / 1;
+}
+
+.photo-tile img.contain-img {
+  object-fit: contain;
+  background: #0F2B46;
+}
+
 .photo-tile:hover,
 .photo-tile:focus-visible {
   transform: translateY(-4px);

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Şimal Altındağ · Personal Portfolio</title>
   <meta name="description" content="Personal portfolio website of Şimal Altındağ (İzmir Yaşar University, New Media &amp; Communication). An interactive analog camera &amp; Polaroid experience built with p5.js and GSAP.">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body id="top">
 
@@ -22,7 +22,7 @@
       <nav class="nav-links" aria-label="Sections">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
-        <a href="#photos">Photos</a>
+        <a href="#photos">Gallery</a>
         <a href="#process">Process</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -179,8 +179,42 @@
             </div>
           </article>
 
-          <!-- CARD 2: PHOTOGRAPHY & FILM ARCHIVE (REAL 7 PHOTOS LIGHTBOX) -->
-          <article class="project-card" data-category="photo" data-open-gallery="0">
+          <!-- CARD 2: FREELANCE BRAND & EVENT DESIGN (4 REAL WORKS) -->
+          <article class="project-card" data-category="design" data-gallery-group="brand" data-open-gallery="0">
+            <div class="project-cover">
+              <img src="assets/freelance/01-baglum-campaign.jpg" alt="Bağlum Öğretmenleri campaign poster by Şimal Altındağ">
+            </div>
+            <div class="project-body">
+              <div>
+                <span class="project-tag">Freelance · Brand &amp; Event Design · 4 Works</span>
+                <h3>Bağlum Öğretmenleri &amp; UGR</h3>
+                <p>Identity logo and community campaign visuals for Bağlum Öğretmenleri alongside BreakBulk Middle East 2026 event banners for United Global Ro-Ro (UGR).</p>
+              </div>
+              <div>
+                <button type="button" class="btn btn-soft" data-gallery-group="brand" data-open-gallery="0">View Designs (4) →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3: INSTITUTIONAL CAMPAIGN POSTERS (5 REAL WORKS) -->
+          <article class="project-card" data-category="design" data-gallery-group="campaigns" data-open-gallery="0">
+            <div class="project-cover">
+              <img src="assets/freelance/06-muzeler-haftasi.jpg" alt="Müzeler Haftası poster for Düzce İl Millî Eğitim Müdürlüğü">
+            </div>
+            <div class="project-body">
+              <div>
+                <span class="project-tag">Visual Communication · 5 Posters</span>
+                <h3>Düzce Provincial Education Campaigns</h3>
+                <p>Social media &amp; awareness poster series for Düzce İl Millî Eğitim Müdürlüğü covering Informatics Week, Museums Week, Energy Saving, 12 March, and Disaster Risk Reduction.</p>
+              </div>
+              <div>
+                <button type="button" class="btn btn-soft" data-gallery-group="campaigns" data-open-gallery="0">View Posters (5) →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 4: PHOTOGRAPHY & FILM ARCHIVE (7 REAL PHOTOS) -->
+          <article class="project-card" data-category="photo" data-gallery-group="photos" data-open-gallery="0">
             <div class="project-cover">
               <img src="assets/photos/photo-07-garden-film.jpg" alt="Analog 35mm garden photography by Şimal Altındağ">
             </div>
@@ -188,44 +222,10 @@
               <div>
                 <span class="project-tag">Photography &amp; Analog Film · 7 Shots</span>
                 <h3>Photography &amp; Film Archive</h3>
-                <p>A curated selection of my own street portraits, 35mm analog film frames, light leaks, and black-and-white visual studies.</p>
+                <p>A curated selection of my own street portraits, 35mm analog film frames, warm light leaks, and black-and-white visual studies.</p>
               </div>
               <div>
-                <button type="button" class="btn btn-soft" data-open-gallery="0">Open Photo Gallery (7) →</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- CARD 3: FREELANCE & VISUAL DESIGN -->
-          <article class="project-card" data-category="design" data-modal="freelance">
-            <div class="project-cover">
-              <img src="assets/slide-freelance.svg" alt="Freelance and Visual Design showcase">
-            </div>
-            <div class="project-body">
-              <div>
-                <span class="project-tag">Internships &amp; Freelance</span>
-                <h3>Freelance &amp; Visual Design</h3>
-                <p>Visual communication and digital media work from my two internships and independent freelance projects.</p>
-              </div>
-              <div>
-                <button type="button" class="btn btn-soft" data-modal="freelance">View Overview →</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- CARD 4: UPCOMING INTERACTIVE PROJECT -->
-          <article class="project-card" data-category="interactive" data-modal="upcoming">
-            <div class="project-cover">
-              <img src="assets/slide-upcoming.svg" alt="Upcoming NMED 3203 project slot">
-            </div>
-            <div class="project-body">
-              <div>
-                <span class="project-tag">NMED 3203 · Coming Soon</span>
-                <h3>Upcoming Interactive Project</h3>
-                <p>Reserved space for my next interactive media application and creative coding experiments.</p>
-              </div>
-              <div>
-                <button type="button" class="btn btn-soft" data-modal="upcoming">View Details →</button>
+                <button type="button" class="btn btn-soft" data-gallery-group="photos" data-open-gallery="0">Open Photo Gallery (7) →</button>
               </div>
             </div>
           </article>
@@ -234,44 +234,89 @@
     </section>
 
     <!-- ===================================================================
-         PHOTOGRAPHY GALLERY (ALL 7 REAL PHOTOS — CLICK ANY TO OPEN FULLSCREEN)
+         VISUAL GALLERY (TABBED: 9 FREELANCE WORKS + 7 PHOTOGRAPHS)
          =================================================================== -->
     <section id="photos" class="section" aria-labelledby="photos-heading">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">02B · My Photography</span>
-            <h2 id="photos-heading" class="section-title">Frames Through My Lens</h2>
+            <span class="eyebrow">02B · Visual Archive</span>
+            <h2 id="photos-heading" class="section-title">Design Works &amp; Photography</h2>
           </div>
-          <span class="shelf-hint">Click any photograph to view full screen</span>
+
+          <div class="filter-row" role="group" aria-label="Switch visual archive tab">
+            <button type="button" class="filter-tab active" data-archive-tab="freelance" aria-pressed="true">Freelance &amp; Design (9)</button>
+            <button type="button" class="filter-tab" data-archive-tab="photos" aria-pressed="false">Photography (7)</button>
+          </div>
         </div>
 
-        <div class="photo-grid" id="photo-grid">
-          <button type="button" class="photo-tile" data-open-gallery="0">
+        <!-- TAB 1: FREELANCE & DESIGN (9 REAL WORKS) -->
+        <div class="photo-grid" id="archive-freelance">
+          <button type="button" class="photo-tile" data-gallery-group="freelance" data-open-gallery="0">
+            <img src="assets/freelance/01-baglum-campaign.jpg" alt="Bağlum Öğretmenleri Yeni Okullar Yeni Bağlar poster">
+            <span class="photo-tile-caption">Bağlum Öğretmenleri · Campaign</span>
+          </button>
+          <button type="button" class="photo-tile" data-gallery-group="freelance" data-open-gallery="1">
+            <img src="assets/freelance/02-baglum-logo.jpg" alt="Bağlum Öğretmenleri logo design">
+            <span class="photo-tile-caption">Bağlum Öğretmenleri · Logo</span>
+          </button>
+          <button type="button" class="photo-tile" data-gallery-group="freelance" data-open-gallery="2">
+            <img src="assets/freelance/03-ugr-breakbulk-post.jpg" alt="UGR BreakBulk Middle East 2026 event post">
+            <span class="photo-tile-caption">UGR · BreakBulk 2026 Post</span>
+          </button>
+          <button type="button" class="photo-tile" data-gallery-group="freelance" data-open-gallery="3">
+            <img class="contain-img" src="assets/freelance/04-ugr-breakbulk-banner.jpg" alt="UGR BreakBulk Middle East 2026 wide banner">
+            <span class="photo-tile-caption">UGR · BreakBulk Banner</span>
+          </button>
+          <button type="button" class="photo-tile" data-gallery-group="freelance" data-open-gallery="4">
+            <img src="assets/freelance/05-bilisim-haftasi.jpg" alt="Düzce İl MEM Bilişim Haftası poster">
+            <span class="photo-tile-caption">Bilişim Haftası · Düzce MEM</span>
+          </button>
+          <button type="button" class="photo-tile" data-gallery-group="freelance" data-open-gallery="5">
+            <img src="assets/freelance/06-muzeler-haftasi.jpg" alt="Düzce İl MEM Müzeler Haftası poster">
+            <span class="photo-tile-caption">Müzeler Haftası · Düzce MEM</span>
+          </button>
+          <button type="button" class="photo-tile" data-gallery-group="freelance" data-open-gallery="6">
+            <img src="assets/freelance/07-enerji-tasarrufu.jpg" alt="Düzce İl MEM Enerji Tasarrufu Haftası poster">
+            <span class="photo-tile-caption">Enerji Tasarrufu · Düzce MEM</span>
+          </button>
+          <button type="button" class="photo-tile" data-gallery-group="freelance" data-open-gallery="7">
+            <img src="assets/freelance/08-istiklal-marsi.jpg" alt="Düzce İl MEM 12 Mart İstiklal Marşı poster">
+            <span class="photo-tile-caption">12 Mart · İstiklal Marşı</span>
+          </button>
+          <button type="button" class="photo-tile" data-gallery-group="freelance" data-open-gallery="8">
+            <img src="assets/freelance/09-afet-riskleri.jpg" alt="Düzce İl MEM 13 Ekim Afet Riskleri Azaltma Günü poster">
+            <span class="photo-tile-caption">13 Ekim · Afet Riskleri Günü</span>
+          </button>
+        </div>
+
+        <!-- TAB 2: PHOTOGRAPHY (7 REAL PHOTOS) -->
+        <div class="photo-grid" id="archive-photos" hidden>
+          <button type="button" class="photo-tile" data-gallery-group="photos" data-open-gallery="0">
             <img src="assets/photos/photo-01-street-portrait.jpg" alt="Black and white street portrait">
             <span class="photo-tile-caption">01 · Street Portrait (B&amp;W)</span>
           </button>
-          <button type="button" class="photo-tile" data-open-gallery="1">
+          <button type="button" class="photo-tile" data-gallery-group="photos" data-open-gallery="1">
             <img src="assets/photos/photo-02-canon-graffiti.jpg" alt="Portrait with Canon camera in front of street graffiti">
             <span class="photo-tile-caption">02 · Behind the Lens</span>
           </button>
-          <button type="button" class="photo-tile" data-open-gallery="2">
+          <button type="button" class="photo-tile" data-gallery-group="photos" data-open-gallery="2">
             <img src="assets/photos/photo-03-flower-market.jpg" alt="Flower stand and white daisies diptych">
             <span class="photo-tile-caption">03 · Street Florist Diptych</span>
           </button>
-          <button type="button" class="photo-tile" data-open-gallery="3">
+          <button type="button" class="photo-tile" data-gallery-group="photos" data-open-gallery="3">
             <img src="assets/photos/photo-04-analog-lightleak.jpg" alt="35mm analog film portrait with warm light leak">
             <span class="photo-tile-caption">04 · 35mm Light Leak</span>
           </button>
-          <button type="button" class="photo-tile" data-open-gallery="4">
+          <button type="button" class="photo-tile" data-gallery-group="photos" data-open-gallery="4">
             <img src="assets/photos/photo-05-mirror-film.jpg" alt="Dreamy analog film mirror portrait">
             <span class="photo-tile-caption">05 · Mirror Film Study</span>
           </button>
-          <button type="button" class="photo-tile" data-open-gallery="5">
+          <button type="button" class="photo-tile" data-gallery-group="photos" data-open-gallery="5">
             <img src="assets/photos/photo-06-eye-triptych.jpg" alt="Black and white eye and teardrop triptych">
             <span class="photo-tile-caption">06 · Eye Triptych (B&amp;W)</span>
           </button>
-          <button type="button" class="photo-tile" data-open-gallery="6">
+          <button type="button" class="photo-tile" data-gallery-group="photos" data-open-gallery="6">
             <img src="assets/photos/photo-07-garden-film.jpg" alt="Warm 35mm analog garden photograph">
             <span class="photo-tile-caption">07 · Garden in 35mm</span>
           </button>
@@ -479,9 +524,9 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="js/vendor-fallback.js?v=6"></script>
-  <script src="js/config.js?v=6"></script>
-  <script src="js/rules.js?v=6"></script>
-  <script src="js/main.js?v=6"></script>
+  <script src="js/vendor-fallback.js?v=7"></script>
+  <script src="js/config.js?v=7"></script>
+  <script src="js/rules.js?v=7"></script>
+  <script src="js/main.js?v=7"></script>
 </body>
 </html>
