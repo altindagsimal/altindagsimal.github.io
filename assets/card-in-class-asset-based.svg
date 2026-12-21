@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#131B22"/>
+  <ellipse cx="400" cy="365" rx="340" ry="110" fill="#2E7D8B"/>
+  <ellipse cx="400" cy="345" rx="255" ry="82" fill="#F3ECDC" stroke="#171614" stroke-width="5"/>
+
+  <!-- Striped Lighthouse Left -->
+  <rect x="135" y="165" width="44" height="145" rx="6" fill="#FAF5E8" stroke="#171614" stroke-width="4"/>
+  <rect x="135" y="195" width="44" height="24" fill="#E4573F"/>
+  <rect x="135" y="245" width="44" height="24" fill="#E4573F"/>
+  <polygon points="127,165 187,165 157,130" fill="#171614"/>
+  <circle cx="157" cy="175" r="14" fill="#FFE08A"/>
+
+  <!-- 3D Open-Air Cinema Screen -->
+  <rect x="242" y="96" width="316" height="176" rx="10" fill="#171614" stroke="#E5A93B" stroke-width="4"/>
+  <rect x="256" y="110" width="288" height="148" rx="4" fill="#1D2E38"/>
+  <circle cx="486" cy="150" r="22" fill="#E5A93B"/>
+  <polygon points="315,215 535,140 535,195" fill="#E4573F" opacity="0.3"/>
+  <text x="400" y="176" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#FAF5E8">Kayıp Film Makarası</text>
+  <text x="400" y="204" text-anchor="middle" font-family="Menlo, monospace" font-size="13" fill="#E5A93B">5 / 5 MAKARA · AÇIK HAVA SİNEMASI</text>
+  <rect x="268" y="272" width="12" height="58" fill="#6E4A2E" stroke="#171614" stroke-width="3"/>
+  <rect x="520" y="272" width="12" height="58" fill="#6E4A2E" stroke="#171614" stroke-width="3"/>
+
+  <!-- 5 Numbered Islander Pawns -->
+  <g stroke="#171614" stroke-width="3.5">
+    <circle cx="240" cy="312" r="18" fill="#4BA3C7"/><circle cx="240" cy="286" r="12" fill="#FAF5E8"/>
+    <circle cx="315" cy="322" r="18" fill="#E4573F"/><circle cx="315" cy="296" r="12" fill="#FAF5E8"/>
+    <circle cx="400" cy="326" r="18" fill="#C97A9E"/><circle cx="400" cy="300" r="12" fill="#FAF5E8"/>
+    <circle cx="485" cy="322" r="18" fill="#E5A93B"/><circle cx="485" cy="296" r="12" fill="#FAF5E8"/>
+    <circle cx="560" cy="312" r="18" fill="#2D8A68"/><circle cx="560" cy="286" r="12" fill="#FAF5E8"/>
+  </g>
+
+  <!-- Spotlight Cone from Foreground Detective -->
+  <polygon points="400,435 365,305 435,305" fill="#FFE08A" opacity="0.28"/>
+  <circle cx="400" cy="436" r="22" fill="#171614" stroke="#E5A93B" stroke-width="4"/>
+
+  <!-- Top Pill Label -->
+  <rect x="24" y="22" width="388" height="36" rx="18" fill="#FAF5E8" stroke="#171614" stroke-width="3"/>
+  <text x="42" y="45" font-family="Menlo, monospace" font-size="13" font-weight="700" fill="#171614">ASSET BASED · TEMPORALITY × POSSIBILITY</text>
+</svg>
