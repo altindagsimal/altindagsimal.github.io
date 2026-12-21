@@ -3,27 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kayıp Film Makarası · Asset Based · Temporality × Possibility</title>
-  <meta name="description" content="NMED 3203 In-Class Asset Based Creation — Açık hava sineması için 5 adalıdan film makaralarını topla. Interactive Media Applications lab., Mert Seven, PhD assetleriyle üretilmiştir.">
-  <link rel="stylesheet" href="style.css?v=1">
+  <title>Kayıp Film Makarası · Yazlık Sinema · Asset Based</title>
+  <meta name="description" content="NMED 3203 In-Class Asset Based Creation — Çam bahçesindeki 3D Yazlık Sinema'da 5 kayıp film makarasını topla. Interactive Media Applications lab., Mert Seven, PhD assetleriyle üretilmiştir.">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
-<body data-theme="day">
+<body data-theme="night">
 
-  <!-- 3D MONTOUR DIORAMA CANVAS -->
+  <!-- 3D YAZLIK BAHÇE SİNEMASI DIORAMA -->
   <div id="stage-wrap">
-    <canvas id="cinema-canvas" aria-label="Kayıp Film Makarası 3D Montour Açık Hava Sineması sahnesi"></canvas>
+    <canvas id="cinema-canvas" aria-label="Yazlık Bahçe Sineması 3D Montour sahnesi"></canvas>
   </div>
 
-  <!-- FLOATING 3D NUMBERED ISLANDER TAGS & SPEECH BUBBLES -->
-  <div id="world-overlay" aria-label="Adalı karakter etiketleri"></div>
+  <!-- FLOATING 3D NUMBERED TICKET TAGS & SPEECH BUBBLES -->
+  <div id="world-overlay" aria-label="Bahçedeki karakter etiketleri"></div>
 
-  <!-- TOP BAR (EXACT IMA LAB MICRO-EXPERIMENT SHELL) -->
+  <!-- TOP MARQUEE BAR -->
   <header class="top-bar">
     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-      <button type="button" id="btn-restart" class="pill-btn" title="Deneyi sıfırla (R)">↺ YENİDEN</button>
-      <div class="pill-box title-pill">
-        <h1>ASSETS · KAYIP FİLM MAKARASI</h1>
-        <small>asset based · premise 04 temporality × 05 possibility</small>
+      <button type="button" id="btn-restart" class="brass-btn" title="Deneyi sıfırla (R)">↺ YENİDEN</button>
+      <div class="marquee-box">
+        <div class="marquee-title">
+          <h1>Yazlık Sinema · Kayıp Film Makarası</h1>
+          <small>asset based · premise 04 temporality × 05 possibility</small>
+        </div>
       </div>
     </div>
 
@@ -34,19 +36,19 @@
     </div>
 
     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-      <div class="pill-box telemetry-pill" aria-live="polite">
+      <div class="marquee-box telemetry-strip" aria-live="polite">
         <span>MAKARA <b id="tel-reels">0/5</b></span>
         <span>HEDEF <b id="tel-target">—</b></span>
         <span>ODAK <b id="tel-focus">0%</b></span>
         <span>SÜRE <b id="tel-time">45s</b></span>
       </div>
-      <button type="button" id="btn-theme" class="pill-btn" title="Gece / Gündüz görünümünü değiştir (N)">🌙 GECE</button>
+      <button type="button" id="btn-theme" class="brass-btn" title="Gündüz / Gece ışığını değiştir (N)">☀️ GÜNDÜZ</button>
     </div>
   </header>
 
-  <!-- LEFT RAIL: PAUSE + VERTICAL 35MM FILM STRIP -->
-  <aside class="left-rail" aria-label="Duraklatma ve 35mm film şeridi">
-    <div class="pause-box">
+  <!-- RIGHT RAIL: PAUSE + PERFORATED 35MM CELLULOID FILM STRIP -->
+  <aside class="film-rail" aria-label="Duraklatma ve 35mm film şeridi">
+    <div class="pause-card">
       <button type="button" id="btn-pause" class="pause-btn">⏸ DURAKLAT</button>
       <label class="pause-check">
         <input type="checkbox" id="chk-pause-read" checked>
@@ -54,35 +56,34 @@
       </label>
     </div>
 
-    <section class="film-strip-box" aria-label="35mm Film Şeridi: topladığın makaralar">
-      <div class="film-strip-title">
-        <span>35MM FİLM ŞERİDİ</span>
+    <section class="celluloid-strip" aria-label="35mm Film Şeridi: topladığın makaralar">
+      <div class="celluloid-head">
+        <span>35MM ŞERİT</span>
         <span id="strip-count">0/5</span>
       </div>
       <div class="film-frames" id="film-frames">
-        <div class="film-empty">1–5 tuşlarıyla veya tıklayarak bir adalıya spot tut; topladığın makaralar burada dizilir.</div>
+        <div class="film-empty">Bahçedeki bir karaktere tıkla (1–5); topladığın film makaraları şeride dizilir.</div>
       </div>
     </section>
   </aside>
 
-  <!-- BOTTOM DOCK: ACTIONS + PROMPT + 4-CELL SYSTEM LOOP + CREDIT -->
+  <!-- BOTTOM PROJECTION CONSOLE + 4-CELL SYSTEM LOOP STRIP -->
   <footer class="bottom-dock">
     <div class="action-row">
-      <button type="button" id="btn-take-reel" class="snap-btn">● DİNLE &amp; AL [Space]</button>
-      <button type="button" id="btn-lens-snatch" class="lens-btn">🔦 LENSLE HIZLI AL [F]</button>
+      <button type="button" id="btn-take-reel" class="btn-crimson">● DİNLE &amp; AL [Space]</button>
+      <button type="button" id="btn-lens-snatch" class="btn-gold">🔦 LENSLE HIZLI AL [F]</button>
     </div>
 
     <div class="prompt-bar">
-      <span id="status-prompt" role="status" aria-live="polite">Bir adalı seç (1–5 veya tıkla): sabırla beklersen <b>★ Diyalog</b>, acele edip lensle alırsan <b>🔦 Noir</b> makarası gelir!</span>
+      <span id="status-prompt" role="status" aria-live="polite">Bahçeden bir izleyici seç (<b>1–5</b> veya tıkla): sabırla beklersen <b>★ Diyalog</b>, beklemeden lensle alırsan <b>🔦 Noir</b> makarası gelir!</span>
       <button type="button" id="btn-controls-toggle" class="controls-toggle">▸ KONTROLLER</button>
     </div>
 
     <div id="controls-drawer" class="controls-drawer" hidden>
-      <b>Tıkla veya 1–5</b> = adalıya spot ışığını çevir · <b>Space / ● DİNLE &amp; AL</b> = makarayı al (100% dolunca sıcak diyalog, erken basınca acele/şaşkınlık) · <b>F / 🔦 LENSLE AL</b> = beklemeden gizli makarayı al (−3 sn süre) · <b>C</b> = KOD · <b>Shift+N</b> = NOTLAR · <b>N</b> = GECE/GÜNDÜZ · <b>R</b> = YENİDEN
+      <b>Tıkla veya 1–5</b> = projektör spotunu karaktere çevir · <b>Space / ● DİNLE &amp; AL</b> = makarayı al (%100 dolunca sıcak diyalog, erken basınca acele/şaşkınlık) · <b>F / 🔦 LENSLE AL</b> = beklemeden gizli makarayı al (−3 sn süre) · <b>C</b> = KOD · <b>Shift+N</b> = NOTLAR · <b>N</b> = GECE/GÜNDÜZ · <b>R</b> = YENİDEN
     </div>
 
-    <!-- 4-CELL SYSTEM LOOP STRIP (INPUT | RULE | STATE | OUTPUT) -->
-    <div class="loop-strip" aria-label="Sistem döngüsü: Girdi, Kural, Durum, Çıktı">
+    <div class="loop-strip" aria-label="Sistem döngüsü">
       <div class="loop-cell">
         <small>GİRDİ (INPUT)</small>
         <span>tıkla · 1–5 · Space · Lens [F]</span>
@@ -93,7 +94,7 @@
       </div>
       <div class="loop-cell">
         <small>DURUM (STATE)</small>
-        <span id="loop-state-text">odak[0%] · şaşkın[0] · makara 0/5</span>
+        <span id="loop-state-text">odak[0%] · 😮[0] · makara 0/5</span>
       </div>
       <div class="loop-cell">
         <small>ÇIKTI (OUTPUT)</small>
@@ -108,48 +109,46 @@
     </div>
   </footer>
 
-  <!-- INTRO MODAL (CLASSIC MAC WINDOW) -->
+  <!-- INTRO MODAL -->
   <div id="modal-intro" class="overlay-backdrop" role="dialog" aria-modal="true" aria-labelledby="intro-h">
-    <div class="mac-window" style="width:min(540px, 100%);">
-      <div class="mac-titlebar">
-        <span class="mac-dots"><i></i><i></i><i></i></span>
-        <span>Kayıp Film Makarası — Başlangıç</span>
+    <div class="cinema-modal" style="width:min(540px, 100%);">
+      <div class="modal-header">
+        <span>YAZLIK BAHÇE SİNEMASI · GİRİŞ BİLETİ</span>
         <span>NMED 3203</span>
       </div>
-      <div class="mac-body">
-        <span class="mac-eyebrow">ASSET BASED · PREMISE 04 TEMPORALITY × 05 POSSIBILITY</span>
+      <div class="modal-body">
+        <span class="modal-eyebrow">ASSET BASED · PREMISE 04 TEMPORALITY × 05 POSSIBILITY</span>
         <h2 id="intro-h">Kayıp Film Makarası</h2>
         <p>
-          Adanın açık hava yaz sineması başlamak üzere ama <strong>5 film makarası</strong> meydandaki 5 adalının yanında dağılmış. Gösterim saati geri sayıyor!
+          Çam ağaçlarının arasındaki <strong>Yazlık Bahçe Sineması</strong>’nda gece gösterimi başlamak üzere ama <strong>5 film makarası</strong> bahçedeki 5 konuğun yanında dağılmış. Gösterim saati geri sayıyor!
         </p>
         <p>
-          Bir adalıya <strong>spot ışığını</strong> tut (<code>1–5</code> veya tıkla): <strong>sabırla beklersen</strong> yüzünü dönüp sıcak bir <strong>★ Diyalog Makarası</strong> verir (+4 sn süre kazanırsın). Beklemeden <strong>erken basar veya 🔦 İpucu Lensi [F]</strong> ile hızlıca alırsan <strong>Noir Makarası</strong> kaparsın ama adalıyı şaşırtırsın (<code>😮</code>) — süre 3 sn kısalır ve diğerleri daha yavaş güvenir.
+          Projektör kabininden bir konuğa <strong>spot ışığını</strong> tut (<code>1–5</code> veya tıkla): <strong>sabırla beklersen</strong> sıcak bir <strong>★ Diyalog Makarası</strong> alırsın (+4 sn süre). Beklemeden <strong>erken basar veya 🔦 İpucu Lensi [F]</strong> ile hızlıca kaparsan <strong>Noir Makarası</strong> gelir ama konuğu şaşırtırsın (<code>😮</code>) — süre 3 sn kısalır ve diğerleri daha yavaş güvenir.
         </p>
         <p style="font-size:12.5px; color:var(--muted);">
-          Seçtiğin yolların karışımı (<em>Possibility</em>) finalde 3D sinema perdesinde <strong>3 farklı kısa filmden</strong> hangisinin oynayacağını belirler! · Assets: <strong>Interactive Media Applications lab., Mert Seven, PhD</strong>.
+          Seçtiğin yolların karışımı (<em>Possibility</em>) finalde bahçedeki 3D sinema perdesinde <strong>3 farklı kısa filmden</strong> hangisinin oynayacağını belirler! · Assets: <strong>Interactive Media Applications lab., Mert Seven, PhD</strong>.
         </p>
-        <button type="button" id="btn-start-play" class="snap-btn" style="width:100%;">▶ BAŞLAMAK İÇİN TIKLA</button>
+        <button type="button" id="btn-start-play" class="btn-crimson" style="width:100%;">▶ GÖSTERİMİ KURTARMAYA BAŞLA</button>
       </div>
     </div>
   </div>
 
-  <!-- CODE TAB WINDOW (LIVE EDITABLE DESIGN CONSTANTS) -->
+  <!-- CODE TAB WINDOW -->
   <div id="modal-code" class="overlay-backdrop" hidden role="dialog" aria-modal="true" aria-label="Kod düzenleyici">
-    <div class="mac-window">
-      <div class="mac-titlebar">
-        <span class="mac-dots"><i></i><i></i><i></i></span>
-        <span>script.js — Kayıp Film Makarası (Canlı Parametreler)</span>
+    <div class="cinema-modal">
+      <div class="modal-header">
+        <span>script.js — Yazlık Sinema (Canlı Parametreler)</span>
         <button type="button" class="controls-toggle" data-close-tab>× Kapat</button>
       </div>
-      <div class="mac-body">
-        <pre class="code-pre"><span class="c">// 1) TASARIM SABİTLERİ — değiştir, oyun anında tepki verir</span>
+      <div class="modal-body">
+        <pre class="code-pre"><span class="c">// 1) TASARIM SABİTLERİ — değiştir, bahçe anında tepki verir</span>
 <span class="k">const</span> DESIGN = {
-  listenSec:       <input type="number" data-design="listenSec" step="0.2" min="0" max="6" value="1.4">,  <span class="c">// adalının sana dönüp güvenme süresi (sn)</span>
-  forgetSec:       <input type="number" data-design="forgetSec" step="0.2" min="0.5" max="8" value="2.4">,  <span class="c">// başka yere bakınca odak sönme süresi</span>
+  listenSec:       <input type="number" data-design="listenSec" step="0.2" min="0" max="6" value="1.4">,  <span class="c">// konuğun dönüp güvenme süresi (sn)</span>
+  forgetSec:       <input type="number" data-design="forgetSec" step="0.2" min="0.5" max="8" value="2.4">,  <span class="c">// spot gidince odak sönme süresi</span>
   totalTimeSec:    <input type="number" data-design="totalTimeSec" step="5" min="15" max="120" value="45">,   <span class="c">// gösterim geri sayım süresi (sn)</span>
   rushPenaltySec:  <input type="number" data-design="rushPenaltySec" step="0.5" min="0" max="10" value="3.0">,  <span class="c">// acele/lensle alınca kaybedilen süre</span>
-  startleSlowdown: <input type="number" data-design="startleSlowdown" step="0.1" min="0" max="2" value="0.4">,  <span class="c">// her 😮 başına odak yavaşlaması (+40%)</span>
-  wander:          <input type="checkbox" data-design="wander" checked>,       <span class="c">// adalılar etrafa bakınsın mı?</span>
+  startleSlowdown: <input type="number" data-design="startleSlowdown" step="0.1" min="0" max="2" value="0.4">,  <span class="c">// her 😮 başına güven yavaşlaması</span>
+  wander:          <input type="checkbox" data-design="wander" checked>,       <span class="c">// konuklar bahçede etrafa bakınsın mı?</span>
   showBubbles:     <input type="checkbox" data-design="showBubbles" checked>,       <span class="c">// konuşma balonları açık mı?</span>
 };
 
@@ -158,7 +157,7 @@
   <span class="k">if</span> (!viaLens &amp;&amp; actor.focus &gt;= 1) {
     <span class="k">return</span> addFrame(actor, <span class="c">'dialogue'</span>, +4); <span class="c">// ★ Sıcak Belgesel karesi</span>
   }
-  actor.startled = <span class="k">true</span>;  <span class="c">// 😮 diğer adalıların güveni yavaşlar</span>
+  actor.startled = <span class="k">true</span>;  <span class="c">// 😮 diğer konukların güveni yavaşlar</span>
   timeLeft -= DESIGN.rushPenaltySec;
   <span class="k">return</span> addFrame(actor, <span class="c">'lens'</span>, 0);     <span class="c">// 🔦 Film Noir karesi</span>
 }</pre>
@@ -170,32 +169,31 @@
     </div>
   </div>
 
-  <!-- NOTES TAB WINDOW (README, PREMISES & 3 CHECKABLE DESIGN TASKS) -->
-  <div id="modal-notes" class="overlay-backdrop" hidden role="dialog" aria-modal="true" aria-label="Proje notları ve tasarım görevleri">
-    <div class="mac-window">
-      <div class="mac-titlebar">
-        <span class="mac-dots"><i></i><i></i><i></i></span>
-        <span>README.md — Assets · Kayıp Film Makarası</span>
+  <!-- NOTES TAB WINDOW -->
+  <div id="modal-notes" class="overlay-backdrop" hidden role="dialog" aria-modal="true" aria-label="Notlar ve tasarım görevleri">
+    <div class="cinema-modal">
+      <div class="modal-header">
+        <span>README.md — Yazlık Sinema · Tasarım Notu</span>
         <button type="button" class="controls-toggle" data-close-tab>× Kapat</button>
       </div>
-      <div class="mac-body">
-        <span class="mac-eyebrow">PREMISE 04 · TEMPORALITY × PREMISE 05 · POSSIBILITY</span>
+      <div class="modal-body">
+        <span class="modal-eyebrow">PREMISE 04 · TEMPORALITY × PREMISE 05 · POSSIBILITY</span>
         <h2>Tasarım Notu &amp; Görevler</h2>
         <p>
-          <strong>Tek Cümlelik Tasarım Kararı:</strong> Gösterim geri sayarken (<em>Temporality</em>) her adalıdan makarayı <strong>sabırla bekleyerek</strong> ya da <strong>lensle hızla alarak</strong> toplama seçeneği (<em>Possibility</em>), 3D sinema perdesinde oynayacak final filmini değiştirir.
+          <strong>Tek Cümlelik Tasarım Kararı:</strong> Gösterim geri sayarken (<em>Temporality</em>) her konuktan makarayı <strong>sabırla bekleyerek</strong> ya da <strong>lensle hızla alarak</strong> toplama seçeneği (<em>Possibility</em>), çam bahçesindeki 3D sinema perdesinde oynayacak final filmini değiştirir.
         </p>
         <p style="font-size:12.5px; color:var(--muted);">
           <strong>Asset Kredisi:</strong> Resmi 3D karakter tarifleri (<code>char.detective</code>, <code>char.captain</code>, <code>char.traveler</code>, <code>char.catcoat</code>, <code>char.librarian</code>, <code>char.clockmaker</code>), <em>Montour</em> gravür stili ve Three.js sahne kütüphanesi: <strong>Interactive Media Applications lab., Mert Seven, PhD</strong>.
         </p>
 
         <table class="notes-table">
-          <tr><th>GİRDİ</th><td>Adalıya tıkla veya <code>1–5</code> · <code>Space</code> (Dinle &amp; Al) · <code>F</code> (İpucu Lensiyle Hızlı Al)</td></tr>
-          <tr><th>KURAL</th><td>Odak <code>listenSec</code> (1.4 sn) sürer; her <code>😮</code> şaşkınlık sonrakileri <code>+40%</code> yavaşlatır; lensle hızlı alma <code>−3 sn</code> süre harcar.</td></tr>
+          <tr><th>GİRDİ</th><td>Konuğa tıkla veya <code>1–5</code> · <code>Space</code> (Dinle &amp; Al) · <code>F</code> (İpucu Lensiyle Hızlı Al)</td></tr>
+          <tr><th>KURAL</th><td>Odak <code>listenSec</code> (1.4 sn) sürer; her <code>😮</code> şaşkınlık kalanları <code>+40%</code> yavaşlatır; lensle hızlı alma <code>−3 sn</code> süre harcar.</td></tr>
           <tr><th>DURUM</th><td><code>focus[0..1]</code> · <code>startled[ ]</code> · <code>reels[dialogue/lens]</code> · <code>timeLeft</code></td></tr>
-          <tr><th>ÇIKTI</th><td>Dönen projektör spotu, konuşma balonu, canlı 3D 35mm kare kaydı ve 3 farklı final kısa filmi.</td></tr>
+          <tr><th>ÇIKTI</th><td>Projektör spotu, konuşma balonu, delikli 35mm şerit kaydı ve 3 farklı final kısa filmi.</td></tr>
         </table>
 
-        <span class="mac-eyebrow">TASARIM GÖREVLERİ (KOD SEKMESİNDE DENE)</span>
+        <span class="modal-eyebrow">TASARIM GÖREVLERİ (KOD SEKMESİNDE DENE)</span>
         <div class="task-list">
           <label class="task-item">
             <input type="checkbox">
@@ -207,7 +205,7 @@
           </label>
           <label class="task-item">
             <input type="checkbox">
-            <span><strong>Görev 3:</strong> <code>startleSlowdown</code> değerini <code>1.5</code> yap ve ilk adalıyı şaşırt. Bir kişiye acele etmenin kalan adalılara yansıması deneyimi nasıl değiştiriyor?</span>
+            <span><strong>Görev 3:</strong> <code>startleSlowdown</code> değerini <code>1.5</code> yap ve ilk konuğu şaşırt. Bir kişiye acele etmenin kalan konuklara yansıması deneyimi nasıl değiştiriyor?</span>
           </label>
         </div>
 
@@ -220,14 +218,13 @@
 
   <!-- FINAL SHORT FILM SCREENING MODAL -->
   <div id="modal-ending" class="overlay-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="end-title">
-    <div class="mac-window" style="width:min(580px, 100%);">
-      <div class="mac-titlebar">
-        <span class="mac-dots"><i></i><i></i><i></i></span>
-        <span>Açık Hava Sineması — Final Gösterimi</span>
+    <div class="cinema-modal" style="width:min(580px, 100%);">
+      <div class="modal-header">
+        <span>YAZLIK SİNEMA — FİNAL GÖSTERİMİ</span>
         <span id="end-code-tag">FİNAL</span>
       </div>
-      <div class="mac-body">
-        <span class="mac-eyebrow" id="end-eyebrow">FİNAL KURGUSU</span>
+      <div class="modal-body">
+        <span class="modal-eyebrow" id="end-eyebrow">FİNAL KURGUSU</span>
         <h2 id="end-title">Film Başlıyor!</h2>
         <div class="ending-screen-wrap">
           <canvas id="ending-canvas" width="560" height="315"></canvas>
@@ -235,22 +232,20 @@
         <p id="end-desc"></p>
         <p id="end-stats" style="font-family:var(--mono); font-size:12px; color:var(--muted);"></p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button type="button" id="btn-play-again" class="snap-btn">↻ Farklı Yolla Tekrar Dene</button>
-          <button type="button" class="controls-toggle" style="padding:10px 14px;" id="btn-close-ending">Sahneyi İncele</button>
+          <button type="button" id="btn-play-again" class="btn-crimson">↻ Farklı Yolla Tekrar Dene</button>
+          <button type="button" class="controls-toggle" style="padding:10px 14px;" id="btn-close-ending">Bahçeyi İncele</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- OFFICIAL IMA LAB ENGINE & ASSET RECIPES (LOCAL — ZERO 404s!) -->
+  <!-- OFFICIAL IMA LAB ENGINE & ASSET RECIPES -->
   <script src="assets/ima-lab/three.global.js"></script>
   <script src="assets/ima-lab/montour.js"></script>
   <script src="assets/ima-lab/karakterler.js"></script>
   <script src="assets/ima-lab/sakinler.js"></script>
   <script src="assets/ima-lab/parcalar.js"></script>
   <script src="assets/ima-lab/gorunum.js"></script>
-
-  <!-- MICRO-EXPERIMENT ENGINE & INTERACTION -->
-  <script src="script.js?v=1"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

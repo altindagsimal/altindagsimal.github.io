@@ -1,16 +1,15 @@
 /* =========================================================================
-   KAYIP FİLM MAKARASI · IN-CLASS ASSET BASED MICRO-EXPERIMENT · SCRIPT.JS
+   KAYIP FİLM MAKARASI · 3D YAZLIK BAHÇE SİNEMASI DIORAMA · SCRIPT.JS
    -------------------------------------------------------------------------
+   Original 3D Pine-Forest Turkish Open-Air Summer Cinema Courtyard:
+     - Terraced stone & terracotta checkerboard courtyard (NO beach/lighthouse!)
+     - Surrounding engraved Montour cypress & pine forest grove
+     - Overhead wooden poles with glowing festoon string-light bulbs
+     - Ornate crimson-curtain Open-Air Cinema Marquee + live 3D CanvasTexture
+     - Striped vintage Ticket & Popcorn Booth (GİŞE) + wooden cinema benches
+     - 6 Official IMA Lab Characters: char.detective (Projection Booth) +
+       char.captain, char.traveler, char.catcoat, char.librarian, char.clockmaker
    Assets: Interactive Media Applications lab., Mert Seven, PhD
-     - Montour engraving & outline renderer (gorunum.js, montour.js)
-     - Official 3D character recipes (parcalar.js, karakterler.js, sakinler.js):
-       char.detective, char.captain, char.traveler, char.catcoat,
-       char.librarian, char.clockmaker
-   Premises:
-     - Premise 04 · Temporality (45s countdown + 1.4s patient listening vs
-       -3s rush penalty + startled slowdown)
-     - Premise 05 · Possibility (every reel recovered via Dialogue OR Quick
-       Lens -> unlocks 3 different animated short-film endings on the 3D screen!)
    ========================================================================= */
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -19,7 +18,7 @@
   if (!canvas || !THREE) return;
 
   // -----------------------------------------------------------------------
-  // 1. LIVE-EDITABLE DESIGN CONSTANTS (SYNCED WITH CODE TAB)
+  // 1. LIVE-EDITABLE DESIGN CONSTANTS (SYNCED WITH KOD TAB)
   // -----------------------------------------------------------------------
   const DEFAULT_DESIGN = {
     listenSec: 1.4,
@@ -33,34 +32,35 @@
   const DESIGN = Object.assign({}, DEFAULT_DESIGN);
   window.DESIGN = DESIGN;
 
+  // Characters spread naturally around the terraced Yazlık Sinema courtyard!
   const CAST = [
     {
       id: 'captain', num: 1, charId: 'char.captain', name: 'Kaptan',
-      pos: [-3.4, 0.25],
-      readyLine: 'Deniz Makarası burada! Dinlediğin için teşekkürler.',
+      pos: [-3.5, -0.4],
+      readyLine: 'Deniz Makarası çamların altında! Dinlediğin için sağ ol.',
       rushLine: 'Hey, biraz yavaş! Fenerim sönüyordu!',
     },
     {
       id: 'traveler', num: 2, charId: 'char.traveler', name: 'Gezgin',
-      pos: [-1.7, -0.55],
-      readyLine: 'Kumsal Makarası senin — iyi yolculuklar filmde başlar!',
+      pos: [-1.7, 0.8],
+      readyLine: 'Yolculuk Makarası senin — en güzel seyahat perdede başlar!',
       rushLine: 'Bir selam bile vermeden kaptın!',
     },
     {
       id: 'catcoat', num: 3, charId: 'char.catcoat', name: 'Kedili Palto',
-      pos: [0.0, -0.85],
-      readyLine: 'Melodi Makarası! Kediler bile bu geceyi bekliyor.',
+      pos: [0.2, -0.7],
+      readyLine: 'Melodi Makarası! Kediler bile yazlık sinemayı bekliyor.',
       rushLine: 'Miyav! Kedileri ürküttün Dedektif!',
     },
     {
       id: 'librarian', num: 4, charId: 'char.librarian', name: 'Kütüphaneci',
-      pos: [1.7, -0.55],
-      readyLine: 'Arşiv Makarası emin ellerde, perdeyi aydınlat!',
-      rushLine: 'Kütüphanede bu kadar acele edilmez!',
+      pos: [2.2, 0.6],
+      readyLine: 'Arşiv Makarası emin ellerde, projektörü ateşle!',
+      rushLine: 'Gişe önünde bu kadar acele edilmez!',
     },
     {
       id: 'clockmaker', num: 5, charId: 'char.clockmaker', name: 'Saatçi',
-      pos: [3.4, 0.25],
+      pos: [3.6, -1.1],
       readyLine: 'Final Makarası tam vaktinde! Gösterim başlasın.',
       rushLine: 'Zamanı kaçırıyorsun, biraz durup dinleseydin!',
     },
@@ -69,39 +69,39 @@
   const ENDINGS = {
     dialogue: {
       code: 'FİNAL A · DİYALOG YOLU',
-      title: '“Ada Sakinlerinin Gecesi”',
-      subtitle: 'Sıcak Belgesel Kurgusu',
-      desc: 'Adalıları sabırla dinleyip makaraları sohbetle topladığın için açık hava sineması perdesinde köyün sıcak ışıklarını ve dostluğunu anlatan bir belgesel oynuyor!',
-      palette: ['#1D2E38', '#F2C166', '#E4573F', '#FAF5E8'],
+      title: '“Yazlık Sinema Gecesi”',
+      subtitle: 'Sıcak Mahalle Belgeseli',
+      desc: 'Bahçedeki konukları sabırla dinleyip makaraları sohbetle topladığın için perdede sarı ampuller, çam kokusu ve dostluk temalı sıcak bir belgesel oynuyor!',
+      palette: ['#18242E', '#EBB854', '#D94E3B', '#F6ECD9'],
     },
     lens: {
       code: 'FİNAL B · HIZLI LENS YOLU',
       title: '“Geceyarısı Kara Filmi”',
       subtitle: 'Gizemli Film Noir Kurgusu',
       desc: 'Beklemeden İpucu Lensiyle hızlıca hareket ettiğin için perdede yağmurlu, yüksek kontrastlı siyah-beyaz bir dedektif kara filmi oynuyor!',
-      palette: ['#0B0F14', '#D7DFE6', '#6F7F8E', '#F5F7FA'],
+      palette: ['#090D12', '#DCE3EA', '#6E7F8F', '#F5F7FA'],
     },
     hybrid: {
       code: 'FİNAL C · KARMA YOL',
       title: '“Yönetmenin Özel Kurgusu”',
       subtitle: 'Altın Saat Nostaljik Kolaj',
-      desc: 'Hem bazı adalıları dinleyip hem de kritik anlarda lensini kullandığın için perdede belgesel ve gizemi harmanlayan özel kurgu oynuyor!',
-      palette: ['#1D172B', '#E5A93B', '#4BA3C7', '#FAF5E8'],
+      desc: 'Hem bazı konukları dinleyip hem kritik anlarda lensini kullandığın için perdede belgesel ve gizemi harmanlayan özel kurgu oynuyor!',
+      palette: ['#1A1528', '#EBB854', '#3CA2A2', '#F6ECD9'],
     },
     timeout: {
       code: 'SÜRE DOLDU · YARIM GÖSTERİM',
       title: '“Eksik Kalan Kareler”',
-      subtitle: 'Kısmi Gösterim',
+      subtitle: 'Kısmi Ön Gösterim',
       desc: 'Gösterim saati doldu! Topladığın makaralarla kısa bir ön gösterim başladı — tekrar deneyip 5 makaranın tamamını kurtarabilirsin.',
-      palette: ['#231C1B', '#D97B66', '#8E7C74', '#F3ECDC'],
+      palette: ['#221A18', '#D97B66', '#8E7C74', '#F6ECD9'],
     },
   };
 
   // -----------------------------------------------------------------------
-  // 2. FAST 60FPS 3D MONTOUR DIORAMA (THREE.JS + OFFICIAL IMA LAB PARTS)
+  // 2. FAST 60FPS 3D PINE-FOREST YAZLIK SİNEMA COURTYARD (MONTOUR ENGINE)
   // -----------------------------------------------------------------------
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(1); // gorunum.js scales cleanly on its own — prevents double-DPR lag!
+  renderer.setPixelRatio(1); // gorunum.js manages DPR cleanly — locked 60fps!
   renderer.shadowMap.enabled = false;
 
   const parts = createParts(THREE, renderer);
@@ -113,105 +113,144 @@
 
   const scene = new THREE.Scene();
 
-  // Lighting (Day & Night)
-  const hemi = new THREE.HemisphereLight(0xFFF6E6, 0x3A4F63, 1.55);
-  const sun = new THREE.DirectionalLight(0xFFF3D6, 1.35);
-  sun.position.set(10, 18, 12);
+  // Lighting (Default = Cozy Twilight Yazlık Sinema Night!)
+  const hemi = new THREE.HemisphereLight(0xFFDDA8, 0x1A2B36, 0.95);
+  const sun = new THREE.DirectionalLight(0xFFE8BE, 0.72);
+  sun.position.set(11, 16, 10);
   scene.add(hemi, sun);
 
-  // Wavy Montour sea plane
-  function makeWaveTex() {
-    const cv = document.createElement('canvas'); cv.width = cv.height = 256;
-    const x = cv.getContext('2d');
-    x.fillStyle = C.cool || '#3c6e85'; x.fillRect(0, 0, 256, 256);
-    x.strokeStyle = C.paper || '#f3ecdc'; x.lineWidth = 6; x.lineCap = 'round';
-    for (let r = 0; r < 4; r++) {
-      for (let c = 0; c < 4; c++) {
-        x.beginPath();
-        x.arc(c * 64 + (r % 2) * 32 + 32, r * 64 + 40, 17, Math.PI * 1.15, Math.PI * 1.85);
-        x.stroke();
+  const warmGardenGlow = new THREE.PointLight(0xFFCA72, 2.4, 18);
+  warmGardenGlow.position.set(0, 4.2, 0.2);
+  scene.add(warmGardenGlow);
+
+  // Outer Forest Ground Plane (Lush Montour Dark Green Pine Lawn — NO OCEAN!)
+  const grassTex = parts.texFrom(parts.patternCanvas('diag', [C.green || '#386641', C.ink || '#192228']), [14, 14]);
+  const groundMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(36, 36),
+    new THREE.MeshToonMaterial({ map: grassTex, gradientMap: parts.LAMBERT })
+  );
+  groundMesh.rotation.x = -Math.PI / 2;
+  groundMesh.position.y = -0.22;
+  groundMesh.layers.set(2);
+  scene.add(groundMesh);
+
+  // Rectangular Stepped Terracotta & Cream Checkerboard Cinema Courtyard!
+  const tileTex = parts.texFrom(parts.patternCanvas('blocks', [C.paper || '#f4ead8', C.warm || '#d8a66c', C.hot || '#c85a43', C.paper || '#f4ead8']), [5, 4]);
+  const courtyardBase = new THREE.Mesh(
+    new THREE.BoxGeometry(11.6, 0.26, 9.2),
+    new THREE.MeshToonMaterial({ map: tileTex, gradientMap: parts.LAMBERT })
+  );
+  courtyardBase.position.set(0, -0.13, 0.2);
+  courtyardBase.layers.set(1);
+  scene.add(courtyardBase);
+
+  // Low Vintage Stone Garden Walls bordering the courtyard
+  const wallMat = new THREE.MeshToonMaterial({ color: C.paper || '#ede2cf', gradientMap: parts.LAMBERT });
+  const woodMat = new THREE.MeshToonMaterial({ color: C.wood || '#6e472b', gradientMap: parts.LAMBERT });
+  const inkMat = new THREE.MeshToonMaterial({ color: C.ink || '#181c20', gradientMap: parts.LAMBERT });
+  const crimsonMat = new THREE.MeshToonMaterial({ color: C.hot || '#d4473a', gradientMap: parts.LAMBERT });
+  const goldMat = new THREE.MeshToonMaterial({ color: '#EBB854', gradientMap: parts.LAMBERT });
+
+  // Left & Right Low Garden Walls
+  [-5.7, 5.7].forEach((wx) => {
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.62, 9.2), wallMat);
+    wall.position.set(wx, 0.31, 0.2);
+    scene.add(wall);
+  });
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(11.68, 0.85, 0.3), wallMat);
+  backWall.position.set(0, 0.42, -4.4);
+  scene.add(backWall);
+
+  // Surrounding Montour Cypress & Pine Forest Grove (16 Trees Framing the Garden!)
+  const pineTexA = parts.texFrom(parts.patternCanvas('diag', [C.green || '#2f6a4f', C.ink || '#152026']), [3, 2]);
+  const pineTexB = parts.texFrom(parts.patternCanvas('fur', [C.green || '#3c7a57', C.paper || '#f3ecdc']), [2, 2]);
+  const treeCoords = [
+    [-7.1, -4.8, 2.7, true], [-5.2, -5.6, 2.3, false], [-3.1, -5.8, 2.9, true], [3.3, -5.8, 2.6, true],
+    [5.4, -5.5, 2.9, false], [7.2, -4.6, 2.5, true], [-7.2, -2.0, 2.4, true], [-7.4, 0.8, 2.8, false],
+    [-7.0, 3.4, 2.2, true], [7.2, -1.8, 2.8, true], [7.4, 1.2, 2.3, false], [6.9, 3.6, 2.6, true],
+    [-6.6, -3.5, 2.1, false], [6.7, -3.3, 2.2, false], [-4.8, -5.9, 2.5, true], [4.9, -5.9, 2.4, true],
+  ];
+  treeCoords.forEach(([tx, tz, th, isCypress], ti) => {
+    const tg = new THREE.Group();
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 0.7, 7), woodMat);
+    trunk.position.y = 0.35;
+    const crown = isCypress
+      ? new THREE.Mesh(new THREE.ConeGeometry(th * 0.23, th, 12), new THREE.MeshToonMaterial({ map: ti % 2 ? pineTexA : pineTexB, gradientMap: parts.LAMBERT }))
+      : new THREE.Mesh(new THREE.SphereGeometry(th * 0.34, 12, 10), new THREE.MeshToonMaterial({ map: pineTexA, gradientMap: parts.LAMBERT }));
+    crown.position.y = isCypress ? (0.55 + th * 0.5) : (0.65 + th * 0.3);
+    tg.add(trunk, crown);
+    tg.position.set(tx, -0.2, tz);
+    scene.add(tg);
+  });
+
+  // 4 Wooden Garden Poles + Overhead Glowing Festoon String Lights (Sarı Ampuller!)
+  const bulbMeshes = [];
+  const polePts = [[-5.3, -3.8], [5.3, -3.8], [-5.3, 3.9], [5.3, 3.9]];
+  polePts.forEach(([px, pz]) => {
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 3.7, 8), woodMat);
+    p.position.set(px, 1.85, pz);
+    scene.add(p);
+  });
+
+  function addStringLights(a, b, count) {
+    const pts = [];
+    for (let i = 0; i <= count; i++) {
+      const u = i / count;
+      const x = a[0] + (b[0] - a[0]) * u;
+      const z = a[1] + (b[1] - a[1]) * u;
+      const sag = Math.sin(u * Math.PI) * 0.55;
+      const y = 3.55 - sag;
+      pts.push(new THREE.Vector3(x, y, z));
+      if (i > 0 && i < count) {
+        const bulb = new THREE.Mesh(
+          new THREE.SphereGeometry(0.11, 8, 8),
+          new THREE.MeshBasicMaterial({ color: 0xFFE28A })
+        );
+        bulb.position.set(x, y - 0.11, z);
+        bulb.userData.noOutline = true;
+        scene.add(bulb);
+        bulbMeshes.push(bulb);
       }
     }
-    const t = new THREE.CanvasTexture(cv);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(9, 7);
-    return t;
+    const wire = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(pts),
+      new THREE.LineBasicMaterial({ color: 0x26211E })
+    );
+    wire.userData.noOutline = true;
+    scene.add(wire);
+  }
+  addStringLights([-5.3, -3.8], [5.3, 3.9], 9);
+  addStringLights([5.3, -3.8], [-5.3, 3.9], 9);
+  addStringLights([-5.3, 0.1], [5.3, 0.1], 7);
+
+  // VINTAGE OPEN-AIR CINEMA MARQUEE STAGE & CURTAINS (BACK CENTER)
+  const stageGroup = new THREE.Group();
+  stageGroup.position.set(0, 0, -3.7);
+  const dais = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.32, 1.5), woodMat);
+  dais.position.set(0, 0.16, 0.25);
+  stageGroup.add(dais);
+
+  // Crimson velvet side curtains framing the screen!
+  [-2.68, 2.68].forEach((cx) => {
+    const curtain = new THREE.Mesh(new THREE.BoxGeometry(0.45, 2.75, 0.24), crimsonMat);
+    curtain.position.set(cx, 1.72, 0.02);
+    stageGroup.add(curtain);
+  });
+  const topArch = new THREE.Mesh(new THREE.BoxGeometry(5.85, 0.42, 0.28), crimsonMat);
+  topArch.position.set(0, 3.22, 0.04);
+  stageGroup.add(topArch);
+
+  // Marquee gold bulbs across the top arch
+  for (let i = -4; i <= 4; i++) {
+    const mb = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 8), new THREE.MeshBasicMaterial({ color: 0xFFE599 }));
+    mb.position.set(i * 0.62, 3.22, 0.2);
+    mb.userData.noOutline = true;
+    stageGroup.add(mb);
   }
 
-  const seaMesh = new THREE.Mesh(
-    new THREE.CircleGeometry(18, 48),
-    new THREE.MeshToonMaterial({ map: makeWaveTex(), gradientMap: parts.LAMBERT })
-  );
-  seaMesh.rotation.x = -Math.PI / 2;
-  seaMesh.position.y = -0.18;
-  seaMesh.layers.set(2);
-  scene.add(seaMesh);
-
-  // Circular Montour Polka-Dot Beach / Cinema Plaza Island
-  const sandTex = parts.texFrom(parts.patternCanvas('dots', [C.paper, C.warm || '#d8b478']), [7, 7]);
-  const plazaMesh = new THREE.Mesh(
-    new THREE.CylinderGeometry(5.8, 6.2, 0.36, 40),
-    new THREE.MeshToonMaterial({ map: sandTex, gradientMap: parts.LAMBERT })
-  );
-  plazaMesh.position.y = -0.18;
-  plazaMesh.layers.set(1);
-  scene.add(plazaMesh);
-
-  // Striped Vintage Lighthouse on Left Pier (IMA Lab signature prop)
-  const lhGroup = new THREE.Group();
-  lhGroup.position.set(-5.1, 0, -2.5);
-  const lhStripeTex = parts.texFrom(parts.patternCanvas('stripe', [C.paper, C.hot || '#e4573f']), [1, 3]);
-  const lhTower = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.36, 0.54, 2.7, 16),
-    new THREE.MeshToonMaterial({ map: lhStripeTex, gradientMap: parts.LAMBERT })
-  );
-  lhTower.position.y = 1.35;
-  const lhCap = new THREE.Mesh(
-    new THREE.ConeGeometry(0.46, 0.55, 16),
-    new THREE.MeshToonMaterial({ color: C.ink, gradientMap: parts.LAMBERT })
-  );
-  lhCap.position.y = 2.95;
-  const lhLamp = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.28, 0.28, 0.34, 14),
-    new THREE.MeshBasicMaterial({ color: 0xFFE39A })
-  );
-  lhLamp.position.y = 2.62;
-  lhLamp.userData.noOutline = true;
-  lhGroup.add(lhTower, lhLamp, lhCap);
-  scene.add(lhGroup);
-
-  // Red-and-White Striped Beach Umbrella on Right
-  const umbGroup = new THREE.Group();
-  umbGroup.position.set(4.8, 0, -2.2);
-  const pole = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.05, 0.05, 1.85, 8),
-    new THREE.MeshToonMaterial({ color: C.wood || '#7d5634', gradientMap: parts.LAMBERT })
-  );
-  pole.position.y = 0.92;
-  const canopyTex = parts.texFrom(parts.patternCanvas('stripe', [C.paper, C.hot || '#e4573f']), [6, 1]);
-  const canopy = new THREE.Mesh(
-    new THREE.ConeGeometry(1.15, 0.48, 16),
-    new THREE.MeshToonMaterial({ map: canopyTex, gradientMap: parts.LAMBERT })
-  );
-  canopy.position.y = 1.85;
-  umbGroup.add(pole, canopy);
-  scene.add(umbGroup);
-
-  // 3D OPEN-AIR CINEMA SCREEN (CENTER-BACK OF PLAZA)
-  const screenGroup = new THREE.Group();
-  screenGroup.position.set(0, 0, -3.55);
-  const woodMat = new THREE.MeshToonMaterial({ color: C.wood || '#6e4a2e', gradientMap: parts.LAMBERT });
-  const inkMat = new THREE.MeshToonMaterial({ color: C.ink || '#171614', gradientMap: parts.LAMBERT });
-
-  [-2.35, 2.35].forEach((px) => {
-    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 3.0, 10), woodMat);
-    post.position.set(px, 1.5, 0);
-    screenGroup.add(post);
-  });
-  const screenBack = new THREE.Mesh(new THREE.BoxGeometry(4.95, 2.55, 0.16), inkMat);
-  screenBack.position.set(0, 1.95, -0.08);
-  screenGroup.add(screenBack);
+  const screenBack = new THREE.Mesh(new THREE.BoxGeometry(4.95, 2.68, 0.16), inkMat);
+  screenBack.position.set(0, 1.72, -0.06);
+  stageGroup.add(screenBack);
 
   const screenCv = document.createElement('canvas');
   screenCv.width = 256; screenCv.height = 144;
@@ -222,64 +261,99 @@
   screenTex.minFilter = THREE.LinearFilter;
 
   const screenMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(4.6, 2.25),
+    new THREE.PlaneGeometry(4.65, 2.38),
     new THREE.MeshBasicMaterial({ map: screenTex })
   );
-  screenMesh.position.set(0, 1.95, 0.03);
+  screenMesh.position.set(0, 1.72, 0.04);
   screenMesh.userData.noOutline = true;
-  screenGroup.add(screenMesh);
-  scene.add(screenGroup);
+  stageGroup.add(screenMesh);
+  scene.add(stageGroup);
 
-  // FOREGROUND PLAYER AVATAR: OFFICIAL IMA LAB DETECTIVE + 35MM PROJECTOR
+  // VINTAGE TICKET & POPCORN BOOTH ("GİŞE") ON RIGHT EDGE
+  const boothGroup = new THREE.Group();
+  boothGroup.position.set(4.55, 0, 2.45);
+  boothGroup.rotation.y = -0.55;
+  const boothBase = new THREE.Mesh(new THREE.BoxGeometry(1.45, 1.75, 1.25), woodMat);
+  boothBase.position.y = 0.87;
+  const boothWindow = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.72), new THREE.MeshBasicMaterial({ color: 0xFFE09E }));
+  boothWindow.position.set(0, 1.15, 0.64);
+  boothWindow.userData.noOutline = true;
+  const awningTex = parts.texFrom(parts.patternCanvas('stripe', [C.hot || '#d4473a', C.paper || '#f6ecd9']), [5, 1]);
+  const boothRoof = new THREE.Mesh(new THREE.ConeGeometry(1.18, 0.55, 4), new THREE.MeshToonMaterial({ map: awningTex, gradientMap: parts.LAMBERT }));
+  boothRoof.rotation.y = Math.PI / 4;
+  boothRoof.position.y = 2.02;
+  boothGroup.add(boothBase, boothWindow, boothRoof);
+  scene.add(boothGroup);
+
+  // VINTAGE WOODEN GARDEN BENCHES (3 Rows!)
+  [[-2.5, -1.65], [2.4, -1.65], [-2.5, 1.85]].forEach(([bx, bz]) => {
+    const bench = new THREE.Group();
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.12, 0.45), woodMat);
+    seat.position.y = 0.34;
+    const back = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.32, 0.09), woodMat);
+    back.position.set(0, 0.55, 0.19);
+    bench.add(seat, back);
+    bench.position.set(bx, 0, bz);
+    scene.add(bench);
+  });
+
+  // STACKED FILM REEL CRATES ON LEFT EDGE
+  const crateGroup = new THREE.Group();
+  crateGroup.position.set(-4.5, 0, 2.3);
+  const crate1 = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.65, 0.85), woodMat);
+  crate1.position.y = 0.32;
+  const tin1 = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.12, 16), goldMat);
+  tin1.position.set(0, 0.72, 0);
+  const tin2 = tin1.clone(); tin2.position.set(0.08, 0.84, -0.05);
+  crateGroup.add(crate1, tin1, tin2);
+  scene.add(crateGroup);
+
+  // FOREGROUND PROJECTION BOOTH DESK + OFFICIAL `char.detective` + 35MM PROJECTOR
   const detBuilt = parts.build(CHARS['char.detective'], C);
   const detRoot = detBuilt.root;
-  detRoot.position.set(0, 0, 3.4);
-  detRoot.scale.setScalar(1.38);
+  detRoot.position.set(-0.35, 0, 3.65);
+  detRoot.scale.setScalar(1.36);
   detRoot.rotation.y = Math.PI;
   scene.add(detRoot);
 
-  // Vintage 35mm Film Projector sitting beside the Detective
   const projGroup = new THREE.Group();
-  projGroup.position.set(0.85, 0, 3.25);
-  const projStand = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.22, 0.85, 8), inkMat);
-  projStand.position.y = 0.42;
-  const projBox = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.3, 0.55), inkMat);
-  projBox.position.y = 0.98;
-  const goldMat = new THREE.MeshToonMaterial({ color: '#E5A93B', gradientMap: parts.LAMBERT });
+  projGroup.position.set(0.65, 0, 3.45);
+  const projTable = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.82, 0.68), woodMat);
+  projTable.position.y = 0.41;
+  const projBody = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.3, 0.56), inkMat);
+  projBody.position.y = 0.98;
   const reelA = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.06, 14), goldMat);
   reelA.rotation.z = Math.PI / 2; reelA.position.set(0, 1.25, 0.14);
   const reelB = reelA.clone(); reelB.position.set(0, 1.25, -0.14);
-  projGroup.add(projStand, projBox, reelA, reelB);
+  projGroup.add(projTable, projBody, reelA, reelB);
   scene.add(projGroup);
 
-  // Dynamic Spotlight Beam Cone pointing from Detective toward Targeted Islander!
+  // Dynamic Spotlight Cone aiming from Projection Booth to Selected Guest!
   const spotCone = new THREE.Mesh(
-    new THREE.ConeGeometry(0.82, 4.2, 20, 1, true),
-    new THREE.MeshBasicMaterial({ color: 0xFFE08A, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false })
+    new THREE.ConeGeometry(0.78, 4.2, 20, 1, true),
+    new THREE.MeshBasicMaterial({ color: 0xFFE296, transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite: false })
   );
   spotCone.userData.noOutline = true;
   spotCone.visible = false;
   scene.add(spotCone);
 
-  // 5 OFFICIAL IMA LAB ISLANDERS STANDING IN AN ARC ON THE PLAZA
+  // 5 OFFICIAL IMA LAB CHARACTERS AROUND THE GARDEN COURTYARD
   const actors = CAST.map((cfg, idx) => {
     const built = parts.build(CHARS[cfg.charId] || CHARS['char.traveler'], C);
     const root = built.root;
     root.position.set(cfg.pos[0], 0, cfg.pos[1]);
-    root.scale.setScalar(1.32);
+    root.scale.setScalar(1.3);
     scene.add(root);
 
-    // Subtle ground highlight ring under each islander
     const ring = new THREE.Mesh(
-      new THREE.RingGeometry(0.44, 0.58, 24),
-      new THREE.MeshBasicMaterial({ color: 0xE5A93B, transparent: true, opacity: 0.0, side: THREE.DoubleSide })
+      new THREE.RingGeometry(0.45, 0.6, 24),
+      new THREE.MeshBasicMaterial({ color: 0xEBB854, transparent: true, opacity: 0.0, side: THREE.DoubleSide })
     );
     ring.rotation.x = -Math.PI / 2;
     ring.position.y = 0.03;
     ring.userData.noOutline = true;
     root.add(ring);
 
-    // Invisible click hit-sphere for easy clicking directly on the 3D figurine
     const hit = new THREE.Mesh(
       new THREE.CylinderGeometry(0.62, 0.62, 1.75, 10),
       new THREE.MeshBasicMaterial({ visible: false })
@@ -290,37 +364,31 @@
     root.add(hit);
 
     return {
-      cfg,
-      idx,
-      built,
-      root,
-      ring,
-      hit,
-      focus: 0,           // 0..1 listening/noticing progress
-      collectedBy: null,  // null | 'dialogue' | 'lens'
-      startled: false,    // true if rushed/snatched via lens
-      yaw: (idx - 2) * 0.4 + Math.PI, // starts looking away/wandering
+      cfg, idx, built, root, ring, hit,
+      focus: 0,
+      collectedBy: null,
+      startled: false,
+      yaw: (idx - 2) * 0.45 + Math.PI,
       wanderPhase: idx * 1.4,
       bubbleText: '',
       bubbleUntil: 0,
     };
   });
 
-  // Patch the whole scene once for Montour cel-shaded engraving + dark outlines!
   look.patchObject(scene);
 
-  // Orthographic camera framing the diorama cleanly (no distortion, crisp outlines!)
-  const cam = new THREE.OrthographicCamera(-6, 6, 4, -4, -30, 60);
+  // 3/4 DIAGONAL ARCHITECTURAL ISOMETRIC CAMERA (Distinct from flat front-on beach!)
+  const cam = new THREE.OrthographicCamera(-6, 6, 4, -4, -35, 70);
   function updateCamera() {
     const aspect = Math.max(0.6, canvas.clientWidth / Math.max(1, canvas.clientHeight));
-    const halfH = aspect < 1.1 ? 5.6 : 4.55;
+    const halfH = aspect < 1.1 ? 6.2 : 5.15;
     cam.left = -halfH * aspect;
     cam.right = halfH * aspect;
     cam.top = halfH;
     cam.bottom = -halfH;
     cam.updateProjectionMatrix();
-    cam.position.set(0, 7.6, 11.4);
-    cam.lookAt(0, 0.65, -0.35);
+    cam.position.set(-4.6, 8.8, 11.8);
+    cam.lookAt(0.35, 0.75, -0.35);
   }
   updateCamera();
   window.addEventListener('resize', updateCamera);
@@ -332,16 +400,16 @@
     started: false,
     paused: false,
     activeTab: 'play',
-    theme: 'day',
+    theme: 'night',
     targetIdx: -1,
     timeLeft: DESIGN.totalTimeSec,
-    frames: [],          // { actorName, method, dataUrl }
+    frames: [],
     endingKey: null,
     audioCtx: null,
   };
   window.EXPERIMENT_STATE = STATE;
 
-  const lookState = Object.assign({}, look.DEFAULTS, { time: 'day' });
+  const lookState = Object.assign({}, look.DEFAULTS, { time: 'night' });
 
   function beep(f1, f2, dur = 0.1, type = 'triangle', vol = 0.08) {
     try {
@@ -379,26 +447,26 @@
     const { total, dlg, lens } = countMethods();
 
     if (!endKey) {
-      ctx.fillStyle = '#141A20';
+      ctx.fillStyle = '#101820';
       ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = 'rgba(243, 236, 220, 0.32)';
+      ctx.strokeStyle = 'rgba(235, 184, 84, 0.45)';
       ctx.lineWidth = Math.max(1.5, 3 * sc);
-      ctx.strokeRect(16 * sc, 16 * sc, w - 32 * sc, h - 32 * sc);
+      ctx.strokeRect(14 * sc, 14 * sc, w - 28 * sc, h - 28 * sc);
 
       ctx.beginPath();
       ctx.arc(w / 2, h / 2, (56 + Math.sin(t * 2.5) * 4) * sc, 0, Math.PI * 2);
       ctx.stroke();
 
-      ctx.fillStyle = '#E5A93B';
+      ctx.fillStyle = '#EBB854';
       ctx.textAlign = 'center';
       ctx.font = `bold ${Math.round(22 * sc)}px Georgia, serif`;
-      ctx.fillText('AÇIK HAVA SİNEMASI', w / 2, h * 0.34);
+      ctx.fillText('YAZLIK BAHÇE SİNEMASI', w / 2, h * 0.34);
 
-      ctx.fillStyle = '#FAF5E8';
+      ctx.fillStyle = '#F6ECD9';
       ctx.font = `bold ${Math.round(34 * sc)}px Menlo, monospace`;
       ctx.fillText(`${total} / 5 MAKARA`, w / 2, h * 0.57);
 
-      ctx.fillStyle = '#9EB0BA';
+      ctx.fillStyle = '#A9BAC6';
       ctx.font = `${Math.round(14 * sc)}px sans-serif`;
       ctx.fillText(`★ ${dlg} Diyalog  ·  🔦 ${lens} Lens`, w / 2, h * 0.77);
     } else {
@@ -416,9 +484,9 @@
       }
 
       ctx.fillStyle = c1;
-      ctx.beginPath(); ctx.arc(w * 0.78, h * 0.26, 28 * sc, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(w * 0.78, h * 0.25, 28 * sc, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = c2;
-      ctx.globalAlpha = 0.25;
+      ctx.globalAlpha = 0.28;
       ctx.beginPath();
       ctx.moveTo(w * 0.2, h * 0.6);
       ctx.lineTo(w * 0.96, h * (0.28 + Math.sin(t * 1.4) * 0.14));
@@ -426,14 +494,18 @@
       ctx.closePath(); ctx.fill();
       ctx.globalAlpha = 1;
 
-      ctx.fillStyle = '#0D1318';
-      ctx.beginPath(); ctx.ellipse(w * 0.5, h * 0.88, w * 0.44, h * 0.24, 0, Math.PI, 0); ctx.fill();
-      for (let b = 0; b < 5; b++) {
-        ctx.fillStyle = c1;
-        ctx.fillRect(w * (0.26 + b * 0.11), h * 0.74, 12 * sc, 14 * sc);
+      // Pine tree silhouettes along bottom of film frame
+      ctx.fillStyle = '#0B1116';
+      for (let p = 0; p < 8; p++) {
+        const px = w * (0.08 + p * 0.12);
+        ctx.beginPath();
+        ctx.moveTo(px, h * 0.62);
+        ctx.lineTo(px - 22 * sc, h * 0.88);
+        ctx.lineTo(px + 22 * sc, h * 0.88);
+        ctx.closePath(); ctx.fill();
       }
 
-      ctx.fillStyle = 'rgba(0,0,0,0.48)';
+      ctx.fillStyle = 'rgba(0,0,0,0.52)';
       ctx.fillRect(0, h - 56 * sc, w, 56 * sc);
       ctx.fillStyle = paper;
       ctx.textAlign = 'center';
@@ -452,7 +524,7 @@
   }
 
   // -----------------------------------------------------------------------
-  // 4. FLOATING PINS, FILM STRIP SNAPSHOTS & CORE GAMEPLAY LOOP
+  // 4. FLOATING PINS, 35MM FILM STRIP & CORE GAMEPLAY LOOP
   // -----------------------------------------------------------------------
   const overlay = $('world-overlay');
   const pinEls = actors.map((a) => {
@@ -462,11 +534,8 @@
     btn.innerHTML = `<span class="actor-num">${a.cfg.num}</span><span>${a.cfg.name}</span><span class="actor-status"></span>`;
     btn.addEventListener('click', () => {
       if (!STATE.started) startPlay();
-      if (STATE.targetIdx === a.idx && a.focus >= 1 && !a.collectedBy) {
-        attemptTakeReel(false);
-      } else {
-        selectActor(a.idx);
-      }
+      if (STATE.targetIdx === a.idx && a.focus >= 1 && !a.collectedBy) attemptTakeReel(false);
+      else selectActor(a.idx);
     });
     overlay.appendChild(btn);
 
@@ -477,13 +546,12 @@
     return { btn, status: btn.querySelector('.actor-status'), bub };
   });
 
-  function showBubble(actor, text, durationSec = 2.6) {
+  function showBubble(actor, text, durationSec = 2.8) {
     actor.bubbleText = text;
     actor.bubbleUntil = performance.now() + durationSec * 1000;
   }
 
   function captureActorSnapshot(actor) {
-    // Crop the live 3D WebGL canvas right around the actor for an authentic 35mm film strip frame!
     try {
       const p = project(actor.root.position.clone().add(new THREE.Vector3(0, 0.9, 0)));
       const snap = document.createElement('canvas');
@@ -505,7 +573,7 @@
     if (!box) return;
     $('strip-count').textContent = `${STATE.frames.length}/5`;
     if (STATE.frames.length === 0) {
-      box.innerHTML = '<div class="film-empty">1–5 tuşlarıyla veya tıklayarak bir adalıya spot tut; topladığın makaralar burada dizilir.</div>';
+      box.innerHTML = '<div class="film-empty">Bahçedeki bir karaktere tıkla (1–5); topladığın film makaraları şeride dizilir.</div>';
       return;
     }
     box.innerHTML = '';
@@ -529,7 +597,7 @@
     const a = actors[idx];
     beep(460 + idx * 55, 580 + idx * 55, 0.06, 'sine', 0.06);
     if (a.collectedBy) {
-      $('status-prompt').innerHTML = `<b>${a.cfg.name}</b> makarasını zaten verdi (${a.collectedBy === 'dialogue' ? '★ Diyalog' : '🔦 Lens'}). Başka bir adalı seç!`;
+      $('status-prompt').innerHTML = `<b>${a.cfg.name}</b> makarasını zaten verdi (${a.collectedBy === 'dialogue' ? '★ Diyalog' : '🔦 Lens'}). Başka bir konuk seç!`;
     } else {
       $('status-prompt').innerHTML = `Spot ışığı <b>${a.cfg.name}</b> üzerinde — <b>%100</b> olmasını bekle (★ Diyalog) ya da <b>🔦 Lensle Hızlı Al [F]</b>!`;
     }
@@ -539,12 +607,12 @@
   function attemptTakeReel(forceLens) {
     if (!STATE.started || STATE.endingKey) return;
     if (STATE.targetIdx < 0) {
-      $('status-prompt').innerHTML = 'Önce bir adalıya tıkla veya <b>1–5</b> tuşlarından birine bas!';
+      $('status-prompt').innerHTML = 'Önce bahçeden bir konuğa tıkla veya <b>1–5</b> tuşlarına bas!';
       return;
     }
     const a = actors[STATE.targetIdx];
     if (a.collectedBy) {
-      $('status-prompt').innerHTML = `<b>${a.cfg.name}</b> makarasını zaten aldın — sıradaki adalıya geç!`;
+      $('status-prompt').innerHTML = `<b>${a.cfg.name}</b> makarasını zaten aldın — sıradaki konuğa geç!`;
       return;
     }
 
@@ -651,7 +719,7 @@
       a.collectedBy = null;
       a.startled = false;
       a.bubbleUntil = 0;
-      a.yaw = (i - 2) * 0.4 + Math.PI;
+      a.yaw = (i - 2) * 0.45 + Math.PI;
     });
     renderFilmStrip();
     selectActor(0);
@@ -662,13 +730,16 @@
     STATE.theme = theme;
     document.body.setAttribute('data-theme', theme);
     lookState.time = theme;
-    hemi.intensity = theme === 'night' ? 0.65 : 1.55;
-    sun.intensity = theme === 'night' ? 0.45 : 1.35;
-    $('btn-theme').textContent = theme === 'night' ? '☀️ GÜNDÜZ' : '🌙 GECE';
+    const isNight = theme === 'night';
+    hemi.intensity = isNight ? 0.95 : 1.65;
+    sun.intensity = isNight ? 0.72 : 1.4;
+    warmGardenGlow.intensity = isNight ? 2.4 : 0.4;
+    bulbMeshes.forEach((b) => b.material.color.setHex(isNight ? 0xFFE28A : 0xFAF0D7));
+    $('btn-theme').textContent = isNight ? '☀️ GÜNDÜZ' : '🌙 GECE';
   }
 
   // -----------------------------------------------------------------------
-  // 5. CLICK RAYCASTER ON 3D ISLANDERS + UI & KEYBOARD WIRING
+  // 5. CLICK RAYCASTER ON 3D GUESTS + UI & KEYBOARD WIRING
   // -----------------------------------------------------------------------
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
@@ -683,11 +754,8 @@
     const hits = raycaster.intersectObjects(hitTargets, false);
     if (hits.length > 0) {
       const idx = hits[0].object.userData.actorIndex;
-      if (STATE.targetIdx === idx && actors[idx].focus >= 1 && !actors[idx].collectedBy) {
-        attemptTakeReel(false);
-      } else {
-        selectActor(idx);
-      }
+      if (STATE.targetIdx === idx && actors[idx].focus >= 1 && !actors[idx].collectedBy) attemptTakeReel(false);
+      else selectActor(idx);
     }
   });
 
@@ -697,7 +765,7 @@
   $('btn-close-ending').addEventListener('click', () => { $('modal-ending').hidden = true; });
   $('btn-take-reel').addEventListener('click', () => attemptTakeReel(false));
   $('btn-lens-snatch').addEventListener('click', () => attemptTakeReel(true));
-  $('btn-theme').addEventListener('click', () => setTheme(STATE.theme === 'day' ? 'night' : 'day'));
+  $('btn-theme').addEventListener('click', () => setTheme(STATE.theme === 'night' ? 'day' : 'night'));
 
   $('btn-pause').addEventListener('click', () => {
     STATE.paused = !STATE.paused;
@@ -718,7 +786,6 @@
     b.addEventListener('click', () => setTab('play'));
   });
 
-  // Live CODE tab knobs
   document.querySelectorAll('[data-design]').forEach((inp) => {
     const key = inp.dataset.design;
     inp.addEventListener('input', () => {
@@ -760,7 +827,7 @@
     } else if (e.shiftKey && k === 'n') {
       setTab(STATE.activeTab === 'notes' ? 'play' : 'notes');
     } else if (!e.shiftKey && k === 'n') {
-      setTheme(STATE.theme === 'day' ? 'night' : 'day');
+      setTheme(STATE.theme === 'night' ? 'day' : 'night');
     } else if (k === 'r') {
       restartExperiment();
     }
@@ -789,11 +856,8 @@
     const paused = isSimPaused();
 
     if (!paused) {
-      // Countdown screening timer (Temporality!)
       STATE.timeLeft = Math.max(0, STATE.timeLeft - dt);
-      if (STATE.timeLeft <= 0 && !STATE.endingKey) {
-        finishScreening(true);
-      }
+      if (STATE.timeLeft <= 0 && !STATE.endingKey) finishScreening(true);
 
       const startledN = actors.filter((a) => a.startled).length;
       const effectiveListenSec = Math.max(0.05, DESIGN.listenSec * (1 + startledN * DESIGN.startleSlowdown));
@@ -801,13 +865,9 @@
       actors.forEach((a) => {
         const isTarget = a.idx === STATE.targetIdx;
         if (!a.collectedBy) {
-          if (isTarget) {
-            a.focus = Math.min(1, a.focus + dt / effectiveListenSec);
-          } else {
-            a.focus = Math.max(0, a.focus - dt / Math.max(0.2, DESIGN.forgetSec));
-          }
+          if (isTarget) a.focus = Math.min(1, a.focus + dt / effectiveListenSec);
+          else a.focus = Math.max(0, a.focus - dt / Math.max(0.2, DESIGN.forgetSec));
         }
-        // Smoothly turn islander toward the Detective when focused, or wander gently!
         const towardDet = Math.atan2(detRoot.position.x - a.root.position.x, detRoot.position.z - a.root.position.z);
         const awayYaw = towardDet + Math.PI + (DESIGN.wander ? Math.sin(t * 0.8 + a.wanderPhase) * 0.55 : 0);
         const goalYaw = a.collectedBy ? towardDet : (awayYaw + (towardDet - awayYaw) * a.focus);
@@ -816,18 +876,16 @@
       });
     }
 
-    // Animate 3D characters & projector reels
     parts.animate(detBuilt, t);
     reelA.rotation.x = t * 2.2;
     reelB.rotation.x = t * 2.2;
     actors.forEach((a, i) => {
       parts.animate(a.built, t + i * 0.9);
       const targeted = a.idx === STATE.targetIdx;
-      a.ring.material.opacity = targeted ? 0.72 : (a.collectedBy ? 0.25 : 0.0);
-      a.ring.material.color.setHex(a.collectedBy === 'dialogue' ? 0x2D8A68 : (a.collectedBy === 'lens' ? 0x4BA3C7 : 0xE5A93B));
+      a.ring.material.opacity = targeted ? 0.78 : (a.collectedBy ? 0.28 : 0.0);
+      a.ring.material.color.setHex(a.collectedBy === 'dialogue' ? 0x3CA2A2 : (a.collectedBy === 'lens' ? 0xD94E3B : 0xEBB854));
     });
 
-    // Point Detective & Spotlight Cone toward targeted islander
     if (STATE.targetIdx >= 0) {
       const targetPos = actors[STATE.targetIdx].root.position;
       const dx = targetPos.x - detRoot.position.x;
@@ -846,7 +904,6 @@
       spotCone.visible = false;
     }
 
-    // Throttle 3D cinema screen canvas update (~6fps)
     if (now - lastScreenUpdate > 160) {
       lastScreenUpdate = now;
       drawCinemaScreen(t);
@@ -854,7 +911,6 @@
       syncTelemetry();
     }
 
-    // Update floating numbered pins & speech bubbles
     actors.forEach((a, i) => {
       const ui = pinEls[i];
       const p = project(a.root.position.clone().add(new THREE.Vector3(0, 1.95, 0)));
@@ -876,17 +932,16 @@
       }
     });
 
-    // Update final modal short-film screen if open
     if (STATE.endingKey && endCtx && !$('modal-ending').hidden) {
-      drawCinemaScreen(t, endCtx, endCv.width, endCv.height, STATE.endingKey);
+      drawCinemaScreen(t, endCtx, endCv.width, endCv.height);
     }
 
-    // Render 3D Montour diorama at crisp 1.0 DPR (silky 60fps!)
-    const bgHex = STATE.theme === 'night' ? '#131B22' : '#F3ECDC';
+    const bgHex = STATE.theme === 'night' ? '#0D161E' : '#E8D9C1';
     look.render(canvas, scene, cam, bgHex, lookState, 1.0);
     requestAnimationFrame(tick);
   }
 
+  setTheme('night');
   syncTelemetry();
   requestAnimationFrame(tick);
 })();

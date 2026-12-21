@@ -1,39 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
-  <rect width="800" height="500" fill="#131B22"/>
-  <ellipse cx="400" cy="365" rx="340" ry="110" fill="#2E7D8B"/>
-  <ellipse cx="400" cy="345" rx="255" ry="82" fill="#F3ECDC" stroke="#171614" stroke-width="5"/>
+  <rect width="800" height="500" fill="#0D161E"/>
+  <!-- Pine Forest Silhouette Background -->
+  <g fill="#224436" stroke="#11181F" stroke-width="3">
+    <polygon points="90,260 40,420 140,420"/>
+    <polygon points="155,230 105,400 205,400"/>
+    <polygon points="650,235 600,400 700,400"/>
+    <polygon points="715,260 665,420 765,420"/>
+  </g>
+  <!-- Terraced Checkerboard Cinema Courtyard -->
+  <polygon points="160,310 640,310 715,445 85,445" fill="#E8D2B0" stroke="#171614" stroke-width="5"/>
+  <polygon points="240,335 560,335 615,425 185,425" fill="#D47452" opacity="0.28"/>
 
-  <!-- Striped Lighthouse Left -->
-  <rect x="135" y="165" width="44" height="145" rx="6" fill="#FAF5E8" stroke="#171614" stroke-width="4"/>
-  <rect x="135" y="195" width="44" height="24" fill="#E4573F"/>
-  <rect x="135" y="245" width="44" height="24" fill="#E4573F"/>
-  <polygon points="127,165 187,165 157,130" fill="#171614"/>
-  <circle cx="157" cy="175" r="14" fill="#FFE08A"/>
-
-  <!-- 3D Open-Air Cinema Screen -->
-  <rect x="242" y="96" width="316" height="176" rx="10" fill="#171614" stroke="#E5A93B" stroke-width="4"/>
-  <rect x="256" y="110" width="288" height="148" rx="4" fill="#1D2E38"/>
-  <circle cx="486" cy="150" r="22" fill="#E5A93B"/>
-  <polygon points="315,215 535,140 535,195" fill="#E4573F" opacity="0.3"/>
-  <text x="400" y="176" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#FAF5E8">Kayıp Film Makarası</text>
-  <text x="400" y="204" text-anchor="middle" font-family="Menlo, monospace" font-size="13" fill="#E5A93B">5 / 5 MAKARA · AÇIK HAVA SİNEMASI</text>
-  <rect x="268" y="272" width="12" height="58" fill="#6E4A2E" stroke="#171614" stroke-width="3"/>
-  <rect x="520" y="272" width="12" height="58" fill="#6E4A2E" stroke="#171614" stroke-width="3"/>
-
-  <!-- 5 Numbered Islander Pawns -->
-  <g stroke="#171614" stroke-width="3.5">
-    <circle cx="240" cy="312" r="18" fill="#4BA3C7"/><circle cx="240" cy="286" r="12" fill="#FAF5E8"/>
-    <circle cx="315" cy="322" r="18" fill="#E4573F"/><circle cx="315" cy="296" r="12" fill="#FAF5E8"/>
-    <circle cx="400" cy="326" r="18" fill="#C97A9E"/><circle cx="400" cy="300" r="12" fill="#FAF5E8"/>
-    <circle cx="485" cy="322" r="18" fill="#E5A93B"/><circle cx="485" cy="296" r="12" fill="#FAF5E8"/>
-    <circle cx="560" cy="312" r="18" fill="#2D8A68"/><circle cx="560" cy="286" r="12" fill="#FAF5E8"/>
+  <!-- Overhead Festoon String Lights -->
+  <path d="M120,120 Q400,195 680,120" fill="none" stroke="#362D27" stroke-width="3"/>
+  <g fill="#FFE28A">
+    <circle cx="195" cy="144" r="7"/><circle cx="280" cy="158" r="7"/><circle cx="365" cy="166" r="7"/>
+    <circle cx="445" cy="166" r="7"/><circle cx="530" cy="158" r="7"/><circle cx="615" cy="144" r="7"/>
   </g>
 
-  <!-- Spotlight Cone from Foreground Detective -->
-  <polygon points="400,435 365,305 435,305" fill="#FFE08A" opacity="0.28"/>
-  <circle cx="400" cy="436" r="22" fill="#171614" stroke="#E5A93B" stroke-width="4"/>
+  <!-- Crimson Velvet Marquee Cinema Screen -->
+  <rect x="215" y="102" width="370" height="196" rx="8" fill="#D94E3B" stroke="#EBB854" stroke-width="4"/>
+  <rect x="248" y="128" width="304" height="156" rx="4" fill="#131E28"/>
+  <circle cx="496" cy="166" r="20" fill="#EBB854"/>
+  <text x="400" y="195" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#F6ECD9">Yazlık Sinema</text>
+  <text x="400" y="224" text-anchor="middle" font-family="Menlo, monospace" font-size="13" fill="#EBB854">KAYIP FİLM MAKARASI · 0/5</text>
 
-  <!-- Top Pill Label -->
-  <rect x="24" y="22" width="388" height="36" rx="18" fill="#FAF5E8" stroke="#171614" stroke-width="3"/>
-  <text x="42" y="45" font-family="Menlo, monospace" font-size="13" font-weight="700" fill="#171614">ASSET BASED · TEMPORALITY × POSSIBILITY</text>
+  <!-- Ticket Booth Right -->
+  <rect x="612" y="275" width="76" height="90" rx="5" fill="#6E472B" stroke="#171614" stroke-width="3.5"/>
+  <rect x="626" y="294" width="48" height="34" fill="#FFE28A"/>
+  <polygon points="602,275 698,275 650,240" fill="#D94E3B" stroke="#171614" stroke-width="3"/>
+
+  <!-- 5 Guests in Courtyard -->
+  <g stroke="#171614" stroke-width="3">
+    <circle cx="245" cy="350" r="15" fill="#4BA3C7"/><circle cx="245" cy="328" r="10" fill="#F6ECD9"/>
+    <circle cx="325" cy="368" r="15" fill="#D94E3B"/><circle cx="325" cy="346" r="10" fill="#F6ECD9"/>
+    <circle cx="405" cy="345" r="15" fill="#C97A9E"/><circle cx="405" cy="323" r="10" fill="#F6ECD9"/>
+    <circle cx="485" cy="368" r="15" fill="#EBB854"/><circle cx="485" cy="346" r="10" fill="#F6ECD9"/>
+    <circle cx="555" cy="348" r="15" fill="#3CA2A2"/><circle cx="555" cy="326" r="10" fill="#F6ECD9"/>
+  </g>
+
+  <!-- Marquee Badge -->
+  <rect x="24" y="22" width="388" height="36" rx="8" fill="#172430" stroke="#EBB854" stroke-width="2.5"/>
+  <text x="42" y="45" font-family="Menlo, monospace" font-size="12.5" font-weight="700" fill="#EBB854">ASSET BASED · YAZLIK SİNEMA (3D)</text>
 </svg>
