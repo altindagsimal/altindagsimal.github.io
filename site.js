@@ -10,6 +10,7 @@ const DESIGN = {
   scrollSpin: 90,       // kaydırınca plak kaç derece dönsün
   buddyLag: 0.45,       // farenin yanındaki Şimal ne kadar geriden gelsin (saniye)
   buddySleep: 6,        // fare kaç saniye durursa uyusun
+  cheerSeconds: 1.4,    // harfe basınca Şimal kaç saniye sevinsin
   happyLetters: 20,     // mesaj kaç harf olunca mektubun yanındaki Şimal sevinsin
 };
 
@@ -87,6 +88,17 @@ if (!calm) { lenis = new Lenis({ lerp: .11 }); lenis.on('scroll', ScrollTrigger.
 function goTo(hash) { const el = $(hash); if (!el) return; lenis ? lenis.scrollTo(el, { duration: 1.3, force: true }) : el.scrollIntoView(); history.replaceState(null, '', hash); }
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); goTo(a.getAttribute('href')); } });
 
+/* ============ KARŞILIKLILIK (Reciprocity) ============
+   Ziyaretçinin yaptıklarını sayar. Mektubun üstündeki cümle buna göre değişir. */
+const did = { letters: 0, pops: 0, posters: 0, photos: 0 };
+function remember(what) {
+  did[what]++;
+  const say = [[did.letters, 'changed my letters'], [did.pops, 'popped my gum'], [did.posters, 'looked at my posters'], [did.photos, 'went through my photos']]
+    .filter(x => x[0]).map(([n, t]) => t + (n > 1 ? ` ${n} times` : ''));
+  const list = say.length > 1 ? say.slice(0, -1).join(', ') + ' and ' + say.at(-1) : say[0];
+  $('#recap').textContent = `You ${list}. Now you know me a little. Tell me about you.`;
+}
+
 /* ============ BÜYÜK GÖRSEL ============ */
 const box = $('#box'); let set = [], at = 0;
 function show(i) { at = (i + set.length) % set.length; $('#boxImg').src = set[at][0]; $('#boxImg').alt = $('#boxCap').textContent = set[at][1]; }
@@ -114,16 +126,19 @@ function sew(svg, key, color, width, trigger) {
 sew($('#hi'), 'hi', Y, 4.6);
 $$('[data-stitch]').forEach(s => sew(s, s.dataset.stitch, s.dataset.c, 2.700, s));
 
-/* ============ HERO HARFLERİ: tıkla, deseni değişsin ============ */
+/* ============ HERO HARFLERİ (Agency): tıkla, deseni değişsin ============ */
 (() => {
   const order = ['dotsPink', 'stripeRed', 'checkBlue', 'waves', 'plaid', 'dotsBlue', 'stripeGreen', 'dotsRed'];
   const start = [2, 0, 3, 1, 4];
+  let calmDown; const cheer = () => { $('#lean').classList.add('on'); clearTimeout(calmDown); calmDown = setTimeout(() => $('#lean').classList.remove('on'), DESIGN.cheerSeconds * 1000); };
   const defs = order.map(n => { const [w, h, s] = PATTERNS[n]; return `<pattern id="p-${n}" width="${w}" height="${h}" patternUnits="userSpaceOnUse" patternTransform="scale(2.300)">${s}</pattern>`; }).join('');
   const sheets = [P, Y, C, 'url(#newsp)', C];
-  $('#name').insertAdjacentHTML('afterbegin', `<svg class="word" viewBox="0 0 1480 700" aria-hidden="true"><defs>${defs}</defs>${LETTERS.name.map((p, i) => chip(p, `url(#p-${order[start[i]]})`, sheets[i])).join('')}</svg>`);
+  $('#name').insertAdjacentHTML('afterbegin', `<svg class="word" viewBox="0 0 1480 700" role="group" aria-label="Şimal"><defs>${defs}</defs>${LETTERS.name.map((p, i) => chip(p, `url(#p-${order[start[i]]})`, sheets[i])).join('')}</svg>`);
   $$('#name .chip').forEach((g, i) => {
     let k = start[i];
-    g.addEventListener('click', () => { k = (k + 1) % order.length; $('.ink', g).setAttribute('fill', `url(#p-${order[k]})`); if (!calm) gsap.fromTo(g, { scaleY: .8, rotation: gsap.utils.random(-8, 8) }, { scaleY: 1, rotation: 0, duration: .9, ease: 'elastic.out(1.1,.35)' }); });
+    g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', `Change the pattern of the letter ${'ŞİMAL'[i]}`);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+    g.addEventListener('click', () => { cheer(); remember('letters'); k = (k + 1) % order.length; $('.ink', g).setAttribute('fill', `url(#p-${order[k]})`); if (!calm) gsap.fromTo(g, { scaleY: .8, rotation: gsap.utils.random(-8, 8) }, { scaleY: 1, rotation: 0, duration: .9, ease: 'elastic.out(1.1,.35)' }); });
     g.addEventListener('pointerenter', () => !calm && gsap.to(g, { rotation: i % 2 ? 4 : -4, y: -10, duration: .3 }));
     g.addEventListener('pointerleave', () => !calm && gsap.to(g, { rotation: 0, y: 0, duration: .8, ease: 'elastic.out(1,.4)' }));
   });
@@ -159,7 +174,7 @@ $$('[data-stitch]').forEach(s => sew(s, s.dataset.stitch, s.dataset.c, 2.700, s)
   }
   function stop() { if (!tw || !tw.isActive()) return; tw.kill(); tip.textContent = 'Too soon, hold longer'; tw = gsap.to(b, { scale: 1, duration: .45, ease: 'elastic.out(1,.5)', onComplete: () => gsap.set(b, { opacity: 0 }) }); }
   function pop() {
-    pops++; tw = null; tip.textContent = pops === 1 ? 'Pop!' : `Pop! That’s ${pops}`; gsap.set(b, { opacity: 0, scale: 1 });
+    pops++; remember('pops'); tw = null; tip.textContent = pops === 1 ? 'Pop!' : `Pop! That’s ${pops}`; gsap.set(b, { opacity: 0, scale: 1 });
     const Q = gum.offsetWidth * .28;
     for (let i = 0; i < 24; i++) { const s = document.createElement('i'); s.className = 'bit'; gum.append(s); const a = Math.random() * 6.28, r = Q * (.8 + Math.random()); gsap.fromTo(s, { x: Math.cos(a) * Q * .6, y: Math.sin(a) * Q * .6, scale: .4 + Math.random() * 1.6 }, { x: Math.cos(a) * r, y: Math.sin(a) * r + 90, scale: 0, duration: .7 + Math.random() * .5, ease: 'power2.out', onComplete: () => s.remove() }); }
     if (!calm) gsap.fromTo(gum, { rotation: -5 }, { rotation: 0, duration: .9, ease: 'elastic.out(1.2,.3)' });
@@ -176,7 +191,7 @@ Object.entries(WALL).forEach(([id, items]) => {
     <span class="wood"><span class="mat"><img src="${src}" alt="${cap}"></span></span><span class="tag">${cap}</span></button>`).join('');
   $$('.fr', $('#' + id)).forEach((f, i) => {
     $('.mat', f).style.background = cssPattern(items[i][2]);
-    f.onclick = () => openBox(items, i);
+    f.onclick = () => { remember('posters'); openBox(items, i); };
     f.onpointerenter = () => !calm && gsap.fromTo(f, { rotation: 0 }, { keyframes: { rotation: [0, 5, -4, 2.5, -1.2, 0] }, duration: 1.8, ease: 'sine.inOut' });
   });
 });
@@ -190,7 +205,7 @@ if (!calm) {
 }
 $$('.fr .wood').forEach(w => w.style.transformOrigin = '50% -26px');
 
-/* ============ PLAK ============
+/* ============ PLAK (Agency) ============
    Kural: en üstteki fotoğraf, plağın toplam açısından hesaplanır. */
 (() => {
   const disc = $('#disc'), N = PHOTOS.length, step = 360 / N; let cur = -1;
@@ -205,7 +220,8 @@ $$('.fr .wood').forEach(w => w.style.transformOrigin = '50% -26px');
     onDrag() { vel = vel * .6 + (this.rotation - last) * .4; last = this.rotation; read(); },
     onDragEnd() { snap(angle() + vel * 14); },
     onClick(e) { const p = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.closest && x.closest('.ph')); if (p) openBox(PHOTOS, +p.closest('.ph').dataset.i); } })[0];
-  function snap(to, d = 1.1) { gsap.to(disc, { rotation: Math.round(to / step) * step, duration: calm ? 0 : d, ease: 'power3.out', overwrite: true, onUpdate: read, onComplete: () => { read(); dr.update(); } }); }
+  let seen = 0;
+  function snap(to, d = 1.1) { if (!seen++) remember('photos'); gsap.to(disc, { rotation: Math.round(to / step) * step, duration: calm ? 0 : d, ease: 'power3.out', overwrite: true, onUpdate: read, onComplete: () => { read(); dr.update(); } }); }
   $('#nextP').onclick = () => snap(Math.round(angle() / step) * step - step, .7); $('#prevP').onclick = () => snap(Math.round(angle() / step) * step + step, .7);
   $$('.ph', disc).forEach(p => p.addEventListener('keydown', e => { if (e.key === 'Enter') openBox(PHOTOS, +p.dataset.i); }));
   read();
@@ -238,7 +254,7 @@ if (!calm) gsap.from('.nail', { y: 160, opacity: 0, stagger: .1, duration: .9, e
   };
 })();
 
-/* ============ FAREYLE GEZEN ŞİMAL ============
+/* ============ FAREYLE GEZEN ŞİMAL (Reciprocity) ============
    Kural: farenin altındaki şeye bakar, listedeki ilk eşleşmenin yüz ifadesini takar. */
 (() => {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
