@@ -18,5 +18,5 @@ Hepsi `site.js` içinde. Sayılar en üstteki `DESIGN` bloğunda.
 | Ders kartları | `NAILS` | Başlık, premise, açıklama ve link buradan gelir | |
 
 ## AI notu
-Fikir yönü, içerik ve referans pano: Şimal. İlk içerik düzeni: Antigravity. Bu sürümün kodu ve çizimleri: Claude.
-(Reddettiğin ya da düzelttiğin örnek: ilk sürüm eski ödevin aynısı gibi durduğu ve proje sayfasını beğenmediğin için baştan yaptırdın. Kendi cümlenle yaz.)
+Antigravity: sitenin önceki sürümleri, ilk içerik düzeni ve Figma görselleri. Claude: bu sürümün kodu ve çizimleri.
+Reddettiklerim: eski ödevimin aynısı gibi duran ilk sürüm, projelerin ilk görünümü, yaşlı ve korkutucu duran ilk karikatür, mekanik duran film şeridi menü.

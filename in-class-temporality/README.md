@@ -28,7 +28,7 @@
 ---
 
 ## 4. AI Use Note
-I used an AI coding assistant to help style the tactile cup/shelf interface, wire pointer/keyboard hold timers, and add the Present Action & Stored History diagram.
+I used an AI coding assistant (Google Antigravity) to help style the tactile cup/shelf interface, wire pointer/keyboard hold timers, and add the Present Action & Stored History diagram.
 
 **Example where I corrected or rejected what the AI produced:** The initial draft wiped the entire tea shelf when clicking Reset, which erased the stored history aspect of Temporality. I rejected that behaviour and changed `resetCurrent()` so resetting clears only the active cup while keeping the 5-cup brewing history intact.
 

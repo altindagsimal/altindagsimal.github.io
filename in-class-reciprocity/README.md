@@ -28,7 +28,7 @@
 ---
 
 ## 4. AI Use Note
-I used an AI coding assistant to help wire the SVG café scene animations, state transitions, and the Make-Up deliverable state table.
+I used an AI coding assistant (Google Antigravity) to help wire the SVG café scene animations, state transitions, and the Make-Up deliverable state table.
 
 **Example where I corrected or rejected what the AI produced:** The initial AI draft picked random dialogue lines every turn, which made comparing `Remembers` against `Does not remember` inconsistent. I replaced random selection with deterministic turn-indexed lines (`(s.day + drink) % pool.length`) so identical order sequences always produce fair, comparable responses.
 

@@ -27,7 +27,7 @@
 ---
 
 ## 4. AI Use Note
-I used an AI coding assistant to help build the canvas dial/wave renderer and format the Before/After annotated comparison section.
+I used an AI coding assistant (Google Antigravity) to help build the canvas dial/wave renderer and format the Before/After annotated comparison section.
 
 **Example where I corrected or rejected what the AI produced:** An early version updated temperature directly while holding Space with no inertia, which removed the overshoot problem altogether. I rejected instant temperature updates and introduced `state.momentum` with `inertiaDamping: 0.94` so the hidden state genuinely causes latency that Condition B makes readable.
 

@@ -1,4 +1,22 @@
-# My Darkroom — Şimal Altındağ
+# Şimal Altındağ — Personal Website
+
+> **Homepage update, 22 December 2026:** `index.html` is now a new collage-style homepage. The 1960s darkroom version described in sections 1–6 below is kept at [`eski-ana-sayfa.html`](./eski-ana-sayfa.html).
+
+## The New Homepage
+
+- **Files:** `index.html`, `site.css`, `site.js`, `letters.js`. All adjustable numbers are in the `DESIGN` block at the top of `site.js`.
+- **In-class assignments:** the five cards are at [`#in-class-assignments`](https://altindagsimal.github.io/#in-class-assignments).
+- **AI use note:** I used **Google Antigravity** for the earlier versions of the site and to prepare the first content and Figma assets, and **Claude** for the code and drawings of this version.
+- **Examples I rejected or corrected:**
+  1. The first new version looked too much like my old Figma midterm. I asked for the same feeling, not a copy, and had it redesigned from my own Pinterest board.
+  2. I didn't like how my projects were displayed, so they became framed posters on a wall.
+  3. The first cartoon of me looked old and a bit scary. I rejected it and had a cuter one drawn.
+  4. The film-strip menu looked too mechanical, so it was rebuilt as cut-out pieces of negatives made from my own photos.
+- **Credits:** photographs, posters and texts are mine. Libraries: [GSAP](https://gsap.com/) and [Lenis](https://lenis.dev/) (MIT). Fonts: Special Elite, Abril Fatface, Dela Gothic One, Alfa Slab One and Chonburi (Google Fonts, open licences). In-class assets: **Interactive Media Applications lab., Mert Seven, PhD**.
+
+---
+
+# Previous Homepage: My Darkroom
 
 **Live Personal Website:** `https://altindagsimal.github.io/`  
 **Assignment 1 (Spatial Resonator — Dedicated Repository):** [`https://altindagsimal.github.io/premise-remix/`](https://altindagsimal.github.io/premise-remix/) (`github.com/altindagsimal/premise-remix`)  

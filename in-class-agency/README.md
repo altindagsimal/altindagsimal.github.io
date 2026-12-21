@@ -28,7 +28,7 @@
 ---
 
 ## 4. AI Use Note
-I used an AI coding assistant to structure the canvas particle physics (`DESIGN`, `STATE`, `INPUT`, `RULE`, `OUTPUT`) and add the accessible Input → Rule → Response diagram for the Make-Up deliverable.
+I used an AI coding assistant (Google Antigravity) to structure the canvas particle physics (`DESIGN`, `STATE`, `INPUT`, `RULE`, `OUTPUT`) and add the accessible Input → Rule → Response diagram for the Make-Up deliverable.
 
 **Example where I corrected or rejected what the AI produced:** Early versions allowed clicking anywhere on the canvas to teleport the lantern immediately, which broke the slow-movement agency rule. I rejected teleportation and enforced a strict `grabRadius: 60` check in `pointerdown` so participants must physically guide the lantern at a deliberate pace.
 
