@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Field</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Lantern Field</h1>
+  <p id="intro">Drag the lantern, or use the arrow keys. Guide the lights into the ring.</p>
+
+  <canvas id="field" width="800" height="500" tabindex="0"
+          aria-label="Field with a lantern, drifting lights and a target ring"></canvas>
+
+  <div id="readout">
+    <p>Calm: <strong id="calmText">Low</strong> <span id="calmBar" aria-hidden="true"><span id="calmFill"></span></span></p>
+    <p>Lantern: <strong id="moveText">Still</strong></p>
+    <p id="ringText" aria-live="polite">Ring: not reached</p>
+  </div>
+
+  <div id="controls">
+    <button id="holdBtn" type="button">Hold still</button>
+    <button id="pauseBtn" type="button" aria-pressed="false">Pause</button>
+    <button id="resetBtn" type="button">Reset</button>
+  </div>
+
+  <div id="conditions" role="group" aria-label="Pull rule">
+    <button id="gentleBtn" type="button" aria-pressed="true">Gentle pull</button>
+    <button id="fixedBtn" type="button" aria-pressed="false">Fixed pull</button>
+  </div>
+
+  <p id="keys">Arrows move · Shift + arrows move fast · Space holds still · P pauses · R resets</p>
+
+  <section class="deliverable" aria-labelledby="agency-diagram-title">
+    <p class="eyebrow">NMED 3203 · PREMISE 01 · AGENCY</p>
+    <h2 id="agency-diagram-title">Input → Rule → Response Diagram</h2>
+    <p class="design-line"><strong>One-line design decision:</strong> Making flock attraction depend on how slowly the participant moves the lantern (<code>Gentle pull</code> vs. <code>Fixed pull</code>) turns restraint and stillness into an active control instrument.</p>
+    <svg class="diagram-svg" viewBox="0 0 760 195" role="img" aria-label="Input, Rule, Response flow diagram for Lantern Field">
+      <defs>
+        <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 1 L9 5 L0 9 Z" fill="#ffd27a"/>
+        </marker>
+      </defs>
+      <rect x="8" y="18" width="215" height="158" rx="10" fill="#171b30" stroke="#8d96b8" stroke-width="1.5"/>
+      <text x="24" y="44" fill="#ffd27a" font-size="12" font-weight="700" font-family="system-ui,sans-serif">1 · INPUT</text>
+      <text x="24" y="68" fill="#e9ecf5" font-size="12" font-family="system-ui,sans-serif">• Drag lantern or Arrow keys</text>
+      <text x="24" y="90" fill="#e9ecf5" font-size="12" font-family="system-ui,sans-serif">• Shift + Arrows (fast: 320 px/s)</text>
+      <text x="24" y="112" fill="#e9ecf5" font-size="12" font-family="system-ui,sans-serif">• Space / Hold still (speed → 0)</text>
+      <text x="24" y="138" fill="#a8b3d6" font-size="11" font-family="system-ui,sans-serif">Toggle: Gentle vs. Fixed pull</text>
+      <text x="24" y="158" fill="#a8b3d6" font-size="11" font-family="system-ui,sans-serif">Measured as smoothed speed</text>
+
+      <line x1="225" y1="97" x2="262" y2="97" stroke="#ffd27a" stroke-width="2" marker-end="url(#arrA)"/>
+
+      <rect x="266" y="18" width="232" height="158" rx="10" fill="#171b30" stroke="#ffd27a" stroke-width="1.5"/>
+      <text x="282" y="44" fill="#ffd27a" font-size="12" font-weight="700" font-family="system-ui,sans-serif">2 · RULE (stepRules)</text>
+      <text x="282" y="68" fill="#e9ecf5" font-size="12" font-family="system-ui,sans-serif">• speed &lt; 120 → calm rises (+0.25/s)</text>
+      <text x="282" y="90" fill="#e9ecf5" font-size="12" font-family="system-ui,sans-serif">• speed &gt; 260 → startle push (420)</text>
+      <text x="282" y="112" fill="#5fd1c2" font-size="12" font-family="system-ui,sans-serif">• Gentle: pull drops as speed rises</text>
+      <text x="282" y="134" fill="#a8b3d6" font-size="11.5" font-family="system-ui,sans-serif">• Fixed: constant pull (160) always</text>
+      <text x="282" y="158" fill="#a8b3d6" font-size="11" font-family="system-ui,sans-serif">• calm ≥ 0.80 → zero random wander</text>
+
+      <line x1="500" y1="97" x2="537" y2="97" stroke="#ffd27a" stroke-width="2" marker-end="url(#arrA)"/>
+
+      <rect x="541" y="18" width="211" height="158" rx="10" fill="#171b30" stroke="#5fd1c2" stroke-width="1.5"/>
+      <text x="557" y="44" fill="#5fd1c2" font-size="12" font-weight="700" font-family="system-ui,sans-serif">3 · RESPONSE</text>
+      <text x="557" y="68" fill="#e9ecf5" font-size="12" font-family="system-ui,sans-serif">• Lantern halo widens (30→110px)</text>
+      <text x="557" y="90" fill="#e9ecf5" font-size="12" font-family="system-ui,sans-serif">• 40 lights brighten &amp; gather calmly</text>
+      <text x="557" y="112" fill="#e9ecf5" font-size="12" font-family="system-ui,sans-serif">• Fast drag scatters the flock away</text>
+      <text x="557" y="138" fill="#ffd27a" font-size="11.5" font-family="system-ui,sans-serif">• ≥ 70% inside zone → Ring: reached</text>
+      <text x="557" y="158" fill="#a8b3d6" font-size="11" font-family="system-ui,sans-serif">Dashed ring turns solid &amp; bold</text>
+    </svg>
+    <p class="credit-note">NMED 3203 · Şimal Altındağ · Inspired by Interactive Media Applications lab., Mert Seven, PhD.</p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

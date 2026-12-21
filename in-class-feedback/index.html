@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Thermal Loop - Thermostat Latency Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <h1>The Thermal Loop</h1>
+      <p class="subtitle">Exploring Feedback: Thermal Inertia &amp; Hidden Momentum</p>
+    </header>
+
+    <section class="controls-panel">
+      <div class="mode-toggle">
+        <label for="conditionSelect"><strong>Feedback Mode:</strong></label>
+        <select id="conditionSelect" aria-label="Select Feedback Condition">
+          <option value="B">Condition B: Predictive Momentum Waves (Hidden State Visible)</option>
+          <option value="A">Condition A: Standard Temperature Only (Hidden State Masked)</option>
+        </select>
+      </div>
+
+      <div class="button-group">
+        <button id="resetBtn" class="btn btn-secondary" type="button">Reset Simulation</button>
+      </div>
+    </section>
+
+    <section class="simulation-area">
+      <!-- Main Canvas for Displaying Temperature Gauge and Momentum Waves -->
+      <div class="canvas-wrapper">
+        <canvas id="simCanvas" width="600" height="400" aria-label="Thermal Loop Gauge Display" role="img"></canvas>
+      </div>
+
+      <!-- Action Area -->
+      <div class="action-area">
+        <button id="heatBtn" class="btn btn-heat" type="button" aria-describedby="heatHelp">
+          <span class="btn-label">HOLD TO HEAT</span>
+          <span class="btn-subtext">(Spacebar or Touch)</span>
+        </button>
+        <p id="heatHelp" class="sr-only">Press and hold this button or spacebar to add thermal power to the system.</p>
+      </div>
+    </section>
+
+    <!-- Accessible Status Panel for Screen Readers & Quick Reading -->
+    <section class="status-panel" aria-live="polite">
+      <div class="status-card">
+        <span class="label">CURRENT TEMP</span>
+        <span id="tempValue" class="value">20.0 °C</span>
+      </div>
+      <div class="status-card">
+        <span class="label">TARGET RANGE</span>
+        <span class="value">22.0 °C - 24.0 °C</span>
+      </div>
+      <div class="status-card">
+        <span class="label">SYSTEM STATE</span>
+        <span id="systemStateText" class="value state-neutral">IN BALANCE</span>
+      </div>
+    </section>
+
+    <section class="deliverable" aria-labelledby="feedback-compare-title">
+      <p class="eyebrow">NMED 3203 · PREMISE 03 · FEEDBACK</p>
+      <h2 id="feedback-compare-title">Annotated Comparison: Before vs. After Revealing Hidden Momentum</h2>
+      <p class="design-line"><strong>One-line design decision:</strong> Visualizing hidden thermal velocity (<code>state.momentum</code>) as pulsing inner waves and particle density lets participants stop heating <em>before</em> the needle overshoots 24.0 °C.</p>
+
+      <div class="compare-grid">
+        <div class="compare-card">
+          <span class="badge badge-a">BEFORE · CONDITION A (MASKED)</span>
+          <h3>Temperature Needle Only</h3>
+          <ul>
+            <li><strong>What is visible:</strong> Only current temperature (<code>T</code>) and target band (<code>22–24 °C</code>).</li>
+            <li><strong>What is hidden:</strong> Accumulated heating velocity (<code>momentum</code>) and thermal inertia (<code>damping: 0.94</code>).</li>
+            <li><strong>What participants infer:</strong> "I'm still at 21.5 °C, so I should keep holding Space." By the time they release inside the zone, hidden momentum pushes temperature into red <strong>OVERSHOOT</strong>.</li>
+          </ul>
+        </div>
+        <div class="compare-card compare-b">
+          <span class="badge badge-b">AFTER · CONDITION B (READABLE)</span>
+          <h3>Predictive Momentum Waves</h3>
+          <ul>
+            <li><strong>What is visible:</strong> Inner sine-wave frequency &amp; amplitude + 24 orbiting particles scaled to <code>|momentum|</code> (orange = rising, cyan = cooling).</li>
+            <li><strong>What becomes readable:</strong> Participants can see stored inertia building up <em>before</em> the dial moves.</li>
+            <li><strong>What participants infer:</strong> "The orange wave is already spiking at 20.8 °C — if I release now, inertia will carry the needle right into 22–24 °C."</li>
+          </ul>
+        </div>
+      </div>
+
+      <svg class="diagram-svg" viewBox="0 0 620 96" role="img" aria-label="Thermal feedback loop equation diagram">
+        <rect x="6" y="14" width="142" height="68" rx="8" fill="#121418" stroke="#ff6b35" stroke-width="1.4"/>
+        <text x="18" y="38" fill="#ff6b35" font-size="11" font-weight="700" font-family="system-ui,sans-serif">HOLD SPACE</text>
+        <text x="18" y="58" fill="#f0f2f5" font-size="10.5" font-family="system-ui,sans-serif">momentum += 0.08</text>
+        <text x="18" y="73" fill="#a0a6b2" font-size="10" font-family="system-ui,sans-serif">cooling -= 0.015</text>
+
+        <text x="158" y="53" fill="#a0a6b2" font-size="18" font-family="system-ui,sans-serif">→</text>
+
+        <rect x="180" y="14" width="212" height="68" rx="8" fill="#121418" stroke="#2ec4b6" stroke-width="1.4"/>
+        <text x="192" y="38" fill="#2ec4b6" font-size="11" font-weight="700" font-family="system-ui,sans-serif">HIDDEN STATE: momentum</text>
+        <text x="192" y="58" fill="#f0f2f5" font-size="10.5" font-family="system-ui,sans-serif">momentum *= 0.94 (inertia)</text>
+        <text x="192" y="73" fill="#a0a6b2" font-size="10" font-family="system-ui,sans-serif">Cond B renders wave freq + particles</text>
+
+        <text x="402" y="53" fill="#a0a6b2" font-size="18" font-family="system-ui,sans-serif">→</text>
+
+        <rect x="424" y="14" width="190" height="68" rx="8" fill="#121418" stroke="#4cc9f0" stroke-width="1.4"/>
+        <text x="436" y="38" fill="#4cc9f0" font-size="11" font-weight="700" font-family="system-ui,sans-serif">VISIBLE DIAL: T_next</text>
+        <text x="436" y="58" fill="#f0f2f5" font-size="10.5" font-family="system-ui,sans-serif">currentTemp += momentum</text>
+        <text x="436" y="73" fill="#a0a6b2" font-size="10" font-family="system-ui,sans-serif">Target: 22.0 °C – 24.0 °C</text>
+      </svg>
+      <p class="credit-note">NMED 3203 · Şimal Altındağ · Inspired by Interactive Media Applications lab., Mert Seven, PhD.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

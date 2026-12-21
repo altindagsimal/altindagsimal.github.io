@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5efe4">
+  <title>Steep — The Memory of Tea</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Steep home">steep<span>.</span></a>
+      <p class="edition">A SMALL STUDY OF TIME</p>
+      <button class="reset-button" id="resetButton" type="button">Reset current cup ↺</button>
+    </header>
+
+    <section class="intro" aria-labelledby="pageTitle">
+      <p class="eyebrow">INTERACTION HAPPENS IN TIME</p>
+      <h1 id="pageTitle">The perfect cup<br>takes <em>your</em> time.</h1>
+      <p class="intro-copy">Hold the tea bag in the cup. Watch time change the tea.<br>Let go when it feels right.</p>
+    </section>
+
+    <section class="brewing-area" aria-label="Tea brewing area">
+      <div class="cup-stage">
+        <div class="steam steam-one" aria-hidden="true"></div>
+        <div class="steam steam-two" aria-hidden="true"></div>
+        <div class="cup" id="cup" aria-label="Current tea cup">
+          <div class="tea-liquid" id="teaLiquid"></div>
+          <div class="cup-highlight" aria-hidden="true"></div>
+          <div class="cup-handle" aria-hidden="true"></div>
+        </div>
+        <button class="tea-bag" id="teaBag" type="button"
+          aria-label="Press and hold to steep the tea. You can also hold the Space key when this control is focused.">
+          <span class="bag-string" aria-hidden="true"></span>
+          <span class="bag-tag" aria-hidden="true">TEA</span>
+        </button>
+      </div>
+
+      <div class="brew-info">
+        <p class="status-label" id="statusLabel" aria-live="polite">READY WHEN YOU ARE</p>
+        <div class="timer" id="timer" aria-live="off">0.0<span>s</span></div>
+        <p class="strength" id="strengthLabel">Very light</p>
+        <p class="instruction" id="instruction">Press and hold the tea bag to begin</p>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+        <p class="key-hint">Mouse / touch: hold the tea bag · Keyboard: hold SPACE</p>
+      </div>
+    </section>
+
+    <section class="memory-section" aria-labelledby="memoryTitle">
+      <div class="memory-heading">
+        <div>
+          <p class="eyebrow">YOUR BREWING HISTORY</p>
+          <h2 id="memoryTitle">The tea shelf</h2>
+        </div>
+        <p class="memory-count" id="memoryCount">0 / 5 cups</p>
+      </div>
+      <div class="shelf" id="shelf" aria-live="polite">
+        <p class="empty-message" id="emptyMessage">Your first cup will find its place here.</p>
+      </div>
+      <div class="shelf-line" aria-hidden="true"></div>
+      <p class="memory-note">Each cup keeps the colour and duration of a moment you chose.</p>
+    </section>
+
+    <section class="deliverable" aria-labelledby="temporality-diagram-title">
+      <p class="eyebrow">NMED 3203 · PREMISE 04 · TEMPORALITY</p>
+      <h2 id="temporality-diagram-title">Present Action &amp; Stored History Diagram</h2>
+      <p class="design-line"><strong>One-line design decision:</strong> Turning hold duration into continuous liquid darkening (<code>[2, 5, 8, 12]s</code>) and archiving up to 5 released cups on a visible shelf lets participants compare their own timing habits across attempts.</p>
+      <svg class="diagram-svg" viewBox="0 0 760 190" role="img" aria-label="Diagram showing present steeping action and stored cup memory shelf">
+        <rect x="10" y="14" width="340" height="162" rx="10" fill="#fbf7ef" stroke="#cdbda9" stroke-width="1.5"/>
+        <text x="26" y="40" fill="#a45c32" font-size="11" font-weight="700" font-family="'DM Mono',monospace">PRESENT ACTION (LIVE HOLD · 50ms TICK)</text>
+        <text x="26" y="64" fill="#30251e" font-size="12" font-family="'DM Sans',sans-serif">Hold Tea Bag / Space → elapsed = now - startedAt</text>
+        <rect x="26" y="82" width="56" height="22" rx="4" fill="#ead9b7" stroke="#c8b391"/><text x="32" y="97" fill="#30251e" font-size="10" font-family="'DM Mono',monospace">0–2s</text>
+        <rect x="88" y="82" width="56" height="22" rx="4" fill="#d8b27c" stroke="#b9935f"/><text x="95" y="97" fill="#30251e" font-size="10" font-family="'DM Mono',monospace">2–5s</text>
+        <rect x="150" y="82" width="56" height="22" rx="4" fill="#b77a43"/><text x="157" y="97" fill="#fffdf8" font-size="10" font-family="'DM Mono',monospace">5–8s</text>
+        <rect x="212" y="82" width="58" height="22" rx="4" fill="#87502d"/><text x="217" y="97" fill="#fffdf8" font-size="10" font-family="'DM Mono',monospace">8–12s</text>
+        <rect x="276" y="82" width="58" height="22" rx="4" fill="#51301f"/><text x="283" y="97" fill="#fffdf8" font-size="10" font-family="'DM Mono',monospace">12s+</text>
+        <text x="26" y="128" fill="#8a7b6d" font-size="11" font-family="'DM Sans',sans-serif">Very light → Light → Medium → Strong → Over-steeped</text>
+        <text x="26" y="152" fill="#8a7b6d" font-size="11" font-family="'DM Sans',sans-serif">Cancelled pointer drag discards brew (not saved).</text>
+
+        <text x="364" y="100" fill="#a45c32" font-size="22" font-family="sans-serif">→</text>
+
+        <rect x="396" y="14" width="354" height="162" rx="10" fill="#fbf7ef" stroke="#a45c32" stroke-width="1.5"/>
+        <text x="412" y="40" fill="#a45c32" font-size="11" font-weight="700" font-family="'DM Mono',monospace">STORED HISTORY (state.cups · MAX 5)</text>
+        <text x="412" y="64" fill="#30251e" font-size="12" font-family="'DM Sans',sans-serif">On release → unshift({ duration, strength, color })</text>
+        <text x="412" y="88" fill="#30251e" font-size="12" font-family="'DM Sans',sans-serif">• Newest cup appears first on The Tea Shelf</text>
+        <text x="412" y="110" fill="#30251e" font-size="12" font-family="'DM Sans',sans-serif">• Older brews stay visible as colour + duration trace</text>
+        <text x="412" y="132" fill="#30251e" font-size="12" font-family="'DM Sans',sans-serif">• Reset clears only current cup; shelf history persists</text>
+        <text x="412" y="154" fill="#8a7b6d" font-size="11" font-family="'DM Sans',sans-serif">Participants adjust the next brew by reading past cups.</text>
+      </svg>
+      <p class="credit-note">NMED 3203 · Şimal Altındağ · Inspired by Interactive Media Applications lab., Mert Seven, PhD.</p>
+    </section>
+
+    <footer class="footer">
+      <span>STEEP — THE MEMORY OF TEA</span>
+      <span>TAKE YOUR TIME.</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

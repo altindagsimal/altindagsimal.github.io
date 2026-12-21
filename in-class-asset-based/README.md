@@ -42,4 +42,4 @@ I used an AI coding assistant (Google Antigravity) to help wire the Three.js Mon
 ## 5. Credits
 - **Assets:** **Interactive Media Applications lab., Mert Seven, PhD** (`Montour` style, `parcalar.js`, `gorunum.js`, and character recipes `char.detective`, `char.captain`, `char.traveler`, `char.catcoat`, `char.librarian`, `char.clockmaker`).
 - **3D Library:** Three.js r160 (MIT licence).
-- **Fonts:** `Pixelify Sans`, `IM Fell English`, `DM Sans`, `IBM Plex Mono` (open licences via Google Fonts).
+- **Fonts:** `Fraunces`, `DM Sans`, `IBM Plex Mono` (open licences via Google Fonts).
